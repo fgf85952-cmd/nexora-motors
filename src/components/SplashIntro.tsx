@@ -1,72 +1,106 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 export function SplashIntro() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(true);
+  const [playId, setPlayId] = useState(1);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
+
+  const clearTimer = () => {
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+  };
+
+  // Trigger logo video on initial site load, browser refresh, and any page route change
+  useEffect(() => {
+    setVisible(true);
+    setPlayId((prev) => prev + 1);
+  }, [pathname]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(false), 1850);
-    return () => clearTimeout(timer);
-  }, []);
+    if (!visible) {
+      clearTimer();
+      return;
+    }
+
+    const vid = videoRef.current;
+    if (vid) {
+      vid.currentTime = 0;
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // If browser blocks autoplay unexpectedly, dismiss cleanly after brief delay
+          clearTimer();
+          fallbackTimerRef.current = window.setTimeout(() => setVisible(false), 1200);
+        });
+      }
+    }
+
+    // Safety fallback timeout in case metadata/end event stalls
+    clearTimer();
+    fallbackTimerRef.current = window.setTimeout(() => {
+      setVisible(false);
+    }, 10000);
+
+    return () => clearTimer();
+  }, [visible, playId]);
+
+  const handleClose = () => {
+    clearTimer();
+    setVisible(false);
+  };
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
+          key="global-logo-splash"
           initial={{ y: 0, opacity: 1 }}
+          animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.85, ease: [0.77, 0, 0.175, 1] }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_45%,#151518_0%,#000000_72%)] text-white"
-          aria-label="Nexora Motors Loading"
+          transition={{ duration: 0.75, ease: [0.77, 0, 0.175, 1] }}
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black text-white overflow-hidden"
+          aria-label="Nexora Motors Logo Intro"
         >
-          <motion.div
-            initial={{ scale: 0.88, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.7 }}
-            className="flex flex-col items-center text-center px-6"
-          >
-            <svg className="w-20 h-24 sm:w-24 sm:h-28 mb-5 drop-shadow-[0_0_28px_rgba(218,41,28,0.28)]" viewBox="0 0 88 104" fill="none">
-              <motion.path
-                initial={{ strokeDashoffset: 320 }}
-                animate={{ strokeDashoffset: 0 }}
-                transition={{ duration: 0.9, ease: "easeOut" }}
-                strokeDasharray={320}
-                d="M4 6H84V58C84 81 44 99 44 99C44 99 4 81 4 58V6Z"
-                stroke="#FFFFFF"
-                strokeWidth="2.5"
-                fill="#050505"
-              />
-              <rect x="8" y="10" width="72" height="9" fill="#DA291C" />
-              <path d="M26 72V32H35L53 58.4V32H62V72H53L35 45.6V72H26Z" fill="#FFFFFF" />
-              <circle cx="44" cy="85" r="3.2" fill="#DA291C" />
-            </svg>
-
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[0.22em] sm:tracking-[0.28em]">
-              NEXORA MOTORS
-            </h1>
-            <p className="mt-2 text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] sm:tracking-[0.3em] text-zinc-400 uppercase">
-              DIRECT JAPAN EXPORTS &bull; YOKOHAMA &bull; KARACHI
-            </p>
-
-            <div className="mt-7 w-56 sm:w-64 h-[2px] bg-white/15 overflow-hidden">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full bg-[#DA291C] origin-left"
-              />
-            </div>
-          </motion.div>
+          <div className="relative flex items-center justify-center w-52 h-52 sm:w-64 sm:h-64">
+            <video
+              key={playId}
+              ref={videoRef}
+              src="/videos/logo-animation.mp4"
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              onLoadedMetadata={() => {
+                const dur = videoRef.current?.duration;
+                if (dur && Number.isFinite(dur) && dur > 0) {
+                  clearTimer();
+                  fallbackTimerRef.current = window.setTimeout(
+                    () => setVisible(false),
+                    Math.ceil(dur * 1000) + 500
+                  );
+                }
+              }}
+              onEnded={handleClose}
+              onError={handleClose}
+              className="w-full h-full object-contain mix-blend-screen pointer-events-none select-none [mask-image:radial-gradient(closest-side,white_72%,transparent_100%)]"
+            />
+          </div>
 
           <button
             type="button"
-            onClick={() => setVisible(false)}
-            className="absolute bottom-8 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-white/50 hover:text-white transition"
+            onClick={handleClose}
+            className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 px-4 py-2 bg-black/70 hover:bg-[#DA291C] border border-white/25 text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] text-white/90 hover:text-white inline-flex items-center gap-2 transition backdrop-blur-sm"
           >
-            ENTER SHOWROOM <ArrowRight className="w-3.5 h-3.5" />
+            SKIP INTRO <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </motion.div>
       )}

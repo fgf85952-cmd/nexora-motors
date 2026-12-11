@@ -1,25 +1,54 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AppProvider } from "@/components/AppContext";
+import { SplashIntro } from "@/components/SplashIntro";
+import { ComingSoonGate } from "@/components/ComingSoonGate";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL;
 
 export const metadata: Metadata = {
-  title: "Nexora Motors — Direct Japan Used Cars & Luxury JDM Exports",
+  title: {
+    default: "Nexora Motors | Japanese Used Cars & JDM Exports",
+    template: "%s | Nexora Motors"
+  },
   description:
-    "Nexora Motors exports hand-selected, USS/TAA auction-grade Japanese used cars directly from Yokohama, Tokyo, and Kobe to Pakistan and worldwide.",
+    "Buy verified Japanese used cars direct from Yokohama. Browse auction-grade JDM sports cars, luxury sedans and SUVs with export support to Pakistan and worldwide.",
   keywords: [
     "Nexora Motors",
-    "Japan Used Cars",
-    "Japanese Car Auction Export",
-    "USS Tokyo Auctions",
-    "Karachi Port Qasim Car Import",
-    "JDM Sports Cars",
-    "Land Cruiser 300 ZX Japan"
+    "Japanese used cars for sale",
+    "Japan car exports to Pakistan",
+    "JDM cars",
+    "Japanese car auction",
+    "Yokohama car exporter",
+    "used cars Karachi",
+    "Toyota Land Cruiser Japan",
+    "Lexus Japan import"
   ],
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  },
   openGraph: {
-    title: "Nexora Motors — Direct Japan Used Cars & Luxury JDM Exports",
+    type: "website",
+    siteName: "Nexora Motors",
+    locale: "en_US",
+    title: "Nexora Motors | Japanese Used Cars & JDM Exports",
     description:
-      "Hand-selected Grade 4.5 & 5A Japanese vehicles exported directly from Yokohama to Karachi and worldwide.",
-    type: "website"
+      "Browse verified Japanese auction-grade cars and arrange export from Yokohama to Pakistan and worldwide."
+  },
+  twitter: {
+    card: "summary",
+    title: "Nexora Motors | Japanese Used Cars & JDM Exports",
+    description:
+      "Browse verified Japanese auction-grade cars and arrange export from Yokohama to Pakistan and worldwide."
   }
 };
 
@@ -45,7 +74,10 @@ export default function RootLayout({
         >
           SKIP TO CONTENT
         </a>
-        <AppProvider>{children}</AppProvider>
+        <AppProvider>
+          <SplashIntro />
+          <ComingSoonGate>{children}</ComingSoonGate>
+        </AppProvider>
       </body>
     </html>
   );

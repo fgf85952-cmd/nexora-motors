@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bookmark, Check, Copy, X } from "lucide-react";
+import { Bookmark, Check, Copy, ExternalLink, Film, MapPin, X } from "lucide-react";
 import { PORT_FREIGHT_USD } from "@/data/nexoraData";
 import { useApp } from "./AppContext";
 
@@ -10,6 +10,27 @@ export function VehicleModal() {
   const { selectedVehicle, closeVehicleModal, formatPrice, openInquiryModal, toggleGarage, isSavedInGarage, showToast } =
     useApp();
   const [port, setPort] = useState("Karachi / Port Qasim (PK)");
+  const [activePhotoUrl, setActivePhotoUrl] = useState<string>("");
+  const [showVideo, setShowVideo] = useState(false);
+
+  const gallery = useMemo(() => {
+    if (!selectedVehicle) return [];
+    const items = selectedVehicle.mediaGallery || [];
+    if (items.length === 0) {
+      return [{ id: "main", url: selectedVehicle.image, slot: "Thumbnail" as const, alt: selectedVehicle.title }];
+    }
+    const hasMain = items.some((m) => m.url === selectedVehicle.image);
+    return hasMain
+      ? items
+      : [{ id: "main", url: selectedVehicle.image, slot: "Thumbnail" as const, alt: selectedVehicle.title }, ...items];
+  }, [selectedVehicle]);
+
+  useEffect(() => {
+    if (selectedVehicle) {
+      setActivePhotoUrl(selectedVehicle.image);
+      setShowVideo(false);
+    }
+  }, [selectedVehicle]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -51,15 +72,79 @@ export function VehicleModal() {
             </button>
 
             <div className="lg:col-span-7 bg-black flex flex-col">
-              <img
-                src={selectedVehicle.image}
-                alt={`${selectedVehicle.year} ${selectedVehicle.title}`}
-                className="w-full aspect-[16/10] object-cover"
-              />
+              <div className="relative">
+                {showVideo && selectedVehicle.videoUrl ? (
+                  <video
+                    src={selectedVehicle.videoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full aspect-[16/10] bg-black object-contain"
+                  />
+                ) : (
+                  <img
+                    src={activePhotoUrl || selectedVehicle.image}
+                    alt={selectedVehicle.imageAlt || `${selectedVehicle.year} ${selectedVehicle.title}`}
+                    className="w-full aspect-[16/10] object-cover"
+                  />
+                )}
+
+                {selectedVehicle.videoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setShowVideo((p) => !p)}
+                    className="absolute bottom-3 left-3 px-3 py-1.5 bg-black/85 hover:bg-[#DA291C] border border-white/25 text-[10px] font-bold tracking-[0.14em] uppercase inline-flex items-center gap-1.5 transition"
+                  >
+                    <Film className="w-3.5 h-3.5" />
+                    {showVideo ? "VIEW PHOTOS" : "PLAY CAR VIDEO"}
+                  </button>
+                )}
+              </div>
+
+              {/* Multi-Angle Gallery Strip */}
+              {gallery.length > 1 && (
+                <div className="flex gap-2 p-2.5 bg-[#09090b] border-t border-white/10 overflow-x-auto">
+                  {gallery.map((item) => {
+                    const active = !showVideo && (activePhotoUrl || selectedVehicle.image) === item.url;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setShowVideo(false);
+                          setActivePhotoUrl(item.url);
+                        }}
+                        className={`relative w-20 h-14 shrink-0 overflow-hidden border transition ${
+                          active ? "border-[#DA291C] ring-1 ring-[#DA291C]" : "border-white/15 opacity-70 hover:opacity-100"
+                        }`}
+                      >
+                        <img src={item.url} alt={item.alt || item.slot} className="w-full h-full object-cover" />
+                        <span className="absolute inset-x-0 bottom-0 bg-black/75 text-[8px] font-bold uppercase text-center py-0.5 truncate px-1">
+                          {item.slot}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <div className="p-5 sm:p-6 bg-[#09090b] border-t border-white/10">
-                <h4 className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-[#DA291C] uppercase mb-3 sm:mb-4">
-                  VERIFIED JAPAN AUCTION SHEET ({selectedVehicle.auctionHouse} &bull; {selectedVehicle.lotNumber})
-                </h4>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+                  <h4 className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-[#DA291C] uppercase">
+                    VERIFIED JAPAN AUCTION SHEET ({selectedVehicle.auctionHouse} &bull; {selectedVehicle.lotNumber})
+                  </h4>
+                  {selectedVehicle.auctionSheetUrl && (
+                    <a
+                      href={selectedVehicle.auctionSheetUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-zinc-300 hover:text-[#DA291C]"
+                    >
+                      VIEW SHEET <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
+
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="border border-white/15 p-2">
                     <span className="block text-[9px] tracking-widest text-zinc-400">OVERALL</span>
@@ -78,26 +163,70 @@ export function VehicleModal() {
                     <strong className="font-display text-xl sm:text-2xl">PASS</strong>
                   </div>
                 </div>
-                <ul className="mt-4 space-y-1.5 text-xs text-zinc-300">
-                  {selectedVehicle.notes.map((n) => (
-                    <li key={n}>&bull; {n}</li>
-                  ))}
-                </ul>
+
+                {selectedVehicle.notes.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-xs text-zinc-300">
+                    {selectedVehicle.notes.map((n) => (
+                      <li key={n}>&bull; {n}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {selectedVehicle.features && selectedVehicle.features.length > 0 && (
+                  <div className="mt-4 pt-4 border-t border-white/10">
+                    <span className="block text-[9px] tracking-[0.16em] text-zinc-500 uppercase mb-2">
+                      EQUIPPED FEATURES ({selectedVehicle.features.length})
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedVehicle.features.map((f) => (
+                        <span
+                          key={f}
+                          className="px-2 py-1 text-[10px] bg-white/5 border border-white/10 text-zinc-200"
+                        >
+                          {f}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col gap-4">
-              <span className="text-[10px] font-semibold tracking-[0.2em] text-[#DA291C] uppercase">
-                {selectedVehicle.category} &bull; {selectedVehicle.status}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-semibold tracking-[0.2em] text-[#DA291C] uppercase">
+                  {selectedVehicle.category} &bull; {selectedVehicle.status}
+                </span>
+                {selectedVehicle.condition && (
+                  <span className="px-2 py-0.5 bg-white/10 text-[9px] font-bold uppercase tracking-wider">
+                    {selectedVehicle.condition}
+                  </span>
+                )}
+                {selectedVehicle.negotiable && (
+                  <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 text-[9px] font-bold uppercase">
+                    NEGOTIABLE
+                  </span>
+                )}
+              </div>
+
               <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.04em] leading-tight">
                 {selectedVehicle.year} {selectedVehicle.title}
               </h2>
               <p className="text-xs text-zinc-400 leading-relaxed">{selectedVehicle.description}</p>
 
+              {(selectedVehicle.city || selectedVehicle.showroomLocation) && (
+                <p className="text-[11px] text-zinc-400 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#DA291C] shrink-0" />
+                  <span>
+                    {selectedVehicle.showroomLocation || selectedVehicle.city}
+                    {selectedVehicle.importStatus ? ` • ${selectedVehicle.importStatus}` : ""}
+                  </span>
+                </p>
+              )}
+
               <div className="grid grid-cols-2 gap-3 py-3 border-y border-white/10 text-xs">
                 <div>
-                  <span className="block text-[9px] tracking-[0.14em] text-zinc-500">CHASSIS</span>
+                  <span className="block text-[9px] tracking-[0.14em] text-zinc-500">CHASSIS / STOCK</span>
                   <strong>{selectedVehicle.chassis}</strong>
                 </div>
                 <div>
@@ -105,8 +234,11 @@ export function VehicleModal() {
                   <strong>{selectedVehicle.mileageKm.toLocaleString()} KM</strong>
                 </div>
                 <div>
-                  <span className="block text-[9px] tracking-[0.14em] text-zinc-500">ENGINE</span>
-                  <strong>{selectedVehicle.engine}</strong>
+                  <span className="block text-[9px] tracking-[0.14em] text-zinc-500">ENGINE / FUEL</span>
+                  <strong>
+                    {selectedVehicle.engine}
+                    {selectedVehicle.fuelType ? ` (${selectedVehicle.fuelType})` : ""}
+                  </strong>
                 </div>
                 <div>
                   <span className="block text-[9px] tracking-[0.14em] text-zinc-500">DRIVE / TRANS</span>

@@ -3,121 +3,36 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Calendar, ChevronLeft, ChevronRight, Newspaper, X } from "lucide-react";
+import type { NewsDispatchItem } from "@/types";
 import { useApp } from "./AppContext";
-
-interface NewsStory {
-  id: string;
-  tag: string;
-  date: string;
-  headline: string;
-  summary: string;
-  plateKicker: string;
-  platePrimary: string;
-  plateAccent: string;
-  image: string;
-  fullText: string[];
-  inquiryModel: string;
-}
 
 const AUTO_ADVANCE_SECONDS = 5.5;
 
 const FERRARI_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const NEWS_STORIES: NewsStory[] = [
-  {
-    id: "supra-rz-final-allocation",
-    tag: "AUCTION DISPATCH • TOKYO",
-    date: "DEC 2026",
-    headline: "NEXORA DB02 RZ:\nFINAL 6-SPEED JDM\nALLOCATION OPEN",
-    summary:
-      "Hand-picked Grade 5A DB02 GR Supra RZ manual chassis sourced directly from USS Tokyo. Zero accident panels with full Toyota Gazoo Racing service stamps verified in Yokohama.",
-    plateKicker: "Nexora",
-    platePrimary: "DB02",
-    plateAccent: "RZ",
-    image: "/images/hero-supra.jpg",
-    fullText: [
-      "Our Yokohama floor specialists inspected three unmodified Grade 5A DB02 GR Supra RZ units ahead of this week's USS Tokyo premier lane.",
-      "Every allocated chassis includes translated original auction sheets, paint-depth micrometer logs across all panels, and priority Ro-Ro vessel loading at Daikoku Pier.",
-      "Direct CIF clearance and bill-of-lading courier dispatch are coordinated for Port Qasim (Karachi), Jebel Ali, Southampton, and Mombasa."
-    ],
-    inquiryModel: "2023 Toyota GR Supra RZ (DB02 Manual)"
-  },
-  {
-    id: "lc300-zx-yokohama-yard",
-    tag: "FLAGSHIP 4X4 • YOKOHAMA",
-    date: "NOV 2026",
-    headline: "LAND CRUISER 300:\nGRADE 5A MODELLISTA\nBATCH READY TO SHIP",
-    summary:
-      "Seven Precious White Pearl ZX diesels cleared pre-export radiation & JEVIC odometer inspection this morning at our Daikoku-futo staging facility.",
-    plateKicker: "Nexora",
-    platePrimary: "LC300",
-    plateAccent: "ZX",
-    image: "/images/hero-landcruiser.jpg",
-    fullText: [
-      "Demand for untouched Grade 5A Land Cruiser 300 ZX Modellista units continues to accelerate across Pakistan, UAE, and East Africa.",
-      "All seven units in our Yokohama staging yard carry under 15,000 verified kilometers, factory cool boxes, rear entertainment packages, and complete smart key sets.",
-      "Buyers can reserve a unit outright at published FOB USD rates or schedule a live WhatsApp walkaround inspection from Yokohama port."
-    ],
-    inquiryModel: "2023 Toyota Land Cruiser 300 ZX Modellista"
-  },
-  {
-    id: "lexus-lc500-kobe",
-    tag: "V8 GRAND TOURER • HAA KOBE",
-    date: "NOV 2026",
-    headline: "LEXUS LC 500 GT:\nLAST NATURALLY\nASPIRATED V8 UNITS",
-    summary:
-      "Collector-grade S-Package LC 500s featuring factory carbon roof panels and Mark Levinson acoustics, inspected live on the HAA Kobe auction floor.",
-    plateKicker: "Nexora",
-    platePrimary: "LC500",
-    plateAccent: "V8",
-    image: "/images/car-lexus.jpg",
-    fullText: [
-      "Featuring Yamaha-tuned 5.0-liter 2UR-GSE V8 powertrains, clean Grade 4.5+ Lexus LC 500 coupes are becoming scarce at Japanese domestic auctions.",
-      "Nexora inspectors conduct cold-start acoustic checks, active spoiler actuators, and carbonweave roof inspections prior to placing any live floor bid.",
-      "Original Japanese dealership service booklets and export deregistration certificates travel directly via tracked DHL Express."
-    ],
-    inquiryModel: "2020 Lexus LC 500 S-Package"
-  },
-  {
-    id: "yokohama-direct-roro",
-    tag: "PORT LOGISTICS • DAIKOKU",
-    date: "OCT 2026",
-    headline: "DAIKOKU PIER EXPRESS:\n22-DAY RO-RO SAILING\nSCHEDULE EXPANDED",
-    summary:
-      "Additional bi-weekly dedicated car carrier sailings locked from Yokohama Daikoku Pier to Karachi Port Qasim and Dubai Jebel Ali with full marine insurance.",
-    plateKicker: "Nexora",
-    platePrimary: "PORT",
-    plateAccent: "042W",
-    image: "/images/editorial-auction.jpg",
-    fullText: [
-      "Through direct carrier slot allocations at Daikoku Pier, Nexora Motors reduces port dwell time to under 96 hours after Japanese customs clearance.",
-      "Every shipment includes real-time milestone updates synced directly inside your verified Nexora Buyer Profile dashboard from hammer fall to destination arrival.",
-      "Flat transparent freight rates eliminate hidden port storage or intermediary clearing markups."
-    ],
-    inquiryModel: "Custom Japan Auction & Ro-Ro Slot Booking"
-  }
-];
-
 export function EditorialNewsSection() {
-  const { openInquiryModal } = useApp();
+  const { openInquiryModal, dispatches } = useApp();
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
-  const [activeArticle, setActiveArticle] = useState<NewsStory | null>(null);
+  const [activeArticle, setActiveArticle] = useState<NewsDispatchItem | null>(null);
   const [showArchive, setShowArchive] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  const current = NEWS_STORIES[index];
+  const safeIdx = dispatches.length > 0 ? index % dispatches.length : 0;
+  const current = dispatches[safeIdx];
 
   const handleNext = useCallback(() => {
+    if (dispatches.length === 0) return;
     setDirection(1);
-    setIndex((prev) => (prev + 1) % NEWS_STORIES.length);
-  }, []);
+    setIndex((prev) => (prev + 1) % dispatches.length);
+  }, [dispatches.length]);
 
   const handlePrev = useCallback(() => {
+    if (dispatches.length === 0) return;
     setDirection(-1);
-    setIndex((prev) => (prev - 1 + NEWS_STORIES.length) % NEWS_STORIES.length);
-  }, []);
+    setIndex((prev) => (prev - 1 + dispatches.length) % dispatches.length);
+  }, [dispatches.length]);
 
   const handleDotSelect = (targetIdx: number) => {
     setDirection(targetIdx >= index ? 1 : -1);
@@ -144,14 +59,14 @@ export function EditorialNewsSection() {
       onMouseLeave={() => setPaused(false)}
       className="relative py-14 sm:py-24 lg:py-28 bg-white text-zinc-950 dark:bg-[#080808] dark:text-white border-t border-zinc-200 dark:border-white/10 overflow-hidden"
     >
-      {/* Desktop Edge Left / Right Navigation Chevrons */}
+      {/* Tablet & Desktop Edge Left / Right Navigation Chevrons */}
       <motion.button
         type="button"
         whileHover={{ scale: 1.08, x: -2 }}
         whileTap={{ scale: 0.94 }}
         onClick={handlePrev}
         aria-label="Previous featured story"
-        className="hidden md:flex items-center justify-center w-11 h-11 rounded-full absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-10 text-zinc-700 dark:text-zinc-300 hover:text-[#DA291C] dark:hover:text-[#DA291C] hover:bg-zinc-100 dark:hover:bg-white/5 transition"
+        className="hidden md:flex items-center justify-center w-10 h-10 lg:w-11 lg:h-11 rounded-full absolute left-2 md:left-3 lg:left-8 top-1/2 -translate-y-1/2 z-10 text-zinc-700 dark:text-zinc-300 hover:text-[#DA291C] dark:hover:text-[#DA291C] hover:bg-zinc-100 dark:hover:bg-white/5 transition"
       >
         <ChevronLeft className="w-5 h-5" />
       </motion.button>
@@ -162,14 +77,14 @@ export function EditorialNewsSection() {
         whileTap={{ scale: 0.94 }}
         onClick={handleNext}
         aria-label="Next featured story"
-        className="hidden md:flex items-center justify-center w-11 h-11 rounded-full absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-10 text-zinc-700 dark:text-zinc-300 hover:text-[#DA291C] dark:hover:text-[#DA291C] hover:bg-zinc-100 dark:hover:bg-white/5 transition"
+        className="hidden md:flex items-center justify-center w-10 h-10 lg:w-11 lg:h-11 rounded-full absolute right-2 md:right-3 lg:right-8 top-1/2 -translate-y-1/2 z-10 text-zinc-700 dark:text-zinc-300 hover:text-[#DA291C] dark:hover:text-[#DA291C] hover:bg-zinc-100 dark:hover:bg-white/5 transition"
       >
         <ChevronRight className="w-5 h-5" />
       </motion.button>
 
-      <div className="max-w-[1060px] mx-auto px-5 sm:px-14">
+      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 md:px-14 lg:px-16">
         <div
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center"
+          className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 lg:gap-12 items-center"
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0]?.clientX ?? null;
           }}
@@ -184,8 +99,8 @@ export function EditorialNewsSection() {
             touchStartX.current = null;
           }}
         >
-          {/* Portrait Collector Plate Frame: TOP on Mobile (order-1), RIGHT on Desktop (lg:order-2) */}
-          <div className="order-1 lg:order-2 lg:col-span-7 flex justify-center lg:justify-end">
+          {/* Collector Frame: FULL-WIDTH TOP on Mobile (order-1), RIGHT Column on Tablet & PC (md:order-2) */}
+          <div className="order-1 md:order-2 md:col-span-7 flex justify-center md:justify-end">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.id}
@@ -204,7 +119,7 @@ export function EditorialNewsSection() {
                   }
                 }}
                 aria-label={`Read dispatch: ${current.headline.replace(/\n/g, " ")}`}
-                className="w-full max-w-[380px] sm:max-w-[430px] aspect-[4/4.3] sm:aspect-[4/4.65] bg-[#191919] relative overflow-hidden shadow-2xl cursor-pointer group border border-zinc-200 dark:border-white/10"
+                className="w-full md:max-w-[440px] lg:max-w-[490px] aspect-[4/3.6] md:aspect-[4/4.65] bg-[#191919] relative overflow-hidden shadow-2xl cursor-pointer group border border-zinc-200 dark:border-white/10"
               >
                 {/* Moody Ken Burns slow zoom photo */}
                 <motion.img
@@ -262,8 +177,8 @@ export function EditorialNewsSection() {
             </AnimatePresence>
           </div>
 
-          {/* Editorial Text Column: BELOW on Mobile (order-2), LEFT on Desktop (lg:order-1) */}
-          <div className="order-2 lg:order-1 lg:col-span-5 min-h-[220px] sm:min-h-[260px] flex flex-col justify-center">
+          {/* Editorial Text Column: BELOW on Mobile (order-2), LEFT on Tablet & PC (md:order-1) */}
+          <div className="order-2 md:order-1 md:col-span-5 min-h-[210px] md:min-h-[260px] flex flex-col justify-center">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.id}
@@ -298,20 +213,11 @@ export function EditorialNewsSection() {
           </div>
         </div>
 
-        {/* Bottom Pagination Dots (with Ferrari Red SVG Progress Ring) + Line + VIEW ALL NEWS */}
-        <div className="mt-10 sm:mt-16 flex flex-wrap items-center justify-center gap-4 sm:gap-7">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous story"
-            className="md:hidden p-2 text-zinc-600 dark:text-zinc-300 hover:text-[#DA291C]"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-
+        {/* Bottom Pagination Dots (with Ferrari Red SVG Progress Ring) + Hairline + VIEW ALL NEWS */}
+        <div className="mt-9 sm:mt-14 md:mt-16 flex items-center justify-center gap-4 sm:gap-7">
           <div className="flex items-center gap-3.5" role="tablist" aria-label="Story pagination">
-            {NEWS_STORIES.map((story, idx) => {
-              const active = idx === index;
+            {dispatches.map((story, idx) => {
+              const active = idx === safeIdx;
               return (
                 <button
                   key={story.id}
@@ -362,21 +268,12 @@ export function EditorialNewsSection() {
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next story"
-            className="md:hidden p-2 text-zinc-600 dark:text-zinc-300 hover:text-[#DA291C]"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-
-          <span className="hidden sm:block w-16 md:w-24 h-px bg-zinc-900/75 dark:bg-white/40" />
+          <span className="w-12 sm:w-16 md:w-24 h-px bg-zinc-900/75 dark:bg-white/40" />
 
           <button
             type="button"
             onClick={() => setShowArchive(true)}
-            className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-zinc-900 dark:text-white hover:text-[#DA291C] transition"
+            className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-zinc-900 dark:text-white hover:text-[#DA291C] transition whitespace-nowrap"
           >
             VIEW ALL NEWS
           </button>
@@ -493,7 +390,7 @@ export function EditorialNewsSection() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {NEWS_STORIES.map((story, idx) => (
+              {dispatches.map((story, idx) => (
                 <article
                   key={story.id}
                   className="border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/40 overflow-hidden flex flex-col"

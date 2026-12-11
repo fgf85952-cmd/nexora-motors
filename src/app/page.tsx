@@ -1,5 +1,4 @@
 import React from "react";
-import { SplashIntro } from "@/components/SplashIntro";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { BrandReelSection } from "@/components/BrandReelSection";
@@ -17,7 +16,6 @@ import { AuthAndPortal } from "@/components/AuthAndPortal";
 export default function HomePage() {
   return (
     <>
-      <SplashIntro />
       <Navbar />
       <main id="main-content">
         <HeroSection />

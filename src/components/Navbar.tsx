@@ -51,7 +51,7 @@ export function Navbar() {
       >
         <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0" aria-label="Nexora Motors Home">
-            <NexoraCrest className={`w-7 h-8 sm:w-8 sm:h-9 shrink-0 ${scrolled && theme === "light" ? "text-zinc-900" : "text-white"}`} />
+            <NexoraCrest className="w-10 h-7 sm:w-12 sm:h-8 shrink-0" />
             <div className="flex flex-col leading-tight min-w-0">
               <span
                 className={`font-display text-lg sm:text-xl font-bold tracking-[0.14em] sm:tracking-[0.16em] whitespace-nowrap ${
@@ -175,9 +175,12 @@ export function Navbar() {
             aria-label="Mobile Menu"
           >
             <div className="flex items-center justify-between pb-3.5 border-b border-white/10">
-              <span className="text-[11px] font-semibold tracking-[0.2em] text-zinc-400">
-                NEXORA MOTORS &bull; JAPAN DIRECT
-              </span>
+              <div className="flex items-center gap-2.5">
+                <NexoraCrest className="w-8 h-6 shrink-0" />
+                <span className="text-[11px] font-semibold tracking-[0.2em] text-zinc-300">
+                  NEXORA MOTORS &bull; JAPAN DIRECT
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

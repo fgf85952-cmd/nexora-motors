@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/nexoraData";
+import { EditorialHorizontalTrack } from "./EditorialHorizontalTrack";
 
 export function TestimonialsSection() {
   return (
@@ -12,7 +12,7 @@ export function TestimonialsSection() {
       className="py-16 sm:py-24 bg-zinc-100 text-zinc-900 dark:bg-black dark:text-white border-t border-zinc-200 dark:border-white/10"
     >
       <div className="max-w-[1380px] mx-auto px-5 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-10">
           <div>
             <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-[#DA291C] uppercase">
               VERIFIED CLIENT DELIVERIES
@@ -26,15 +26,15 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-          {TESTIMONIALS.map((item, idx) => (
-            <motion.blockquote
+        <EditorialHorizontalTrack
+          infiniteLoop
+          label={`${TESTIMONIALS.length} VERIFIED DELIVERIES • INFINITE LOOP SCROLL (LEFT ↔ RIGHT)`}
+          ariaLabel="Client and dealer reviews"
+        >
+          {TESTIMONIALS.map((item) => (
+            <blockquote
               key={item.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="p-6 sm:p-8 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/15 flex flex-col justify-between"
+              className="w-[84vw] sm:w-[340px] md:w-[385px] lg:w-[410px] shrink-0 p-6 sm:p-8 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-white/15 flex flex-col justify-between hover:border-[#DA291C]/50 transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
@@ -59,9 +59,9 @@ export function TestimonialsSection() {
                   {item.vehicle}
                 </span>
               </footer>
-            </motion.blockquote>
+            </blockquote>
           ))}
-        </div>
+        </EditorialHorizontalTrack>
       </div>
     </section>
   );

@@ -1,13 +1,12 @@
 import React from "react";
 
-export function NexoraCrest({ className = "w-8 h-9" }: { className?: string }) {
+export function NexoraCrest({ className = "w-11 h-8" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M2 3H42V29C42 40.5 22 49.5 22 49.5C22 49.5 2 40.5 2 29V3Z" stroke="currentColor" strokeWidth="2" fill="#0A0A0A" />
-      <rect x="4" y="5" width="36" height="4.5" fill="#DA291C" />
-      <path d="M13 36V16H17.5L26.5 29.2V16H31V36H26.5L17.5 22.8V36H13Z" fill="#FFFFFF" />
-      <circle cx="22" cy="42.5" r="1.6" fill="#DA291C" />
-    </svg>
+    <img
+      src="/images/nexora-logo.png"
+      alt="Nexora Motors Logo"
+      className={`${className} object-contain select-none drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]`}
+    />
   );
 }
 

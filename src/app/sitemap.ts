@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { BRANDS } from "@/data/nexoraData";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL;
+  if (!configuredSiteUrl) return [];
+
+  const baseUrl = new URL(configuredSiteUrl);
+  const routes = [
+    { path: "/", priority: 1 },
+    { path: "/how-to-buy", priority: 0.8 },
+    ...BRANDS.map((brand) => ({ path: `/brands/${brand.slug}`, priority: 0.7 }))
+  ];
+
+  return routes.map(({ path, priority }) => ({
+    url: new URL(path, baseUrl).toString(),
+    changeFrequency: "weekly",
+    priority
+  }));
+}

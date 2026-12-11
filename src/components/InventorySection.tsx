@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Bookmark, Check, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Search } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
 import { useApp } from "./AppContext";
+import { EditorialHorizontalTrack } from "./EditorialHorizontalTrack";
 
 const CATEGORIES = ["ALL", "JDM SPORTS", "LUXURY SEDANS", "SUV & 4X4"] as const;
 
@@ -14,14 +15,6 @@ export function InventorySection() {
   const [brand, setBrand] = useState<string>("ALL");
   const [grade, setGrade] = useState<string>("ALL");
   const [search, setSearch] = useState("");
-  const trackRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollTrack = (dir: -1 | 1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.max(320, el.clientWidth * 0.72);
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
-  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -134,35 +127,10 @@ export function InventorySection() {
             </button>
           </div>
         ) : (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-zinc-500 dark:text-zinc-400">
-                SHOWING {filtered.length} VERIFIED UNITS &bull; SWIPE OR SCROLL &rarr;
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(-1)}
-                  aria-label="Scroll inventory left"
-                  className="w-9 h-9 border border-zinc-300 dark:border-white/20 bg-white dark:bg-[#111113] flex items-center justify-center hover:border-[#DA291C] hover:text-[#DA291C] transition"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(1)}
-                  aria-label="Scroll inventory right"
-                  className="w-9 h-9 border border-zinc-300 dark:border-white/20 bg-white dark:bg-[#111113] flex items-center justify-center hover:border-[#DA291C] hover:text-[#DA291C] transition"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div
-              ref={trackRef}
-              className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-zinc-200 dark:[&::-webkit-scrollbar-track]:bg-white/10 [&::-webkit-scrollbar-thumb]:bg-[#DA291C]/80"
-            >
+          <EditorialHorizontalTrack
+            label={`SHOWING ${filtered.length} VERIFIED UNITS • DRAG OR SWIPE →`}
+            ariaLabel="Japanese stock inventory"
+          >
               {filtered.map((v, i) => {
                 const saved = isSavedInGarage(v.id);
                 return (
@@ -247,8 +215,7 @@ export function InventorySection() {
                 </motion.article>
               );
               })}
-            </div>
-          </div>
+          </EditorialHorizontalTrack>
         )}
       </div>
     </section>

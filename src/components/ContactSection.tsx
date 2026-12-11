@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { PORT_FREIGHT_USD } from "@/data/nexoraData";
 import { useApp } from "./AppContext";
 
 export function ContactSection() {
-  const { logOrder, showToast } = useApp();
+  const { logOrder, showToast, contactWhatsapp } = useApp();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -14,6 +14,7 @@ export function ContactSection() {
   const [port, setPort] = useState("Karachi / Port Qasim (PK)");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const whatsappDigits = contactWhatsapp.replace(/\D/g, "");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,8 +67,19 @@ export function ContactSection() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Phone className="w-4 h-4 text-[#DA291C] shrink-0" />
-              <span>+81 45-500-8820 (Yokohama) &bull; +92 300 0000000 (Karachi)</span>
+              <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+              {whatsappDigits ? (
+                <a
+                  href={`https://wa.me/${whatsappDigits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition"
+                >
+                  CHAT ON WHATSAPP · {contactWhatsapp}
+                </a>
+              ) : (
+                <span className="text-zinc-500">WhatsApp contact coming soon</span>
+              )}
             </div>
             <div className="flex items-center gap-3">
               <Mail className="w-4 h-4 text-[#DA291C] shrink-0" />

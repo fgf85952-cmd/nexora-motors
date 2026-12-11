@@ -52,7 +52,7 @@ export function Footer() {
       <div className="max-w-[1380px] mx-auto px-5 sm:px-6 py-14 sm:py-16">
         <div className="flex flex-wrap items-center justify-between gap-6 pb-9 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <NexoraCrest className="w-8 h-9 text-white" />
+            <NexoraCrest className="w-12 h-8 shrink-0" />
             <div>
               <span className="font-display text-xl font-bold tracking-[0.16em] block">NEXORA MOTORS</span>
               <span className="text-[9px] tracking-[0.24em] text-zinc-400">JAPAN AUTOMOTIVE EXPORT HOUSE</span>

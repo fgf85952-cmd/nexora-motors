@@ -146,27 +146,28 @@ function MosaicSpotlightCard({
 }
 
 export function SplitShowcaseSection() {
-  const { vehicles, openVehicleModal, openInquiryModal, formatPrice } = useApp();
+  const { vehicles, greatestHits, openVehicleModal, openInquiryModal } = useApp();
   const [activeIdx, setActiveIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
 
   const slides = React.useMemo(() => {
-    if (vehicles.length >= 5) {
-      return vehicles.slice(0, 7).map((v) => ({
-        id: v.id,
-        brand: v.brand,
-        title: v.title,
-        subtitle: `GRADE ${v.grade} • ${v.chassis} • ${formatPrice(v.fobUsd)} FOB`,
-        image: v.image,
-        vehicle: v
-      }));
-    }
-    return EXTRA_GALLERY.map((g, i) => ({
+    const source = greatestHits.length > 0 ? greatestHits : EXTRA_GALLERY.map((g) => ({
       ...g,
       subtitle: "JAPAN DIRECT AUCTION ICON",
-      vehicle: vehicles[i % Math.max(vehicles.length, 1)] || null
+      vehicleId: undefined
     }));
-  }, [vehicles, formatPrice]);
+    return source.map((g, i) => ({
+      id: g.id,
+      brand: g.brand,
+      title: g.title,
+      subtitle: g.subtitle,
+      image: g.image,
+      vehicle:
+        (g.vehicleId ? vehicles.find((v) => v.id === g.vehicleId) : undefined) ||
+        vehicles[i % Math.max(vehicles.length, 1)] ||
+        null
+    }));
+  }, [greatestHits, vehicles]);
 
   useEffect(() => {
     if (!playing || slides.length === 0) return;

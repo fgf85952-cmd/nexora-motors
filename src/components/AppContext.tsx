@@ -1,11 +1,37 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
-import { CurrencyCode, MemberUser, OrderRecord, ShipmentInfo, ThemeMode, Vehicle } from "@/types";
-import { CURRENCY_CONFIG, VEHICLES as DEFAULT_VEHICLES } from "@/data/nexoraData";
+import {
+  CurrencyCode,
+  GreatestHitItem,
+  MemberUser,
+  NewsDispatchItem,
+  OrderRecord,
+  ShipmentInfo,
+  ThemeMode,
+  Vehicle
+} from "@/types";
+import {
+  CURRENCY_CONFIG,
+  DEFAULT_DISPATCHES,
+  DEFAULT_GREATEST_HITS,
+  VEHICLES as DEFAULT_VEHICLES
+} from "@/data/nexoraData";
 import { supabase } from "@/lib/supabaseClient";
+import {
+  deleteCarFromSupabase,
+  fetchContactWhatsappSetting,
+  fetchCarsFromSupabase,
+  fetchComingSoonSetting,
+  fetchGreatestHitsSetting,
+  isAdminUser,
+  saveComingSoonSetting,
+  saveContactWhatsappSetting,
+  saveGreatestHitsSetting,
+  upsertCarInSupabase
+} from "@/lib/supabaseCars";
 
 interface AuthResult {
   error?: string;
@@ -19,14 +45,28 @@ interface AppContextValue {
   setCurrency: (c: CurrencyCode) => void;
   formatPrice: (usd: number) => string;
   vehicles: Vehicle[];
-  addVehicle: (v: Omit<Vehicle, "id">) => void;
-  updateVehicleStatus: (id: string, status: string, fobUsd?: number) => void;
-  deleteVehicle: (id: string) => void;
+  allVehicles: Vehicle[];
+  supabaseSchemaReady: boolean | null;
+  supabaseLastSyncError: string | null;
+  refreshVehiclesFromDb: () => Promise<void>;
+  addVehicle: (v: Omit<Vehicle, "id">) => Promise<Vehicle>;
+  saveFullVehicle: (v: Vehicle) => Promise<void>;
+  updateVehicleStatus: (id: string, status: string, fobUsd?: number) => Promise<void>;
+  duplicateVehicle: (id: string) => Promise<Vehicle | null>;
+  deleteVehicle: (id: string) => Promise<void>;
   adminOrders: OrderRecord[];
   updateOrderStatus: (id: string, status: string) => void;
   deleteOrder: (id: string) => void;
   shipment: ShipmentInfo;
   updateShipment: (next: ShipmentInfo) => void;
+  dispatches: NewsDispatchItem[];
+  updateDispatch: (id: string, next: NewsDispatchItem) => void;
+  resetDispatches: () => void;
+  greatestHits: GreatestHitItem[];
+  saveGreatestHit: (item: GreatestHitItem) => Promise<void>;
+  deleteGreatestHit: (id: string) => Promise<void>;
+  reorderGreatestHits: (nextOrder: GreatestHitItem[]) => Promise<void>;
+  resetGreatestHits: () => Promise<void>;
   selectedVehicle: Vehicle | null;
   openVehicleModal: (v: Vehicle) => void;
   closeVehicleModal: () => void;
@@ -39,6 +79,7 @@ interface AppContextValue {
   closeAuthModal: () => void;
   openPortalPanel: () => void;
   currentUser: MemberUser | null;
+  isAdmin: boolean;
   authLoading: boolean;
   loginWithCredentials: (email: string, password: string) => Promise<AuthResult>;
   registerAccount: (payload: {
@@ -56,12 +97,21 @@ interface AppContextValue {
   logOrder: (vehicle: string, port: string, notes: string, buyerName?: string, buyerPhone?: string) => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
+  comingSoon: boolean;
+  comingSoonReady: boolean;
+  setComingSoonMode: (enabled: boolean) => Promise<void>;
+  contactWhatsapp: string;
+  saveContactWhatsapp: (phone: string) => Promise<void>;
 }
 
 const STORAGE_THEME = "nexora_theme_v1";
-const STORAGE_VEHICLES = "nexora_admin_vehicles_v1";
+const STORAGE_VEHICLES = "nexora_admin_vehicles_v2";
 const STORAGE_ORDERS = "nexora_admin_orders_v1";
 const STORAGE_SHIPMENT = "nexora_admin_shipment_v1";
+const STORAGE_DISPATCHES = "nexora_admin_dispatches_v1";
+const STORAGE_GREATEST_HITS = "nexora_admin_greatest_hits_v1";
+const STORAGE_COMING_SOON = "nexora_coming_soon_v1";
+const STORAGE_CONTACT_WHATSAPP = "nexora_contact_whatsapp_v1";
 
 const DEFAULT_SHIPMENT: ShipmentInfo = {
   vessel: "M/V MORNING LOTUS",
@@ -96,6 +146,7 @@ const DEFAULT_ADMIN_ORDERS: OrderRecord[] = [
 
 function mapSupabaseUser(user: User): MemberUser {
   const meta = user.user_metadata || {};
+  const appMeta = user.app_metadata || {};
   return {
     id: user.id,
     name: String(meta.full_name || user.email?.split("@")[0] || "Nexora Client"),
@@ -105,7 +156,8 @@ function mapSupabaseUser(user: User): MemberUser {
     port: String(meta.destination_port || "Karachi / Port Qasim (PK)"),
     password: "",
     garage: Array.isArray(meta.garage) ? (meta.garage as string[]) : [],
-    orders: Array.isArray(meta.orders) ? (meta.orders as OrderRecord[]) : []
+    orders: Array.isArray(meta.orders) ? (meta.orders as OrderRecord[]) : [],
+    role: typeof appMeta.role === "string" ? appMeta.role : undefined
   };
 }
 
@@ -115,9 +167,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [currency, setCurrencyState] = useState<CurrencyCode>("USD");
-  const [vehicles, setVehicles] = useState<Vehicle[]>(DEFAULT_VEHICLES);
+  const [allVehicles, setAllVehicles] = useState<Vehicle[]>(
+    DEFAULT_VEHICLES.map((v) => ({ ...v, publishStatus: v.publishStatus || "published" }))
+  );
+  const [supabaseSchemaReady, setSupabaseSchemaReady] = useState<boolean | null>(null);
+  const [supabaseLastSyncError, setSupabaseLastSyncError] = useState<string | null>(null);
+
   const [adminOrders, setAdminOrders] = useState<OrderRecord[]>(DEFAULT_ADMIN_ORDERS);
   const [shipment, setShipment] = useState<ShipmentInfo>(DEFAULT_SHIPMENT);
+  const [dispatches, setDispatches] = useState<NewsDispatchItem[]>(DEFAULT_DISPATCHES);
+  const [greatestHits, setGreatestHits] = useState<GreatestHitItem[]>(DEFAULT_GREATEST_HITS);
 
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [inquiryOpen, setInquiryOpen] = useState(false);
@@ -126,6 +185,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [currentUser, setCurrentUser] = useState<MemberUser | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [comingSoon, setComingSoonState] = useState<boolean>(true);
+  const [comingSoonReady, setComingSoonReady] = useState<boolean>(false);
+  const comingSoonChangeVersion = useRef(0);
+  const [contactWhatsapp, setContactWhatsapp] = useState("");
+  const contactWhatsappChangeVersion = useRef(0);
+
+  const isAdmin = useMemo(() => isAdminUser(currentUser), [currentUser]);
+
+  // Only expose non-draft listings on the public storefront
+  const vehicles = useMemo(
+    () => allVehicles.filter((v) => v.publishStatus !== "draft"),
+    [allVehicles]
+  );
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -133,6 +205,34 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setToastMessage((prev) => (prev === msg ? null : prev));
     }, 4200);
   }, []);
+
+  const persistLocalVehicles = useCallback((next: Vehicle[]) => {
+    setAllVehicles(next);
+    try {
+      localStorage.setItem(STORAGE_VEHICLES, JSON.stringify(next));
+    } catch {
+      // ignore storage quota errors on large local preview images
+    }
+  }, []);
+
+  const refreshVehiclesFromDb = useCallback(async () => {
+    const res = await fetchCarsFromSupabase();
+    setSupabaseSchemaReady(res.schemaReady);
+    if (!res.ok) {
+      setSupabaseLastSyncError(res.error || "Unable to fetch cars from Supabase.");
+      return;
+    }
+    setSupabaseLastSyncError(null);
+    if (res.vehicles.length > 0) {
+      // Merge DB cars with default showcase cars unless DB overrides same ID
+      const dbIds = new Set(res.vehicles.map((d) => d.id));
+      const seededRemainder = DEFAULT_VEHICLES.filter((d) => !dbIds.has(d.id)).map((d) => ({
+        ...d,
+        publishStatus: "published" as const
+      }));
+      persistLocalVehicles([...res.vehicles, ...seededRemainder]);
+    }
+  }, [persistLocalVehicles]);
 
   useEffect(() => {
     try {
@@ -142,16 +242,97 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.classList.toggle("dark", initialTheme === "dark");
 
       const rawVeh = localStorage.getItem(STORAGE_VEHICLES);
-      if (rawVeh) setVehicles(JSON.parse(rawVeh) as Vehicle[]);
+      if (rawVeh) setAllVehicles(JSON.parse(rawVeh) as Vehicle[]);
 
       const rawOrd = localStorage.getItem(STORAGE_ORDERS);
       if (rawOrd) setAdminOrders(JSON.parse(rawOrd) as OrderRecord[]);
 
       const rawShip = localStorage.getItem(STORAGE_SHIPMENT);
       if (rawShip) setShipment(JSON.parse(rawShip) as ShipmentInfo);
+
+      const rawDisp = localStorage.getItem(STORAGE_DISPATCHES);
+      if (rawDisp) setDispatches(JSON.parse(rawDisp) as NewsDispatchItem[]);
+
+      const rawGh = localStorage.getItem(STORAGE_GREATEST_HITS);
+      if (rawGh) {
+        const parsedGh = JSON.parse(rawGh) as GreatestHitItem[];
+        if (Array.isArray(parsedGh) && parsedGh.length > 0) {
+          setGreatestHits(parsedGh);
+        }
+      }
+
+      const rawComingSoon = localStorage.getItem(STORAGE_COMING_SOON);
+      if (rawComingSoon === "false") {
+        setComingSoonState(false);
+      } else {
+        setComingSoonState(true);
+      }
+
+      const savedContactWhatsapp = localStorage.getItem(STORAGE_CONTACT_WHATSAPP);
+      if (savedContactWhatsapp) setContactWhatsapp(savedContactWhatsapp);
     } catch {
       // ignore storage errors
+    } finally {
+      setComingSoonReady(true);
     }
+
+    const comingSoonVersionAtFetch = comingSoonChangeVersion.current;
+    fetchComingSoonSetting().then((res) => {
+      if (comingSoonChangeVersion.current === comingSoonVersionAtFetch && res.ok && typeof res.enabled === "boolean") {
+        setComingSoonState(res.enabled);
+        try {
+          localStorage.setItem(STORAGE_COMING_SOON, String(res.enabled));
+        } catch {
+          // ignore
+        }
+      }
+    });
+
+    const contactWhatsappVersionAtFetch = contactWhatsappChangeVersion.current;
+    fetchContactWhatsappSetting().then((res) => {
+      if (contactWhatsappChangeVersion.current !== contactWhatsappVersionAtFetch || !res.ok || res.phone === undefined) {
+        return;
+      }
+      setContactWhatsapp(res.phone);
+      try {
+        localStorage.setItem(STORAGE_CONTACT_WHATSAPP, res.phone);
+      } catch {
+        // ignore
+      }
+    });
+
+    fetchGreatestHitsSetting().then((res) => {
+      if (res.ok && res.items && res.items.length > 0) {
+        setGreatestHits(res.items);
+        try {
+          localStorage.setItem(STORAGE_GREATEST_HITS, JSON.stringify(res.items));
+        } catch {
+          // ignore
+        }
+      }
+    });
+
+    const onStorageSync = (e: StorageEvent) => {
+      if (e.key === STORAGE_COMING_SOON && e.newValue !== null) {
+        comingSoonChangeVersion.current += 1;
+        setComingSoonState(e.newValue !== "false");
+      }
+      if (e.key === STORAGE_CONTACT_WHATSAPP && e.newValue !== null) {
+        contactWhatsappChangeVersion.current += 1;
+        setContactWhatsapp(e.newValue);
+      }
+      if (e.key === STORAGE_GREATEST_HITS && e.newValue !== null) {
+        try {
+          const parsed = JSON.parse(e.newValue) as GreatestHitItem[];
+          if (Array.isArray(parsed) && parsed.length > 0) setGreatestHits(parsed);
+        } catch {
+          // ignore
+        }
+      }
+    };
+    window.addEventListener("storage", onStorageSync);
+
+    refreshVehiclesFromDb();
 
     supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user) {
@@ -168,9 +349,58 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
 
     return () => {
+      window.removeEventListener("storage", onStorageSync);
       listener.subscription.unsubscribe();
     };
-  }, []);
+  }, [refreshVehiclesFromDb]);
+
+  const setComingSoonMode = useCallback(
+    async (enabled: boolean) => {
+      comingSoonChangeVersion.current += 1;
+      setComingSoonState(enabled);
+      try {
+        localStorage.setItem(STORAGE_COMING_SOON, String(enabled));
+      } catch {
+        // ignore
+      }
+      const res = await saveComingSoonSetting(enabled);
+      if (res.ok) {
+        showToast(
+          enabled
+            ? "Coming Soon ON — All public pages locked except /admin (Synced to Supabase)."
+            : "Coming Soon OFF — Full Auction House & Website are now LIVE (Synced to Supabase)!"
+        );
+      } else {
+        showToast(
+          `Coming Soon ${enabled ? "ON" : "OFF"} on this device only. Supabase sync failed: ${
+            res.error || "Unknown error"
+          }`
+        );
+      }
+    },
+    [showToast]
+  );
+
+  const saveContactWhatsapp = useCallback(
+    async (phone: string) => {
+      const nextPhone = phone.trim();
+      contactWhatsappChangeVersion.current += 1;
+      setContactWhatsapp(nextPhone);
+      try {
+        localStorage.setItem(STORAGE_CONTACT_WHATSAPP, nextPhone);
+      } catch {
+        // ignore storage errors
+      }
+
+      const res = await saveContactWhatsappSetting(nextPhone);
+      showToast(
+        res.ok
+          ? "Contact WhatsApp number saved and synced to Supabase."
+          : `WhatsApp number saved on this device only. Supabase sync failed: ${res.error || "Unknown error"}`
+      );
+    },
+    [showToast]
+  );
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -207,32 +437,110 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [currency]
   );
 
-  const saveVehicles = (next: Vehicle[]) => {
-    setVehicles(next);
-    try {
-      localStorage.setItem(STORAGE_VEHICLES, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-  };
+  const saveFullVehicle = useCallback(
+    async (vehicle: Vehicle) => {
+      const exists = allVehicles.some((v) => v.id === vehicle.id);
+      const stamped: Vehicle = {
+        ...vehicle,
+        createdAt: vehicle.createdAt || new Date().toISOString()
+      };
+      const next = exists
+        ? allVehicles.map((v) => (v.id === stamped.id ? stamped : v))
+        : [stamped, ...allVehicles];
 
-  const addVehicle = (v: Omit<Vehicle, "id">) => {
-    const newVeh: Vehicle = { ...v, id: `veh-${Date.now()}` };
-    saveVehicles([newVeh, ...vehicles]);
-    showToast(`Added ${v.year} ${v.title} to live inventory.`);
-  };
+      persistLocalVehicles(next);
 
-  const updateVehicleStatus = (id: string, status: string, fobUsd?: number) => {
-    saveVehicles(
-      vehicles.map((v) => (v.id === id ? { ...v, status, fobUsd: fobUsd !== undefined ? fobUsd : v.fobUsd } : v))
-    );
-    showToast("Vehicle listing updated.");
-  };
+      const res = await upsertCarInSupabase(stamped);
+      if (!res.ok) {
+        setSupabaseLastSyncError(res.error || null);
+        showToast(
+          `${stamped.publishStatus === "draft" ? "Saved draft" : "Published"} locally (Run supabase/schema.sql in Supabase to cloud-sync).`
+        );
+      } else {
+        setSupabaseLastSyncError(null);
+        setSupabaseSchemaReady(true);
+        showToast(
+          stamped.publishStatus === "draft"
+            ? `Saved "${stamped.title}" as Draft in Supabase.`
+            : `"${stamped.year} ${stamped.title}" synced to live Supabase inventory!`
+        );
+      }
+    },
+    [allVehicles, persistLocalVehicles, showToast]
+  );
 
-  const deleteVehicle = (id: string) => {
-    saveVehicles(vehicles.filter((v) => v.id !== id));
-    showToast("Vehicle removed from inventory.");
-  };
+  const addVehicle = useCallback(
+    async (v: Omit<Vehicle, "id">): Promise<Vehicle> => {
+      const newVeh: Vehicle = {
+        ...v,
+        id: `veh-${Date.now()}`,
+        publishStatus: v.publishStatus || "published",
+        createdAt: new Date().toISOString()
+      };
+      await saveFullVehicle(newVeh);
+      return newVeh;
+    },
+    [saveFullVehicle]
+  );
+
+  const updateVehicleStatus = useCallback(
+    async (id: string, status: string, fobUsd?: number) => {
+      const target = allVehicles.find((v) => v.id === id);
+      if (!target) return;
+
+      const normalized = status.toUpperCase();
+      const publishStatus =
+        normalized === "DRAFT"
+          ? "draft"
+          : normalized === "SOLD"
+            ? "sold"
+            : normalized === "RESERVED"
+              ? "reserved"
+              : "published";
+
+      const updated: Vehicle = {
+        ...target,
+        status,
+        publishStatus,
+        fobUsd: fobUsd !== undefined ? fobUsd : target.fobUsd,
+        sellingPrice: fobUsd !== undefined ? fobUsd : target.sellingPrice
+      };
+
+      persistLocalVehicles(allVehicles.map((v) => (v.id === id ? updated : v)));
+      await upsertCarInSupabase(updated);
+      showToast(`Updated ${target.title} (${status}).`);
+    },
+    [allVehicles, persistLocalVehicles, showToast]
+  );
+
+  const duplicateVehicle = useCallback(
+    async (id: string): Promise<Vehicle | null> => {
+      const target = allVehicles.find((v) => v.id === id);
+      if (!target) return null;
+      const copy: Vehicle = {
+        ...target,
+        id: `veh-${Date.now()}`,
+        title: `${target.title} (COPY)`,
+        stockId: `${target.stockId || "STK"}-COPY`,
+        slug: target.slug ? `${target.slug}-copy` : "",
+        publishStatus: "draft",
+        status: "DRAFT",
+        createdAt: new Date().toISOString()
+      };
+      await saveFullVehicle(copy);
+      return copy;
+    },
+    [allVehicles, saveFullVehicle]
+  );
+
+  const deleteVehicle = useCallback(
+    async (id: string) => {
+      persistLocalVehicles(allVehicles.filter((v) => v.id !== id));
+      await deleteCarFromSupabase(id);
+      showToast("Vehicle permanently removed.");
+    },
+    [allVehicles, persistLocalVehicles, showToast]
+  );
 
   const saveOrders = (next: OrderRecord[]) => {
     setAdminOrders(next);
@@ -262,6 +570,83 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
     showToast(`Updated shipment tracker for ${next.vessel}.`);
   };
+
+  const updateDispatch = useCallback(
+    (id: string, nextItem: NewsDispatchItem) => {
+      setDispatches((prev) => {
+        const updated = prev.map((d) => (d.id === id ? nextItem : d));
+        try {
+          localStorage.setItem(STORAGE_DISPATCHES, JSON.stringify(updated));
+        } catch {
+          // ignore
+        }
+        return updated;
+      });
+      showToast(`Saved Dispatch slide "${nextItem.platePrimary} ${nextItem.plateAccent}".`);
+    },
+    [showToast]
+  );
+
+  const resetDispatches = useCallback(() => {
+    setDispatches(DEFAULT_DISPATCHES);
+    try {
+      localStorage.removeItem(STORAGE_DISPATCHES);
+    } catch {
+      // ignore
+    }
+    showToast("Reset all 4 Dispatches slides to defaults.");
+  }, [showToast]);
+
+  const persistGreatestHits = useCallback(async (nextList: GreatestHitItem[], toastText: string) => {
+    setGreatestHits(nextList);
+    try {
+      localStorage.setItem(STORAGE_GREATEST_HITS, JSON.stringify(nextList));
+    } catch {
+      // ignore quota issues
+    }
+    const res = await saveGreatestHitsSetting(nextList);
+    showToast(res.ok ? `${toastText} (Synced to Supabase)` : toastText);
+  }, [showToast]);
+
+  const saveGreatestHit = useCallback(
+    async (item: GreatestHitItem) => {
+      const exists = greatestHits.some((g) => g.id === item.id);
+      const nextList = exists
+        ? greatestHits.map((g) => (g.id === item.id ? item : g))
+        : [item, ...greatestHits];
+      await persistGreatestHits(
+        nextList,
+        exists ? `Updated "${item.title}" in Greatest Hits.` : `Added "${item.title}" to Greatest Hits.`
+      );
+    },
+    [greatestHits, persistGreatestHits]
+  );
+
+  const deleteGreatestHit = useCallback(
+    async (id: string) => {
+      const nextList = greatestHits.filter((g) => g.id !== id);
+      await persistGreatestHits(nextList, "Removed slide from Greatest Hits.");
+    },
+    [greatestHits, persistGreatestHits]
+  );
+
+  const reorderGreatestHits = useCallback(
+    async (nextOrder: GreatestHitItem[]) => {
+      await persistGreatestHits(nextOrder, "Updated Greatest Hits reel order.");
+    },
+    [persistGreatestHits]
+  );
+
+  const resetGreatestHits = useCallback(async () => {
+    setGreatestHits(DEFAULT_GREATEST_HITS);
+    try {
+      localStorage.removeItem(STORAGE_GREATEST_HITS);
+    } catch {
+      // ignore
+    }
+    await saveGreatestHitsSetting(DEFAULT_GREATEST_HITS);
+    showToast("Reset Greatest Hits car pics to defaults.");
+  }, [showToast]);
 
   const loginWithCredentials = async (email: string, password: string): Promise<AuthResult> => {
     setAuthLoading(true);
@@ -413,14 +798,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setCurrency,
         formatPrice,
         vehicles,
+        allVehicles,
+        supabaseSchemaReady,
+        supabaseLastSyncError,
+        refreshVehiclesFromDb,
         addVehicle,
+        saveFullVehicle,
         updateVehicleStatus,
+        duplicateVehicle,
         deleteVehicle,
         adminOrders,
         updateOrderStatus,
         deleteOrder,
         shipment,
         updateShipment,
+        dispatches,
+        updateDispatch,
+        resetDispatches,
+        greatestHits,
+        saveGreatestHit,
+        deleteGreatestHit,
+        reorderGreatestHits,
+        resetGreatestHits,
         selectedVehicle,
         openVehicleModal: (v) => setSelectedVehicle(v),
         closeVehicleModal: () => setSelectedVehicle(null),
@@ -439,6 +838,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           else router.push("/profile");
         },
         currentUser,
+        isAdmin,
         authLoading,
         loginWithCredentials,
         registerAccount,
@@ -448,7 +848,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         isSavedInGarage,
         logOrder,
         toastMessage,
-        showToast
+        showToast,
+        comingSoon,
+        comingSoonReady,
+        setComingSoonMode,
+        contactWhatsapp,
+        saveContactWhatsapp
       }}
     >
       {children}

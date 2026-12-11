@@ -2,6 +2,8 @@ import {
   BrandInfo,
   CurrencyCode,
   FaqItem,
+  GreatestHitItem,
+  NewsDispatchItem,
   PricingPlan,
   ServiceFeature,
   Testimonial,
@@ -26,35 +28,41 @@ export const HERO_SLIDES = [
   {
     id: "slide-supra",
     eyebrow: "DIRECT JAPAN AUCTION • GRADE 4.5 & 5A",
-    title: "THE ART OF\nJDM PRECISION",
+    title: "THE ART OF\nPRECISION IMPORTS",
     description:
       "Hand-selected Japanese performance legends and executive flagships sourced directly from USS Tokyo, TAA Yokohama & HAA Kobe.",
     image: "/images/hero-supra.jpg",
+    video: "/videos/banner-1.mp4",
+    durationSeconds: 5,
     ctaLabel: "DISCOVER STOCK",
     ctaTarget: "#collection",
-    dotLabel: "01 • GR SUPRA & JDM"
+    dotLabel: "01 • JDM PRECISION"
   },
   {
-    id: "slide-lc300",
-    eyebrow: "EXECUTIVE & 4X4 FLAGSHIPS",
-    title: "LAND CRUISER\n300 ZX JAPAN",
+    id: "slide-exotics",
+    eyebrow: "COLLECTOR & EXOTIC SHOWCASE",
+    title: "BESPOKE PERFORMANCE\nEXCLUSIVES",
     description:
-      "Zero-accident JEVIC verified chassis with full Japanese dealer service history and insured Ro-Ro shipping to Karachi & worldwide ports.",
+      "Limited-production supercars and Grade 5A collector icons sourced with certified inspection sheets and insured global Ro-Ro shipping.",
     image: "/images/hero-landcruiser.jpg",
-    ctaLabel: "EXPLORE SUV & 4X4",
+    video: "/videos/banner-2.mp4",
+    durationSeconds: 5,
+    ctaLabel: "EXPLORE COLLECTION",
     ctaTarget: "#collection",
-    dotLabel: "02 • LC 300 ZX"
+    dotLabel: "02 • COLLECTOR EXOTICS"
   },
   {
-    id: "slide-yokohama",
-    eyebrow: "YOKOHAMA EXPORT SHOWROOM",
-    title: "PURE JAPANESE\nHERITAGE",
+    id: "slide-lexus",
+    eyebrow: "LEXUS LC 500 • JAPAN FLAGSHIP",
+    title: "LEXUS LC 500\nGRAND TOURER",
     description:
-      "Every vehicle undergoes a 180-point physical inspection in Yokohama with transparent auction sheets and high-definition walkaround video.",
-    image: "/images/editorial-auction.jpg",
-    ctaLabel: "BROWSE 24 BRANDS",
-    ctaTarget: "#brands",
-    dotLabel: "03 • YOKOHAMA PORT"
+      "Japanese engineering artistry featuring naturally aspirated V8 dynamics, verified auction grade 5A, and seamless worldwide delivery.",
+    image: "/images/car-lexus.jpg",
+    video: "/videos/banner-lexus-lc500.mp4",
+    durationSeconds: 18,
+    ctaLabel: "EXPLORE LEXUS JAPAN",
+    ctaTarget: "/brands/lexus",
+    dotLabel: "03 • LEXUS LC 500"
   }
 ];
 
@@ -392,6 +400,36 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "Finding an unmodified R35 with real Takumi history in Japan is tough. Nexora handled inspection, export de-registration, and Jebel Ali shipping effortlessly.",
     rating: 5
+  },
+  {
+    id: "test-4",
+    name: "Bilal Qureshi",
+    role: "Showroom Partner, Capital Wheels",
+    city: "Islamabad, Pakistan",
+    vehicle: "2022 Honda Civic Type R FL5 (Grade 5A)",
+    quote:
+      "Transparent CIF breakdown, original HAA Kobe sheet translation within 30 minutes, and live Daikoku Pier loading photos before the vessel sailed.",
+    rating: 5
+  },
+  {
+    id: "test-5",
+    name: "Oliver Bennett",
+    role: "JDM Specialist Dealer",
+    city: "Southampton, UK",
+    vehicle: "2020 Toyota GR Supra RZ (Grade 4.5A)",
+    quote:
+      "Every underbody photograph and JEVIC inspection report matched UK compliance requirements on arrival. Best Yokohama export desk we have worked with.",
+    rating: 5
+  },
+  {
+    id: "test-6",
+    name: "Salim Mwangi",
+    role: "Fleet Buyer",
+    city: "Mombasa, Kenya",
+    vehicle: "2021 Lexus RX 450h F-Sport (Grade 5A)",
+    quote:
+      "Smooth BL courier via DHL and accurate ETAs. Having zero auction markups made a massive difference to our landed cost.",
+    rating: 5
   }
 ];
 
@@ -425,5 +463,138 @@ export const FAQS: FaqItem[] = [
     question: "How does payment work for direct Japan auction purchases?",
     answer:
       "Payments are settled transparently via Telegraphic Transfer (TT) or Letter of Credit (LC) directly to Nexora Motors Japan Co., Ltd. with itemized Japanese yen invoicing—no hidden broker markups."
+  }
+];
+
+export const DEFAULT_DISPATCHES: NewsDispatchItem[] = [
+  {
+    id: "supra-rz-final-allocation",
+    tag: "AUCTION DISPATCH • TOKYO",
+    date: "DEC 2026",
+    headline: "NEXORA DB02 RZ:\nFINAL 6-SPEED JDM\nALLOCATION OPEN",
+    summary:
+      "Hand-picked Grade 5A DB02 GR Supra RZ manual chassis sourced directly from USS Tokyo. Zero accident panels with full Toyota Gazoo Racing service stamps verified in Yokohama.",
+    plateKicker: "Nexora",
+    platePrimary: "DB02",
+    plateAccent: "RZ",
+    image: "/images/hero-supra.jpg",
+    fullText: [
+      "Our Yokohama floor specialists inspected three unmodified Grade 5A DB02 GR Supra RZ units ahead of this week's USS Tokyo premier lane.",
+      "Every allocated chassis includes translated original auction sheets, paint-depth micrometer logs across all panels, and priority Ro-Ro vessel loading at Daikoku Pier.",
+      "Direct CIF clearance and bill-of-lading courier dispatch are coordinated for Port Qasim (Karachi), Jebel Ali, Southampton, and Mombasa."
+    ],
+    inquiryModel: "2023 Toyota GR Supra RZ (DB02 Manual)"
+  },
+  {
+    id: "lc300-zx-yokohama-yard",
+    tag: "FLAGSHIP 4X4 • YOKOHAMA",
+    date: "NOV 2026",
+    headline: "LAND CRUISER 300:\nGRADE 5A MODELLISTA\nBATCH READY TO SHIP",
+    summary:
+      "Seven Precious White Pearl ZX diesels cleared pre-export radiation & JEVIC odometer inspection this morning at our Daikoku-futo staging facility.",
+    plateKicker: "Nexora",
+    platePrimary: "LC300",
+    plateAccent: "ZX",
+    image: "/images/hero-landcruiser.jpg",
+    fullText: [
+      "Demand for untouched Grade 5A Land Cruiser 300 ZX Modellista units continues to accelerate across Pakistan, UAE, and East Africa.",
+      "All seven units in our Yokohama staging yard carry under 15,000 verified kilometers, factory cool boxes, rear entertainment packages, and complete smart key sets.",
+      "Buyers can reserve a unit outright at published FOB USD rates or schedule a live WhatsApp walkaround inspection from Yokohama port."
+    ],
+    inquiryModel: "2023 Toyota Land Cruiser 300 ZX Modellista"
+  },
+  {
+    id: "lexus-lc500-kobe",
+    tag: "V8 GRAND TOURER • HAA KOBE",
+    date: "NOV 2026",
+    headline: "LEXUS LC 500 GT:\nLAST NATURALLY\nASPIRATED V8 UNITS",
+    summary:
+      "Collector-grade S-Package LC 500s featuring factory carbon roof panels and Mark Levinson acoustics, inspected live on the HAA Kobe auction floor.",
+    plateKicker: "Nexora",
+    platePrimary: "LC500",
+    plateAccent: "V8",
+    image: "/images/car-lexus.jpg",
+    fullText: [
+      "Featuring Yamaha-tuned 5.0-liter 2UR-GSE V8 powertrains, clean Grade 4.5+ Lexus LC 500 coupes are becoming scarce at Japanese domestic auctions.",
+      "Nexora inspectors conduct cold-start acoustic checks, active spoiler actuators, and carbonweave roof inspections prior to placing any live floor bid.",
+      "Original Japanese dealership service booklets and export deregistration certificates travel directly via tracked DHL Express."
+    ],
+    inquiryModel: "2020 Lexus LC 500 S-Package"
+  },
+  {
+    id: "yokohama-direct-roro",
+    tag: "PORT LOGISTICS • DAIKOKU",
+    date: "OCT 2026",
+    headline: "DAIKOKU PIER EXPRESS:\n22-DAY RO-RO SAILING\nSCHEDULE EXPANDED",
+    summary:
+      "Additional bi-weekly dedicated car carrier sailings locked from Yokohama Daikoku Pier to Karachi Port Qasim and Dubai Jebel Ali with full marine insurance.",
+    plateKicker: "Nexora",
+    platePrimary: "PORT",
+    plateAccent: "042W",
+    image: "/images/editorial-auction.jpg",
+    fullText: [
+      "Through direct carrier slot allocations at Daikoku Pier, Nexora Motors reduces port dwell time to under 96 hours after Japanese customs clearance.",
+      "Every shipment includes real-time milestone updates synced directly inside your verified Nexora Buyer Profile dashboard from hammer fall to destination arrival.",
+      "Flat transparent freight rates eliminate hidden port storage or intermediary clearing markups."
+    ],
+    inquiryModel: "Custom Japan Auction & Ro-Ro Slot Booking"
+  }
+];
+
+export const DEFAULT_GREATEST_HITS: GreatestHitItem[] = [
+  {
+    id: "gh-gtr",
+    brand: "Nissan",
+    title: "NISSAN GT-R TRACK EDITION",
+    subtitle: "GRADE 4.5 • R35 • VR38 • $86,000 FOB",
+    image: "/images/editorial-cockpit.jpg",
+    vehicleId: "nissan-gtr-r35"
+  },
+  {
+    id: "gh-supra",
+    brand: "Toyota",
+    title: "TOYOTA GR SUPRA RZ",
+    subtitle: "GRADE 4.5 • DB02 • $48,500 FOB",
+    image: "/images/hero-supra.jpg",
+    vehicleId: "supra-rz"
+  },
+  {
+    id: "gh-lc300",
+    brand: "Toyota",
+    title: "LAND CRUISER 300 ZX",
+    subtitle: "GRADE 5A • FJA300W • $78,900 FOB",
+    image: "/images/hero-landcruiser.jpg",
+    vehicleId: "lc300-zx"
+  },
+  {
+    id: "gh-lexus",
+    brand: "Lexus",
+    title: "LEXUS LC 500 S-PACKAGE",
+    subtitle: "GRADE 4.5 • URZ100 • $59,400 FOB",
+    image: "/images/car-lexus.jpg",
+    vehicleId: "lexus-lc500"
+  },
+  {
+    id: "gh-typer",
+    brand: "Honda",
+    title: "HONDA CIVIC TYPE R FL5",
+    subtitle: "GRADE 5A • FL5 • $44,800 FOB",
+    image: "/images/car-typer.jpg",
+    vehicleId: "civic-typer-fl5"
+  },
+  {
+    id: "gh-crown",
+    brand: "Toyota",
+    title: "TOYOTA CROWN RS ADVANCE",
+    subtitle: "GRADE 4.5 • AZSH20 • HYBRID SPEC",
+    image: "/images/car-crown.jpg",
+    vehicleId: "crown-rs"
+  },
+  {
+    id: "gh-yard",
+    brand: "Yokohama",
+    title: "YOKOHAMA DAIKOKU STAGING",
+    subtitle: "GRADE 4.5 & 5A • PRE-EXPORT INSPECTION",
+    image: "/images/editorial-auction.jpg"
   }
 ];

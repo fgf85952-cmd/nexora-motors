@@ -1,6 +1,25 @@
 export type CurrencyCode = "USD" | "PKR" | "JPY";
 export type ThemeMode = "dark" | "light";
 
+export type MediaSlotType =
+  | "Thumbnail"
+  | "Front View"
+  | "Rear View"
+  | "Side View"
+  | "Interior"
+  | "Dashboard"
+  | "Engine"
+  | "Gallery";
+
+export interface CarMediaItem {
+  id: string;
+  url: string;
+  slot: MediaSlotType;
+  alt?: string;
+}
+
+export type PublishStatus = "published" | "draft" | "sold" | "reserved";
+
 export interface Vehicle {
   id: string;
   brand: string;
@@ -23,6 +42,40 @@ export interface Vehicle {
   image: string;
   description: string;
   notes: string[];
+
+  // Extended Professional Admin Car Upload Fields
+  model?: string;
+  variant?: string;
+  registrationYear?: number;
+  condition?: "New" | "Used";
+  stockId?: string;
+  sellingPrice?: number;
+  originalPrice?: number;
+  negotiable?: boolean;
+  priceCurrency?: "USD" | "PKR";
+  featured?: boolean;
+  engineCc?: string;
+  fuelType?: "Petrol" | "Diesel" | "Hybrid" | "Electric";
+  fuelAverage?: string;
+  interiorColor?: string;
+  seatingCapacity?: number;
+  bodyType?: "SUV" | "Sedan" | "Hatchback" | "Coupe" | "Convertible";
+  mediaGallery?: CarMediaItem[];
+  videoUrl?: string;
+  auctionSheetUrl?: string;
+  shortDescription?: string;
+  additionalNotes?: string;
+  features?: string[];
+  tags?: string[];
+  city?: string;
+  showroomLocation?: string;
+  importStatus?: string;
+  seoTitle?: string;
+  metaDescription?: string;
+  slug?: string;
+  imageAlt?: string;
+  publishStatus?: PublishStatus;
+  createdAt?: string;
 }
 
 export interface BrandInfo {
@@ -87,6 +140,29 @@ export interface ShipmentInfo {
   jevicCode: string;
 }
 
+export interface NewsDispatchItem {
+  id: string;
+  tag: string;
+  date: string;
+  headline: string;
+  summary: string;
+  plateKicker: string;
+  platePrimary: string;
+  plateAccent: string;
+  image: string;
+  fullText: string[];
+  inquiryModel: string;
+}
+
+export interface GreatestHitItem {
+  id: string;
+  brand: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  vehicleId?: string;
+}
+
 export interface MemberUser {
   id: string;
   name: string;
@@ -97,4 +173,5 @@ export interface MemberUser {
   password: string;
   garage: string[];
   orders: OrderRecord[];
+  role?: string;
 }
