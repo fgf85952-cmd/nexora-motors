@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AppProvider } from "@/components/AppContext";
 import { SplashIntro } from "@/components/SplashIntro";
-import { ComingSoonGate } from "@/components/ComingSoonGate";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL;
 
@@ -76,7 +75,7 @@ export default function RootLayout({
         </a>
         <AppProvider>
           <SplashIntro />
-          <ComingSoonGate>{children}</ComingSoonGate>
+          {children}
         </AppProvider>
       </body>
     </html>

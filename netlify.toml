@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "out"
 
+[build.environment]
+  NEXT_PUBLIC_SITE_URL = "https://nexora-motors-website.netlify.app"
+
 [[headers]]
   for = "/*"
   [headers.values]

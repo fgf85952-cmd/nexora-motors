@@ -183,7 +183,7 @@ for delete
 to authenticated
 using (bucket_id = 'car-media' and public.is_nexora_admin());
 
--- 5. Global Site Settings (`coming_soon` mode controlled from Admin Panel)
+-- 5. Global Site Settings
 create table if not exists public.site_settings (
   key text primary key,
   value jsonb not null default '{}'::jsonb,
@@ -212,7 +212,3 @@ for update
 to authenticated
 using (public.is_nexora_admin())
 with check (public.is_nexora_admin());
-
-insert into public.site_settings (key, value)
-values ('coming_soon', '{"enabled": true}'::jsonb)
-on conflict (key) do nothing;

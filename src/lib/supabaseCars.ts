@@ -293,48 +293,6 @@ export async function uploadCarMediaFile(
   }
 }
 
-export async function fetchComingSoonSetting(): Promise<{
-  ok: boolean;
-  enabled?: boolean;
-  error?: string;
-}> {
-  try {
-    const { data, error } = await supabase
-      .from("site_settings")
-      .select("value")
-      .eq("key", "coming_soon")
-      .maybeSingle();
-
-    if (error) {
-      return { ok: false, error: error.message };
-    }
-    const raw = data?.value as { enabled?: unknown } | null | undefined;
-    if (raw && typeof raw.enabled === "boolean") {
-      return { ok: true, enabled: raw.enabled };
-    }
-    return { ok: true };
-  } catch (err) {
-    return { ok: false, error: String(err) };
-  }
-}
-
-export async function saveComingSoonSetting(enabled: boolean): Promise<{ ok: boolean; error?: string }> {
-  try {
-    const { error } = await supabase.from("site_settings").upsert(
-      {
-        key: "coming_soon",
-        value: { enabled },
-        updated_at: new Date().toISOString()
-      },
-      { onConflict: "key" }
-    );
-    if (error) return { ok: false, error: error.message };
-    return { ok: true };
-  } catch (err) {
-    return { ok: false, error: String(err) };
-  }
-}
-
 export async function fetchContactWhatsappSetting(): Promise<{
   ok: boolean;
   phone?: string;

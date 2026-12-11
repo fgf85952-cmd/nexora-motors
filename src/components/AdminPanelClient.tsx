@@ -13,13 +13,11 @@ import {
   Database,
   Edit3,
   Eye,
-  Globe,
   Layers,
   Lock,
   Phone,
   Newspaper,
   Plus,
-  Power,
   Search,
   ShieldCheck,
   Ship,
@@ -77,14 +75,11 @@ export function AdminPanelClient() {
     currency,
     setCurrency,
     showToast,
-    comingSoon,
-    setComingSoonMode,
     greatestHits,
     contactWhatsapp,
     saveContactWhatsapp
   } = useApp();
 
-  const [togglingComingSoon, setTogglingComingSoon] = useState(false);
   const [contactWhatsappDraft, setContactWhatsappDraft] = useState(contactWhatsapp);
   const [savingContactWhatsapp, setSavingContactWhatsapp] = useState(false);
 
@@ -372,83 +367,6 @@ export function AdminPanelClient() {
                 >
                   RE-CHECK DB SYNC
                 </button>
-              </section>
-
-              {/* Auction House / Site Coming Soon Lock Control */}
-              <section
-                className={`border p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 transition-colors ${
-                  comingSoon
-                    ? "border-[#DA291C]/50 bg-[#DA291C]/[0.06] dark:bg-[#DA291C]/10"
-                    : "border-emerald-500/40 bg-emerald-500/[0.06] dark:bg-emerald-500/10"
-                }`}
-              >
-                <div className="flex items-start gap-3.5 min-w-0">
-                  <div
-                    className={`w-10 h-10 shrink-0 flex items-center justify-center border ${
-                      comingSoon
-                        ? "border-[#DA291C]/50 bg-[#DA291C]/15 text-[#DA291C]"
-                        : "border-emerald-500/40 bg-emerald-500/15 text-emerald-500"
-                    }`}
-                  >
-                    {comingSoon ? <Lock className="w-5 h-5" /> : <Globe className="w-5 h-5" />}
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-display text-lg sm:text-xl font-bold tracking-[0.06em] uppercase">
-                        AUCTION HOUSE COMING SOON MODE
-                      </h2>
-                      <span
-                        className={`px-2 py-0.5 text-[9px] font-bold tracking-[0.18em] uppercase border ${
-                          comingSoon
-                            ? "bg-[#DA291C] text-white border-[#DA291C]"
-                            : "bg-emerald-600 text-white border-emerald-600"
-                        }`}
-                      >
-                        {comingSoon ? "ON • SITE LOCKED" : "OFF • SITE LIVE"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-300">
-                      {comingSoon
-                        ? "Active: Visitors see Coming Soon on the Auction House and cannot open any route except /admin. All site code & listings stay preserved."
-                        : "Unlocked: All showroom, auction, profile, and brand pages are publicly accessible."}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <button
-                    type="button"
-                    disabled={togglingComingSoon}
-                    onClick={async () => {
-                      setTogglingComingSoon(true);
-                      try {
-                        await setComingSoonMode(!comingSoon);
-                      } finally {
-                        setTogglingComingSoon(false);
-                      }
-                    }}
-                    className={`inline-flex items-center gap-2 px-5 py-2.5 text-[11px] font-bold tracking-[0.18em] uppercase transition disabled:opacity-60 ${
-                      comingSoon
-                        ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                        : "bg-[#DA291C] hover:bg-[#b82015] text-white"
-                    }`}
-                  >
-                    <Power className="w-3.5 h-3.5" />
-                    {togglingComingSoon
-                      ? "UPDATING..."
-                      : comingSoon
-                        ? "COMING SOON: ON -> TURN OFF"
-                        : "COMING SOON: OFF -> TURN ON"}
-                  </button>
-                  <Link
-                    href="/"
-                    target="_blank"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-zinc-300 dark:border-white/20 text-[10px] font-bold tracking-[0.16em] uppercase hover:border-[#DA291C] transition"
-                  >
-                    {comingSoon ? "VIEW LOCK SCREEN" : "OPEN LIVE SITE"}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
               </section>
 
               {/* Section 10: Complete Dashboard Analytics KPI Grid */}

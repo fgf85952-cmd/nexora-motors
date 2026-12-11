@@ -24,10 +24,8 @@ import {
   deleteCarFromSupabase,
   fetchContactWhatsappSetting,
   fetchCarsFromSupabase,
-  fetchComingSoonSetting,
   fetchGreatestHitsSetting,
   isAdminUser,
-  saveComingSoonSetting,
   saveContactWhatsappSetting,
   saveGreatestHitsSetting,
   upsertCarInSupabase
@@ -97,9 +95,6 @@ interface AppContextValue {
   logOrder: (vehicle: string, port: string, notes: string, buyerName?: string, buyerPhone?: string) => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
-  comingSoon: boolean;
-  comingSoonReady: boolean;
-  setComingSoonMode: (enabled: boolean) => Promise<void>;
   contactWhatsapp: string;
   saveContactWhatsapp: (phone: string) => Promise<void>;
 }
@@ -110,7 +105,6 @@ const STORAGE_ORDERS = "nexora_admin_orders_v1";
 const STORAGE_SHIPMENT = "nexora_admin_shipment_v1";
 const STORAGE_DISPATCHES = "nexora_admin_dispatches_v1";
 const STORAGE_GREATEST_HITS = "nexora_admin_greatest_hits_v1";
-const STORAGE_COMING_SOON = "nexora_coming_soon_v1";
 const STORAGE_CONTACT_WHATSAPP = "nexora_contact_whatsapp_v1";
 
 const DEFAULT_SHIPMENT: ShipmentInfo = {
@@ -185,9 +179,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [currentUser, setCurrentUser] = useState<MemberUser | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [comingSoon, setComingSoonState] = useState<boolean>(true);
-  const [comingSoonReady, setComingSoonReady] = useState<boolean>(false);
-  const comingSoonChangeVersion = useRef(0);
   const [contactWhatsapp, setContactWhatsapp] = useState("");
   const contactWhatsappChangeVersion = useRef(0);
 
@@ -261,32 +252,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      const rawComingSoon = localStorage.getItem(STORAGE_COMING_SOON);
-      if (rawComingSoon === "false") {
-        setComingSoonState(false);
-      } else {
-        setComingSoonState(true);
-      }
-
       const savedContactWhatsapp = localStorage.getItem(STORAGE_CONTACT_WHATSAPP);
       if (savedContactWhatsapp) setContactWhatsapp(savedContactWhatsapp);
     } catch {
       // ignore storage errors
-    } finally {
-      setComingSoonReady(true);
     }
-
-    const comingSoonVersionAtFetch = comingSoonChangeVersion.current;
-    fetchComingSoonSetting().then((res) => {
-      if (comingSoonChangeVersion.current === comingSoonVersionAtFetch && res.ok && typeof res.enabled === "boolean") {
-        setComingSoonState(res.enabled);
-        try {
-          localStorage.setItem(STORAGE_COMING_SOON, String(res.enabled));
-        } catch {
-          // ignore
-        }
-      }
-    });
 
     const contactWhatsappVersionAtFetch = contactWhatsappChangeVersion.current;
     fetchContactWhatsappSetting().then((res) => {
@@ -313,10 +283,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
 
     const onStorageSync = (e: StorageEvent) => {
-      if (e.key === STORAGE_COMING_SOON && e.newValue !== null) {
-        comingSoonChangeVersion.current += 1;
-        setComingSoonState(e.newValue !== "false");
-      }
       if (e.key === STORAGE_CONTACT_WHATSAPP && e.newValue !== null) {
         contactWhatsappChangeVersion.current += 1;
         setContactWhatsapp(e.newValue);
@@ -353,33 +319,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       listener.subscription.unsubscribe();
     };
   }, [refreshVehiclesFromDb]);
-
-  const setComingSoonMode = useCallback(
-    async (enabled: boolean) => {
-      comingSoonChangeVersion.current += 1;
-      setComingSoonState(enabled);
-      try {
-        localStorage.setItem(STORAGE_COMING_SOON, String(enabled));
-      } catch {
-        // ignore
-      }
-      const res = await saveComingSoonSetting(enabled);
-      if (res.ok) {
-        showToast(
-          enabled
-            ? "Coming Soon ON — All public pages locked except /admin (Synced to Supabase)."
-            : "Coming Soon OFF — Full Auction House & Website are now LIVE (Synced to Supabase)!"
-        );
-      } else {
-        showToast(
-          `Coming Soon ${enabled ? "ON" : "OFF"} on this device only. Supabase sync failed: ${
-            res.error || "Unknown error"
-          }`
-        );
-      }
-    },
-    [showToast]
-  );
 
   const saveContactWhatsapp = useCallback(
     async (phone: string) => {
@@ -849,9 +788,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         logOrder,
         toastMessage,
         showToast,
-        comingSoon,
-        comingSoonReady,
-        setComingSoonMode,
         contactWhatsapp,
         saveContactWhatsapp
       }}
