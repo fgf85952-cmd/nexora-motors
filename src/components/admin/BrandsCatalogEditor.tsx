@@ -6,6 +6,7 @@ import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide
 import { BRANDS } from "@/data/nexoraData";
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
 import { expandJeepRecord, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "@/data/jeepCatalogData";
+import { expandLexusRecord, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "@/data/lexusCatalogData";
 import { MAKER_MODELS, modelImageKey, stockImageKey, type MakerModelEntry } from "@/data/makerModelsData";
 import { uploadCarMediaFile } from "@/lib/supabaseCars";
 import type { Vehicle } from "@/types";
@@ -95,6 +96,20 @@ export function BrandsCatalogEditor({
         p: rec.p,
         csvPrimary: getJeepPrimaryImage(rec),
         toVehicle: (img?: string) => expandJeepRecord(rec, img)
+      }));
+    }
+    if (activeBrand.id === "Lexus") {
+      return LEXUS_CSV_RECORDS.map((rec) => ({
+        s: rec.s,
+        n: rec.n,
+        m: rec.m,
+        y: rec.y,
+        k: rec.k,
+        c: rec.c,
+        l: rec.l,
+        p: rec.p,
+        csvPrimary: getLexusPrimaryImage(rec),
+        toVehicle: (img?: string) => expandLexusRecord(rec, img)
       }));
     }
     return [];
@@ -229,7 +244,9 @@ export function BrandsCatalogEditor({
                   ? "585 CARS"
                   : b.id === "Jeep"
                     ? "400 CARS"
-                    : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
+                    : b.id === "Lexus"
+                      ? "3,372 CARS"
+                      : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
                 )
               </button>
             );

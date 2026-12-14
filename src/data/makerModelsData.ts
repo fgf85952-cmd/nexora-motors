@@ -1,6 +1,7 @@
 import type { Vehicle } from "@/types";
 import { expandJaguarRecord, firstJaguarModelPhoto, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "./jaguarCatalogData";
 import { expandJeepRecord, firstJeepModelPhoto, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "./jeepCatalogData";
+import { expandLexusRecord, firstLexusModelPhoto, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "./lexusCatalogData";
 
 export type BodyStyleTag =
   | "SUV / 4x4"
@@ -174,23 +175,25 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "X-TRAIL", lotsCount: "2,110", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "T32 / SNT33", engineSample: "1.5L VC-Turbo e-POWER", transmissionSample: "e-4ORCE", driveSample: "AWD", baseFobUsd: 24500, image: "" }
   ],
   Lexus: [
-    { name: "CT 200h", lotsCount: "640", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "ZWA10", engineSample: "1.8L Hybrid F-Sport", transmissionSample: "e-CVT", driveSample: "FWD", baseFobUsd: 13900, image: "" },
-    { name: "ES 300h F SPORT", lotsCount: "490", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "AXZH10", engineSample: "2.5L Dynamic Force Hybrid", transmissionSample: "e-CVT", driveSample: "FWD", baseFobUsd: 31400, image: "" },
-    { name: "GS 300h / GS 350", lotsCount: "310", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "AWL10 / GRL12", engineSample: "2.5L Hybrid / 3.5L V6", transmissionSample: "e-CVT / 8AT", driveSample: "RWD", baseFobUsd: 19200, image: "" },
-    { name: "GS F", lotsCount: "42", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "URL10", engineSample: "5.0L 2UR-GSE V8", transmissionSample: "8-Speed SPDS", driveSample: "RWD", baseFobUsd: 49500, image: "" },
-    { name: "HS 250h", lotsCount: "410", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "ANF10", engineSample: "2.4L 2AZ-FXE Hybrid", transmissionSample: "e-CVT", driveSample: "FWD", baseFobUsd: 9800, image: "" },
-    { name: "IS 300h F SPORT", lotsCount: "520", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "AVE30", engineSample: "2.5L Hybrid F-Sport", transmissionSample: "e-CVT", driveSample: "RWD", baseFobUsd: 24800, image: "" },
-    { name: "IS 500 F SPORT", lotsCount: "38", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "USE30", engineSample: "5.0L Naturally Aspirated V8", transmissionSample: "8-Speed SPDS", driveSample: "RWD", baseFobUsd: 54900, image: "" },
-    { name: "LBX MORIZO RR", lotsCount: "95", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "MAYH10", engineSample: "1.5L Hybrid / 1.6L Turbo", transmissionSample: "e-CVT / 8AT", driveSample: "E-Four AWD", baseFobUsd: 33400, image: "" },
-    { name: "LC 500 S-PACKAGE", lotsCount: "78", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "URZ100", engineSample: "5.0L Naturally Aspirated V8", transmissionSample: "10-Speed Direct-Shift", driveSample: "RWD", baseFobUsd: 59400, image: "/images/car-lexus.jpg" },
-    { name: "LM 500h EXECUTIVE", lotsCount: "64", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "TAWH15W", engineSample: "2.4L Turbo Hybrid 4-Seater", transmissionSample: "6-Speed Auto", driveSample: "DIRECT4 AWD", baseFobUsd: 118000, image: "" },
-    { name: "LS 500h EXECUTIVE", lotsCount: "295", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "GVF50", engineSample: "3.5L V6 Multi-Stage Hybrid", transmissionSample: "10-Speed Hybrid", driveSample: "RWD / AWD", baseFobUsd: 44200, image: "" },
-    { name: "LX 570 BLACK EDITION", lotsCount: "185", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "URJ201W", engineSample: "5.7L 3UR-FE V8", transmissionSample: "8-Speed Auto", driveSample: "4WD", baseFobUsd: 64500, image: "" },
-    { name: "LX 600 EXECUTIVE", lotsCount: "112", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "VJA310W", engineSample: "3.5L Twin-Turbo V6", transmissionSample: "10-Speed Auto", driveSample: "4WD", baseFobUsd: 96500, image: "" },
-    { name: "NX 350h F SPORT", lotsCount: "710", bodyType: "SUV & 4X4", bodyStyle: "Hybrid", chassisPrefix: "AAZH20", engineSample: "2.5L Hybrid", transmissionSample: "e-CVT", driveSample: "AWD", baseFobUsd: 38900, image: "" },
-    { name: "RC F CARBON", lotsCount: "64", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "USC10", engineSample: "5.0L 2UR-GSE V8", transmissionSample: "8-Speed SPDS", driveSample: "RWD", baseFobUsd: 42500, image: "" },
-    { name: "RX 450h / RX 500h", lotsCount: "890", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "GYL25W / TALH17", engineSample: "3.5L V6 / 2.4L Turbo Hybrid", transmissionSample: "e-CVT / 6AT", driveSample: "AWD", baseFobUsd: 34200, image: "" },
-    { name: "UX 250h F SPORT", lotsCount: "680", bodyType: "SUV & 4X4", bodyStyle: "Hybrid", chassisPrefix: "MZAH10", engineSample: "2.0L Dynamic Force Hybrid", transmissionSample: "e-CVT", driveSample: "FWD / AWD", baseFobUsd: 22900, image: "" }
+    { name: "CT", lotsCount: "164", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "ZWA10", engineSample: "1.8L Hybrid", transmissionSample: "Automatic", driveSample: "2WD", baseFobUsd: 1750, image: firstLexusModelPhoto("CT") },
+    { name: "ES", lotsCount: "463", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "AXZH10 / GSV", engineSample: "2.5L Hybrid / V6", transmissionSample: "Automatic", driveSample: "2WD", baseFobUsd: 5690, image: firstLexusModelPhoto("ES") },
+    { name: "GS", lotsCount: "137", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "AWL10 / GRL", engineSample: "2.5L / 3.5L / 4.6L", transmissionSample: "Automatic", driveSample: "2WD / AWD", baseFobUsd: 1880, image: firstLexusModelPhoto("GS") },
+    { name: "GS-F", lotsCount: "5", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "URL10", engineSample: "5,000cc 2UR-GSE V8", transmissionSample: "Automatic", driveSample: "RWD", baseFobUsd: 27510, image: firstLexusModelPhoto("GS-F") },
+    { name: "GX", lotsCount: "23", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "URJ150 / VJA", engineSample: "4.6L V8 / 3.5L Turbo", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 28250, image: firstLexusModelPhoto("GX") },
+    { name: "HS", lotsCount: "50", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "ANF10", engineSample: "2,400cc Hybrid", transmissionSample: "Automatic", driveSample: "2WD", baseFobUsd: 2430, image: firstLexusModelPhoto("HS") },
+    { name: "IS", lotsCount: "177", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "AVE30 / GSE30", engineSample: "2.0L / 2.5L / 3.5L", transmissionSample: "Automatic", driveSample: "2WD / AWD", baseFobUsd: 2440, image: firstLexusModelPhoto("IS") },
+    { name: "IS-F", lotsCount: "8", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "USE20", engineSample: "5,000cc V8", transmissionSample: "Automatic", driveSample: "RWD", baseFobUsd: 10990, image: firstLexusModelPhoto("IS-F") },
+    { name: "IS250", lotsCount: "23", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "GSE20 / GSE30", engineSample: "2,500cc V6", transmissionSample: "Automatic", driveSample: "RWD / AWD", baseFobUsd: 2210, image: firstLexusModelPhoto("IS250") },
+    { name: "LBX", lotsCount: "39", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "MAYH10", engineSample: "1,500cc Hybrid", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 22360, image: firstLexusModelPhoto("LBX") },
+    { name: "LC500", lotsCount: "34", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "URZ100 / GWZ100", engineSample: "5.0L V8 / 3.5L Hybrid", transmissionSample: "Automatic", driveSample: "RWD", baseFobUsd: 43530, image: firstLexusModelPhoto("LC500") },
+    { name: "LM", lotsCount: "12", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "TAWH15W", engineSample: "2.4L–2.5L Hybrid", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 74860, image: firstLexusModelPhoto("LM") },
+    { name: "LS", lotsCount: "300", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "UVF45 / GVF50", engineSample: "3.5L / 4.6L / 5.0L Hybrid", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 3080, image: firstLexusModelPhoto("LS") },
+    { name: "LX", lotsCount: "118", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "VJA310W", engineSample: "3.5L V6 Twin-Turbo", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 34970, image: firstLexusModelPhoto("LX") },
+    { name: "LX570", lotsCount: "45", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "URJ201W", engineSample: "5,700cc V8", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 13170, image: firstLexusModelPhoto("LX570") },
+    { name: "NX", lotsCount: "849", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "AZ20 / AGZ10", engineSample: "2.0L / 2.5L Hybrid", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 4700, image: firstLexusModelPhoto("NX") },
+    { name: "RC", lotsCount: "75", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "AVC10 / USC10", engineSample: "2.0L / 2.5L Hybrid / 5.0L V8", transmissionSample: "Automatic", driveSample: "RWD", baseFobUsd: 9220, image: firstLexusModelPhoto("RC") },
+    { name: "RX", lotsCount: "550", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "AGL20 / GYL25 / ALH10", engineSample: "2.0L / 2.5L / 3.5L Hybrid", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 5300, image: firstLexusModelPhoto("RX") },
+    { name: "UX", lotsCount: "300", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "MZAH10 / MZAA10", engineSample: "2,000cc / Hybrid / EV", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 12500, image: firstLexusModelPhoto("UX") }
   ],
   Suzuki: [
     { name: "ALTO", lotsCount: "3,410", bodyType: "LUXURY SEDANS", bodyStyle: "Kei Car", chassisPrefix: "HA36S / HA37S", engineSample: "660cc R06A / Mild Hybrid", transmissionSample: "CVT / 5AGS", driveSample: "FWD", baseFobUsd: 5400, image: "" },
@@ -490,6 +493,19 @@ export function getCarsForSelectedModel(
     }
   }
 
+  if (brandLower === "lexus") {
+    const modelUpper = model.name.trim().toUpperCase();
+    const csvMatches = LEXUS_CSV_RECORDS.filter((r) => r.m === modelUpper).map((rec) => {
+      const perStock = allModelImages?.[stockImageKey(rec.s)];
+      const csvPrimary = getLexusPrimaryImage(rec);
+      const imageOverride = perStock || (csvPrimary ? undefined : customModelImage || model.image || "");
+      return expandLexusRecord(rec, imageOverride);
+    });
+    if (csvMatches.length > 0) {
+      return [...directMatches, ...csvMatches];
+    }
+  }
+
   const resolvedImage = customModelImage || model.image || "";
   const baseYear = 2023;
   const generated: Vehicle[] = TRIMS_BY_VARIANT.map((variant, idx) => {
@@ -575,6 +591,18 @@ export function findVehicleById(
       allModelImages?.[modelImageKey("Jeep", jeepMatch.m)] || firstJeepModelPhoto(jeepMatch.m);
     const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
     return expandJeepRecord(jeepMatch, imageOverride);
+  }
+
+  const lexusMatch = LEXUS_CSV_RECORDS.find(
+    (r) => `lexus-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
+  );
+  if (lexusMatch) {
+    const perStock = allModelImages?.[stockImageKey(lexusMatch.s)];
+    const csvPrimary = getLexusPrimaryImage(lexusMatch);
+    const modelCover =
+      allModelImages?.[modelImageKey("Lexus", lexusMatch.m)] || firstLexusModelPhoto(lexusMatch.m);
+    const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
+    return expandLexusRecord(lexusMatch, imageOverride);
   }
 
   // 3. Generated 24-brand catalog units (<brand>-<model-slug>-lot-<1..6>)
