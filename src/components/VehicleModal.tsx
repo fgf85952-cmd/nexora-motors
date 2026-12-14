@@ -257,7 +257,13 @@ export function VehicleModal() {
                 </div>
                 <div>
                   <span className="block text-[9px] tracking-[0.14em] text-zinc-500">ODOMETER</span>
-                  <strong>{selectedVehicle.mileageKm.toLocaleString()} KM</strong>
+                  <strong>
+                    {selectedVehicle.mileageKm > 0
+                      ? `${selectedVehicle.mileageKm.toLocaleString()} KM`
+                      : selectedVehicle.brand === "Isuzu"
+                        ? "YARD VERIFIED"
+                        : "0 KM"}
+                  </strong>
                 </div>
                 <div>
                   <span className="block text-[9px] tracking-[0.14em] text-zinc-500">ENGINE / FUEL</span>

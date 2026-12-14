@@ -1,4 +1,5 @@
 import type { Vehicle } from "@/types";
+import { expandIsuzuRecord, firstIsuzuModelPhoto, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "./isuzuCatalogData";
 import { expandJaguarRecord, firstJaguarModelPhoto, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "./jaguarCatalogData";
 import { expandJeepRecord, firstJeepModelPhoto, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "./jeepCatalogData";
 import { expandLexusRecord, firstLexusModelPhoto, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "./lexusCatalogData";
@@ -284,12 +285,27 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "RANGER CARGO", lotsCount: "184", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "FC2ABA", engineSample: "5.1L A05C Clean Diesel", transmissionSample: "6-Speed Manual", driveSample: "2WD", baseFobUsd: 31500, image: "" }
   ],
   Isuzu: [
-    { name: "COMO VAN", lotsCount: "210", bodyType: "SUV & 4X4", bodyStyle: "MPV / Van", chassisPrefix: "JVW2E26", engineSample: "2.5L YD25 Turbo Diesel", transmissionSample: "5AT", driveSample: "2WD / 4WD", baseFobUsd: 13800, image: "" },
-    { name: "D-MAX UTILITY", lotsCount: "273", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "RG10", engineSample: "3.0L 4JJ3 Diesel", transmissionSample: "6-Speed Auto", driveSample: "4WD", baseFobUsd: 24200, image: "" },
-    { name: "ELF FLATBED 2-TON", lotsCount: "980", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "NMR85AN / NKR85", engineSample: "3.0L 4JJ1 Turbo Diesel", transmissionSample: "5MT / Smoother-Ex", driveSample: "2WD / 4WD", baseFobUsd: 19600, image: "" },
-    { name: "ELF DUMP / CHILLER", lotsCount: "640", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "NJR85A / NPR85", engineSample: "3.0L 4JJ1 Clean Diesel", transmissionSample: "5MT / AMT", driveSample: "2WD / 4WD", baseFobUsd: 21400, image: "" },
-    { name: "FORWARD CARGO", lotsCount: "490", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "FRR90", engineSample: "5.2L 4HK1-TCS", transmissionSample: "6-Speed Manual", driveSample: "2WD", baseFobUsd: 28900, image: "" },
-    { name: "GIGA HEAVY TRACTOR", lotsCount: "145", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "CXZ77 / EXD52", engineSample: "9.8L 6UZ1 Clean Diesel", transmissionSample: "12-Speed Smoother-Gx", driveSample: "6x4", baseFobUsd: 46500, image: "" }
+    { name: "D-MAX", lotsCount: "1,022", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "RG10 / TFR", engineSample: "1.9L–3.0L Diesel", transmissionSample: "Automatic / Manual", driveSample: "2WD / 4WD", baseFobUsd: 5900, image: firstIsuzuModelPhoto("D-MAX") },
+    { name: "ELF", lotsCount: "497", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "NMR / NKR / NPR", engineSample: "3.0L–4.8L Turbo Diesel", transmissionSample: "Manual / AMT", driveSample: "2WD / 4WD", baseFobUsd: 3260, image: firstIsuzuModelPhoto("ELF") },
+    { name: "FORWARD", lotsCount: "51", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "FRR / FSR", engineSample: "5.2L–7.8L Clean Diesel", transmissionSample: "Manual / AMT", driveSample: "2WD", baseFobUsd: 6740, image: firstIsuzuModelPhoto("FORWARD") },
+    { name: "MU-X", lotsCount: "50", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "UCR / RJ", engineSample: "1.9L–3.0L Diesel", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 17200, image: firstIsuzuModelPhoto("MU-X") },
+    { name: "GIGA", lotsCount: "30", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "CXZ / CYZ / EXD", engineSample: "9.8L–15.7L Turbo Diesel", transmissionSample: "Manual / AMT", driveSample: "6x4 / 4x2", baseFobUsd: 7900, image: firstIsuzuModelPhoto("GIGA") },
+    { name: "BIGHORN", lotsCount: "25", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "UBS69 / UBS73", engineSample: "3.0L–3.2L Diesel / Petrol", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 3250, image: firstIsuzuModelPhoto("BIGHORN") },
+    { name: "ISUZU SERIES", lotsCount: "16", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "COMMERCIAL / JP", engineSample: "2.5L–3.0L Diesel", transmissionSample: "Manual / Auto", driveSample: "RWD / 4WD", baseFobUsd: 7700, image: firstIsuzuModelPhoto("ISUZU SERIES") },
+    { name: "GEMINI", lotsCount: "15", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "JT150 / MJ", engineSample: "1.5L–1.6L Petrol", transmissionSample: "Manual / Auto", driveSample: "FWD", baseFobUsd: 3650, image: firstIsuzuModelPhoto("GEMINI") },
+    { name: "WIZARD", lotsCount: "11", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "UES73 / UES25", engineSample: "3.0L–3.2L Diesel / V6", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 2850, image: firstIsuzuModelPhoto("WIZARD") },
+    { name: "MU", lotsCount: "8", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "UCS69 / UES", engineSample: "2.8L–3.1L Turbo Diesel", transmissionSample: "Automatic / Manual", driveSample: "4WD", baseFobUsd: 5310, image: firstIsuzuModelPhoto("MU") },
+    { name: "VEHICROSS", lotsCount: "7", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "UGS25DW", engineSample: "3.2L 6VD1 V6", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 6120, image: firstIsuzuModelPhoto("VEHICROSS") },
+    { name: "PIAZZA", lotsCount: "5", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "JR120 / JT22", engineSample: "1.6L–2.0L Petrol", transmissionSample: "Manual / Auto", driveSample: "RWD / AWD", baseFobUsd: 12390, image: firstIsuzuModelPhoto("PIAZZA") },
+    { name: "FARGO", lotsCount: "4", bodyType: "SUV & 4X4", bodyStyle: "MPV / Van", chassisPrefix: "WFS / NFR", engineSample: "2.4L–2.7L Diesel", transmissionSample: "Manual / Auto", driveSample: "2WD / 4WD", baseFobUsd: 6190, image: firstIsuzuModelPhoto("FARGO") },
+    { name: "RODEO", lotsCount: "4", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "TFS55 / TFR", engineSample: "2.5L–3.0L Diesel", transmissionSample: "Manual", driveSample: "4WD", baseFobUsd: 7800, image: firstIsuzuModelPhoto("RODEO") },
+    { name: "117", lotsCount: "2", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "PA95 / PA96", engineSample: "1.8L–2.0L DOHC", transmissionSample: "Manual", driveSample: "RWD", baseFobUsd: 10550, image: firstIsuzuModelPhoto("117") },
+    { name: "PA", lotsCount: "2", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "JT191", engineSample: "1.6L–1.8L Petrol", transmissionSample: "Manual", driveSample: "FWD / AWD", baseFobUsd: 6480, image: firstIsuzuModelPhoto("PA") },
+    { name: "GALA", lotsCount: "2", bodyType: "SUV & 4X4", bodyStyle: "MPV / Van", chassisPrefix: "RU1 / LV", engineSample: "9.8L–15.2L Coach Diesel", transmissionSample: "Manual / AMT", driveSample: "RWD", baseFobUsd: 19190, image: firstIsuzuModelPhoto("GALA") },
+    { name: "ASKA", lotsCount: "2", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "JJ120 / CJ", engineSample: "2.0L Petrol", transmissionSample: "Automatic", driveSample: "FWD", baseFobUsd: 3740, image: firstIsuzuModelPhoto("ASKA") },
+    { name: "810", lotsCount: "1", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "CXZ / EXZ", engineSample: "10.0L–15.0L Diesel", transmissionSample: "Manual", driveSample: "6x4", baseFobUsd: 9190, image: firstIsuzuModelPhoto("810") },
+    { name: "JOURNEY", lotsCount: "1", bodyType: "SUV & 4X4", bodyStyle: "MPV / Van", chassisPrefix: "BE4 / SDHW41", engineSample: "3.0L–4.0L Bus Diesel", transmissionSample: "Manual / Auto", driveSample: "RWD", baseFobUsd: 19120, image: firstIsuzuModelPhoto("JOURNEY") },
+    { name: "COMO", lotsCount: "1", bodyType: "SUV & 4X4", bodyStyle: "MPV / Van", chassisPrefix: "JVW2E26", engineSample: "2.5L Turbo Diesel", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 6720, image: firstIsuzuModelPhoto("COMO") }
   ],
   Volkswagen: [
     { name: "ARTEON R-LINE 4MOTION", lotsCount: "210", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "3HDJHF", engineSample: "2.0L TSI 280PS", transmissionSample: "7-Speed DSG", driveSample: "4MOTION AWD", baseFobUsd: 24800, image: "" },
@@ -447,6 +463,45 @@ export function stockImageKey(stockNumber: string): string {
   return `stock::${stockNumber.trim().toUpperCase()}`;
 }
 
+interface CsvCatalogAdapter {
+  brandName: string;
+  records: { s: string; m: string }[];
+  getPrimary: (rec: never) => string;
+  firstModelPhoto: (model: string) => string;
+  expand: (rec: never, imageOverride?: string) => Vehicle;
+}
+
+const CSV_CATALOG_ADAPTERS: Record<string, CsvCatalogAdapter> = {
+  jaguar: {
+    brandName: "Jaguar",
+    records: JAGUAR_CSV_RECORDS,
+    getPrimary: getJaguarPrimaryImage as (rec: never) => string,
+    firstModelPhoto: firstJaguarModelPhoto,
+    expand: expandJaguarRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  jeep: {
+    brandName: "Jeep",
+    records: JEEP_CSV_RECORDS,
+    getPrimary: getJeepPrimaryImage as (rec: never) => string,
+    firstModelPhoto: firstJeepModelPhoto,
+    expand: expandJeepRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  lexus: {
+    brandName: "Lexus",
+    records: LEXUS_CSV_RECORDS,
+    getPrimary: getLexusPrimaryImage as (rec: never) => string,
+    firstModelPhoto: firstLexusModelPhoto,
+    expand: expandLexusRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  isuzu: {
+    brandName: "Isuzu",
+    records: ISUZU_CSV_RECORDS,
+    getPrimary: getIsuzuPrimaryImage as (rec: never) => string,
+    firstModelPhoto: firstIsuzuModelPhoto,
+    expand: expandIsuzuRecord as (rec: never, imageOverride?: string) => Vehicle
+  }
+};
+
 export function getCarsForSelectedModel(
   brandName: string,
   model: MakerModelEntry,
@@ -466,41 +521,17 @@ export function getCarsForSelectedModel(
     return modelWords.every((w) => titleLower.includes(w));
   });
 
-  // For Jaguar & Jeep: return full imported CSV vehicle records matching this exact model!
-  if (brandLower === "jaguar") {
+  const adapter = CSV_CATALOG_ADAPTERS[brandLower];
+  if (adapter) {
     const modelUpper = model.name.trim().toUpperCase();
-    const csvMatches = JAGUAR_CSV_RECORDS.filter((r) => r.m === modelUpper).map((rec) => {
-      const perStock = allModelImages?.[stockImageKey(rec.s)];
-      const csvPrimary = getJaguarPrimaryImage(rec);
-      const imageOverride = perStock || (csvPrimary ? undefined : customModelImage || model.image || "");
-      return expandJaguarRecord(rec, imageOverride);
-    });
-    if (csvMatches.length > 0) {
-      return [...directMatches, ...csvMatches];
-    }
-  }
-
-  if (brandLower === "jeep") {
-    const modelUpper = model.name.trim().toUpperCase();
-    const csvMatches = JEEP_CSV_RECORDS.filter((r) => r.m === modelUpper).map((rec) => {
-      const perStock = allModelImages?.[stockImageKey(rec.s)];
-      const csvPrimary = getJeepPrimaryImage(rec);
-      const imageOverride = perStock || (csvPrimary ? undefined : customModelImage || model.image || "");
-      return expandJeepRecord(rec, imageOverride);
-    });
-    if (csvMatches.length > 0) {
-      return [...directMatches, ...csvMatches];
-    }
-  }
-
-  if (brandLower === "lexus") {
-    const modelUpper = model.name.trim().toUpperCase();
-    const csvMatches = LEXUS_CSV_RECORDS.filter((r) => r.m === modelUpper).map((rec) => {
-      const perStock = allModelImages?.[stockImageKey(rec.s)];
-      const csvPrimary = getLexusPrimaryImage(rec);
-      const imageOverride = perStock || (csvPrimary ? undefined : customModelImage || model.image || "");
-      return expandLexusRecord(rec, imageOverride);
-    });
+    const csvMatches = adapter.records
+      .filter((r) => r.m === modelUpper)
+      .map((rec) => {
+        const perStock = allModelImages?.[stockImageKey(rec.s)];
+        const csvPrimary = adapter.getPrimary(rec as never);
+        const imageOverride = perStock || (csvPrimary ? undefined : customModelImage || model.image || "");
+        return adapter.expand(rec as never, imageOverride);
+      });
     if (csvMatches.length > 0) {
       return [...directMatches, ...csvMatches];
     }
@@ -568,41 +599,19 @@ export function findVehicleById(
   );
   if (direct) return direct;
 
-  // 2. Imported Jaguar (585) & Jeep (400) CSV pools
-  const jagMatch = JAGUAR_CSV_RECORDS.find(
-    (r) => `jaguar-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
-  );
-  if (jagMatch) {
-    const perStock = allModelImages?.[stockImageKey(jagMatch.s)];
-    const csvPrimary = getJaguarPrimaryImage(jagMatch);
-    const modelCover =
-      allModelImages?.[modelImageKey("Jaguar", jagMatch.m)] || firstJaguarModelPhoto(jagMatch.m);
-    const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
-    return expandJaguarRecord(jagMatch, imageOverride);
-  }
-
-  const jeepMatch = JEEP_CSV_RECORDS.find(
-    (r) => `jeep-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
-  );
-  if (jeepMatch) {
-    const perStock = allModelImages?.[stockImageKey(jeepMatch.s)];
-    const csvPrimary = getJeepPrimaryImage(jeepMatch);
-    const modelCover =
-      allModelImages?.[modelImageKey("Jeep", jeepMatch.m)] || firstJeepModelPhoto(jeepMatch.m);
-    const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
-    return expandJeepRecord(jeepMatch, imageOverride);
-  }
-
-  const lexusMatch = LEXUS_CSV_RECORDS.find(
-    (r) => `lexus-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
-  );
-  if (lexusMatch) {
-    const perStock = allModelImages?.[stockImageKey(lexusMatch.s)];
-    const csvPrimary = getLexusPrimaryImage(lexusMatch);
-    const modelCover =
-      allModelImages?.[modelImageKey("Lexus", lexusMatch.m)] || firstLexusModelPhoto(lexusMatch.m);
-    const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
-    return expandLexusRecord(lexusMatch, imageOverride);
+  // 2. Imported Jaguar, Jeep, Lexus & Isuzu CSV pools
+  for (const [brandKey, adapter] of Object.entries(CSV_CATALOG_ADAPTERS)) {
+    const match = adapter.records.find(
+      (r) => `${brandKey}-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
+    );
+    if (match) {
+      const perStock = allModelImages?.[stockImageKey(match.s)];
+      const csvPrimary = adapter.getPrimary(match as never);
+      const modelCover =
+        allModelImages?.[modelImageKey(adapter.brandName, match.m)] || adapter.firstModelPhoto(match.m);
+      const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
+      return adapter.expand(match as never, imageOverride);
+    }
   }
 
   // 3. Generated 24-brand catalog units (<brand>-<model-slug>-lot-<1..6>)

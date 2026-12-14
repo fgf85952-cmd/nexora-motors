@@ -668,14 +668,20 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                         </span>
                         <Link href={carHref} className="hover:text-[#DA291C] transition">
                           <h3 className="font-display text-2xl font-semibold uppercase mt-1 leading-tight">
-                            {car.year} {car.title}
+                            {car.title.startsWith(String(car.year)) ? car.title : `${car.year} ${car.title}`}
                           </h3>
                         </Link>
 
                         <div className="grid grid-cols-3 gap-2 my-4 py-3 border-y border-white/10 text-xs">
                           <div>
                             <span className="block text-[9px] text-zinc-500">MILEAGE</span>
-                            <strong>{car.mileageKm.toLocaleString()} KM</strong>
+                            <strong>
+                              {car.mileageKm > 0
+                                ? `${car.mileageKm.toLocaleString()} KM`
+                                : car.brand === "Isuzu"
+                                  ? "YARD VERIFIED"
+                                  : "0 KM"}
+                            </strong>
                           </div>
                           <div>
                             <span className="block text-[9px] text-zinc-500">ENGINE</span>

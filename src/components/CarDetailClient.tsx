@@ -165,7 +165,15 @@ export function CarDetailClient() {
     { label: "CHASSIS CODE", value: vehicle.chassis },
     { label: "MFG YEAR", value: String(vehicle.year) },
     { label: "REG. YEAR", value: vehicle.registrationYear ? String(vehicle.registrationYear) : String(vehicle.year) },
-    { label: "MILEAGE", value: `${vehicle.mileageKm.toLocaleString()} KM` },
+    {
+      label: "MILEAGE",
+      value:
+        vehicle.mileageKm > 0
+          ? `${vehicle.mileageKm.toLocaleString()} KM`
+          : vehicle.brand === "Isuzu"
+            ? "Yard Verified"
+            : "0 KM"
+    },
     { label: "ENGINE / CC", value: vehicle.engineCc || vehicle.engine },
     { label: "TRANSMISSION", value: vehicle.transmission },
     { label: "FUEL TYPE", value: vehicle.fuelType || "Petrol / Export" },

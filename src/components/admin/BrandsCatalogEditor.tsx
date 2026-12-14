@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
+import { expandIsuzuRecord, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "@/data/isuzuCatalogData";
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
 import { expandJeepRecord, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "@/data/jeepCatalogData";
 import { expandLexusRecord, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "@/data/lexusCatalogData";
@@ -68,51 +69,59 @@ export function BrandsCatalogEditor({
     [filteredModels, safeModelPage]
   );
 
-  // Jaguar (585) & Jeep (400) CSV individual stock manager controls
+  // Imported Jaguar (585), Jeep (400), Lexus (3,372) & Isuzu (1,756) CSV pools
   const csvPool = useMemo(() => {
-    if (activeBrand.id === "Jaguar") {
-      return JAGUAR_CSV_RECORDS.map((rec) => ({
+    const pools: Record<
+      string,
+      {
+        records: { s: string; n: string; m: string; y: number; c: string; l: string; p: number }[];
+        getPrimary: (rec: never) => string;
+        expand: (rec: never, img?: string) => Vehicle;
+        defaultMileage: number;
+      }
+    > = {
+      Jaguar: {
+        records: JAGUAR_CSV_RECORDS,
+        getPrimary: getJaguarPrimaryImage as (rec: never) => string,
+        expand: expandJaguarRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Jeep: {
+        records: JEEP_CSV_RECORDS,
+        getPrimary: getJeepPrimaryImage as (rec: never) => string,
+        expand: expandJeepRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Lexus: {
+        records: LEXUS_CSV_RECORDS,
+        getPrimary: getLexusPrimaryImage as (rec: never) => string,
+        expand: expandLexusRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Isuzu: {
+        records: ISUZU_CSV_RECORDS,
+        getPrimary: getIsuzuPrimaryImage as (rec: never) => string,
+        expand: expandIsuzuRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      }
+    };
+    const cfg = pools[activeBrand.id];
+    if (!cfg) return [];
+    return cfg.records.map((rec) => {
+      const k = "k" in rec && typeof (rec as { k?: number }).k === "number" ? (rec as { k: number }).k : cfg.defaultMileage;
+      return {
         s: rec.s,
         n: rec.n,
         m: rec.m,
         y: rec.y,
-        k: rec.k,
+        k,
         c: rec.c,
         l: rec.l,
         p: rec.p,
-        csvPrimary: getJaguarPrimaryImage(rec),
-        toVehicle: (img?: string) => expandJaguarRecord(rec, img)
-      }));
-    }
-    if (activeBrand.id === "Jeep") {
-      return JEEP_CSV_RECORDS.map((rec) => ({
-        s: rec.s,
-        n: rec.n,
-        m: rec.m,
-        y: rec.y,
-        k: rec.k,
-        c: rec.c,
-        l: rec.l,
-        p: rec.p,
-        csvPrimary: getJeepPrimaryImage(rec),
-        toVehicle: (img?: string) => expandJeepRecord(rec, img)
-      }));
-    }
-    if (activeBrand.id === "Lexus") {
-      return LEXUS_CSV_RECORDS.map((rec) => ({
-        s: rec.s,
-        n: rec.n,
-        m: rec.m,
-        y: rec.y,
-        k: rec.k,
-        c: rec.c,
-        l: rec.l,
-        p: rec.p,
-        csvPrimary: getLexusPrimaryImage(rec),
-        toVehicle: (img?: string) => expandLexusRecord(rec, img)
-      }));
-    }
-    return [];
+        csvPrimary: cfg.getPrimary(rec as never),
+        toVehicle: (img?: string) => cfg.expand(rec as never, img)
+      };
+    });
   }, [activeBrand.id]);
 
   const filteredCsvCars = useMemo(() => {
@@ -246,7 +255,9 @@ export function BrandsCatalogEditor({
                     ? "400 CARS"
                     : b.id === "Lexus"
                       ? "3,372 CARS"
-                      : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
+                      : b.id === "Isuzu"
+                        ? "1,756 CARS"
+                        : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
                 )
               </button>
             );
