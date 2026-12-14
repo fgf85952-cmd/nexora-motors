@@ -9,6 +9,9 @@ import {
   Testimonial,
   Vehicle
 } from "@/types";
+import { expandJaguarRecord, JAGUAR_CSV_RECORDS } from "./jaguarCatalogData";
+import { expandJeepRecord, JEEP_CSV_RECORDS } from "./jeepCatalogData";
+import { expandLexusRecord, LEXUS_CSV_RECORDS } from "./lexusCatalogData";
 
 export const CURRENCY_CONFIG: Record<CurrencyCode, { symbol: string; rate: number }> = {
   USD: { symbol: "$", rate: 1 },
@@ -93,182 +96,55 @@ export const BRANDS: BrandInfo[] = [
   { id: "Kia", slug: "kia", name: "Kia", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" }
 ];
 
-export const VEHICLES: Vehicle[] = [
-  {
-    id: "gtr-supra-a90",
-    brand: "Toyota",
-    category: "JDM SPORTS",
-    year: 2021,
-    title: "TOYOTA GR SUPRA RZ",
-    chassis: "DB02 • A90",
-    grade: "4.5",
-    exteriorGrade: "A",
-    interiorGrade: "A",
-    mileageKm: 18400,
-    engine: "3.0L Inline-6 Turbo (B58)",
-    transmission: "8-Speed Sport Auto",
-    drive: "RWD",
-    color: "Matte Storm Grey",
-    auctionHouse: "TOKYO BAY YARD",
-    lotNumber: "STK #NX48219",
-    status: "IN YOKOHAMA YARD",
-    fobUsd: 48500,
-    image: "/images/hero-supra.jpg",
-    description:
-      "One-owner Tokyo specimen with factory Brembo brakes, adaptive variable suspension, and verified 18,400 km JEVIC odometer.",
-    notes: [
-      "Original factory paint across all panels (verified 105–118 µm)",
-      "Complete Toyota Gazoo Racing Japan service book & 2 smart keys",
-      "No accident history, zero underbody rust (Kanto region car)",
-      "Immediate Ro-Ro vessel allocation from Daikoku Pier, Yokohama"
-    ]
-  },
-  {
-    id: "lc300-zx",
-    brand: "Toyota",
-    category: "SUV & 4X4",
-    year: 2023,
-    title: "LAND CRUISER 300 ZX",
-    chassis: "FJA300W",
-    grade: "5",
-    exteriorGrade: "A",
-    interiorGrade: "A",
-    mileageKm: 11200,
-    engine: "3.3L V6 Twin-Turbo Diesel",
-    transmission: "10-Speed Automatic",
-    drive: "4WD Full-Time",
-    color: "Precious White Pearl",
-    auctionHouse: "YOKOHAMA YARD",
-    lotNumber: "STK #NX10942",
-    status: "READY FOR KARACHI",
-    fobUsd: 78900,
-    image: "/images/hero-landcruiser.jpg",
-    description:
-      "Showroom-grade 5A flagship ZX featuring Modellista aero, rear entertainment screens, cool box, and 360° terrain monitor.",
-    notes: [
-      "Grade 5A — virtually indistinguishable from brand new",
-      "Factory Modellista bodykit & 20-inch ZX forged alloy wheels",
-      "JEVIC & Export Certificate ready for immediate DHL dispatch",
-      "Eligible for Karachi Port Qasim CIF shipping within 24 days"
-    ]
-  },
-  {
-    id: "lexus-lc500",
-    brand: "Lexus",
-    category: "LUXURY SEDANS",
-    year: 2020,
-    title: "LEXUS LC 500 S-PACKAGE",
-    chassis: "URZ100",
-    grade: "4.5",
-    exteriorGrade: "A",
-    interiorGrade: "A",
-    mileageKm: 22900,
-    engine: "5.0L Naturally Aspirated V8",
-    transmission: "10-Speed Direct-Shift",
-    drive: "RWD",
-    color: "Graphite Black Glass",
-    auctionHouse: "KOBE YARD",
-    lotNumber: "STK #NX66310",
-    status: "IN KOBE YARD",
-    fobUsd: 59400,
-    image: "/images/car-lexus.jpg",
-    description:
-      "Naturally aspirated 471 hp 2UR-GSE V8 grand tourer with carbon fiber roof, active rear spoiler, and Mark Levinson reference audio.",
-    notes: [
-      "Carbon fiber roof panel & Torsen limited-slip differential",
-      "Full Lexus Kobe dealership maintenance stamps",
-      "Alcantara headliner & semi-aniline leather sport seats",
-      "Zero repair marks (full JEVIC & paint-depth report attached)"
-    ]
-  },
-  {
-    id: "civic-typer-fl5",
-    brand: "Honda",
-    category: "JDM SPORTS",
-    year: 2023,
-    title: "HONDA CIVIC TYPE R",
-    chassis: "FL5",
-    grade: "5",
-    exteriorGrade: "A",
-    interiorGrade: "A",
-    mileageKm: 6800,
-    engine: "2.0L VTEC Turbo (K20C1)",
-    transmission: "6-Speed Manual",
-    drive: "FWD",
-    color: "Championship White",
-    auctionHouse: "NAGOYA YARD",
-    lotNumber: "STK #NX33104",
-    status: "IN TRANSIT TO YARD",
-    fobUsd: 44800,
-    image: "/images/car-typer.jpg",
-    description:
-      "Ultra-low-mileage Championship White FL5 with Honda LogR telemetry, Brembo red calipers, and unmodified factory exhaust.",
-    notes: [
-      "Only 6,800 km — Grade 5A showroom condition",
-      "Original red Alcantara Type R bucket seats spotless",
-      "19-inch matte black forged wheels with Michelin Pilot Sport 4S",
-      "Both master keys and Honda Access floor mats included"
-    ]
-  },
-  {
-    id: "nissan-gtr-r35",
-    brand: "Nissan",
-    category: "JDM SPORTS",
-    year: 2019,
-    title: "NISSAN GT-R TRACK EDITION",
-    chassis: "R35 • VR38",
-    grade: "4.5",
-    exteriorGrade: "A",
-    interiorGrade: "B",
-    mileageKm: 26500,
-    engine: "3.8L Twin-Turbo V6 Hand-Built",
-    transmission: "6-Speed Dual-Clutch",
-    drive: "ATTESA E-TS AWD",
-    color: "Gun Metallic / Carbon",
-    auctionHouse: "YOKOHAMA YARD",
-    lotNumber: "STK #NX81205",
-    status: "IN YOKOHAMA YARD",
-    fobUsd: 86000,
-    image: "/images/editorial-cockpit.jpg",
-    description:
-      "Takumi hand-assembled VR38DETT with Nismo-tuned Bilstein DampTronic suspension and carbon-backed Recaro seating.",
-    notes: [
-      "Nissan High Performance Center Tokyo inspection stamped",
-      "Dry carbon rear wing & titanium exhaust system",
-      "Transmission & differential fluids serviced at 24,000 km",
-      "Available for live video call cold-start from Yokohama"
-    ]
-  },
-  {
-    id: "crown-rs-advance",
-    brand: "Toyota",
-    category: "LUXURY SEDANS",
-    year: 2021,
-    title: "TOYOTA CROWN RS ADVANCE",
-    chassis: "AZSH20",
-    grade: "4.5",
-    exteriorGrade: "A",
-    interiorGrade: "A",
-    mileageKm: 31400,
-    engine: "2.5L Dynamic Force Hybrid",
-    transmission: "e-CVT",
-    drive: "RWD",
-    color: "Obsidian Black",
-    auctionHouse: "KANTO YARD",
-    lotNumber: "STK #NX20784",
-    status: "KARACHI READY SPEC",
-    fobUsd: 26900,
-    image: "/images/car-crown.jpg",
-    description:
-      "Executive Japanese domestic sedan delivering 24 km/L hybrid efficiency, triple-beam LED optics, and 2026 Pakistan import eligibility.",
-    notes: [
-      "Clean 2.5L hybrid powertrain eligible for Pakistan import schemes",
-      "Digital rearview mirror, HUD, and Toyota Safety Sense 2.0",
-      "Inspection Grade 4.5 A — zero repainted panels",
-      "High-res underbody & hybrid battery health scan attached"
-    ]
-  }
+type ShowcaseCatalogSource = "lexus" | "jeep" | "jaguar";
+
+const HOMEPAGE_SHOWCASE_PICKS: {
+  source: ShowcaseCatalogSource;
+  stockId: string;
+  featured?: boolean;
+}[] = [
+  { source: "lexus", stockId: "DBQ4648", featured: true },
+  { source: "lexus", stockId: "DBJ4959", featured: true },
+  { source: "jaguar", stockId: "DDN4485", featured: true },
+  { source: "jeep", stockId: "DEB7848", featured: true },
+  { source: "lexus", stockId: "DAR6857", featured: true },
+  { source: "jaguar", stockId: "DDC7623", featured: true },
+  { source: "jeep", stockId: "DBQ8367" },
+  { source: "lexus", stockId: "DAX3862" },
+  { source: "lexus", stockId: "DAJ3498" },
+  { source: "jaguar", stockId: "DAP4658" },
+  { source: "lexus", stockId: "DCW7825" },
+  { source: "lexus", stockId: "DAA8657" },
+  { source: "jaguar", stockId: "DAF7828" },
+  { source: "jeep", stockId: "DAA7222" }
 ];
+
+function buildShowcaseVehicles(): Vehicle[] {
+  const result: Vehicle[] = [];
+  for (const pick of HOMEPAGE_SHOWCASE_PICKS) {
+    let vehicle: Vehicle | null = null;
+    if (pick.source === "lexus") {
+      const rec = LEXUS_CSV_RECORDS.find((r) => r.s === pick.stockId);
+      if (rec) vehicle = expandLexusRecord(rec);
+    } else if (pick.source === "jeep") {
+      const rec = JEEP_CSV_RECORDS.find((r) => r.s === pick.stockId);
+      if (rec) vehicle = expandJeepRecord(rec);
+    } else {
+      const rec = JAGUAR_CSV_RECORDS.find((r) => r.s === pick.stockId);
+      if (rec) vehicle = expandJaguarRecord(rec);
+    }
+    if (vehicle) {
+      result.push({
+        ...vehicle,
+        featured: Boolean(pick.featured),
+        publishStatus: "published"
+      });
+    }
+  }
+  return result;
+}
+
+export const VEHICLES: Vehicle[] = buildShowcaseVehicles();
 
 export const SERVICES: ServiceFeature[] = [
   {
@@ -541,60 +417,37 @@ export const DEFAULT_DISPATCHES: NewsDispatchItem[] = [
   }
 ];
 
-export const DEFAULT_GREATEST_HITS: GreatestHitItem[] = [
-  {
-    id: "gh-gtr",
-    brand: "Nissan",
-    title: "NISSAN GT-R TRACK EDITION",
-    subtitle: "GRADE 4.5 • R35 • VR38 • $86,000 FOB",
-    image: "/images/editorial-cockpit.jpg",
-    vehicleId: "nissan-gtr-r35"
-  },
-  {
-    id: "gh-supra",
-    brand: "Toyota",
-    title: "TOYOTA GR SUPRA RZ",
-    subtitle: "GRADE 4.5 • DB02 • $48,500 FOB",
-    image: "/images/hero-supra.jpg",
-    vehicleId: "supra-rz"
-  },
-  {
-    id: "gh-lc300",
-    brand: "Toyota",
-    title: "LAND CRUISER 300 ZX",
-    subtitle: "GRADE 5A • FJA300W • $78,900 FOB",
-    image: "/images/hero-landcruiser.jpg",
-    vehicleId: "lc300-zx"
-  },
-  {
-    id: "gh-lexus",
-    brand: "Lexus",
-    title: "LEXUS LC 500 S-PACKAGE",
-    subtitle: "GRADE 4.5 • URZ100 • $59,400 FOB",
-    image: "/images/car-lexus.jpg",
-    vehicleId: "lexus-lc500"
-  },
-  {
-    id: "gh-typer",
-    brand: "Honda",
-    title: "HONDA CIVIC TYPE R FL5",
-    subtitle: "GRADE 5A • FL5 • $44,800 FOB",
-    image: "/images/car-typer.jpg",
-    vehicleId: "civic-typer-fl5"
-  },
-  {
-    id: "gh-crown",
-    brand: "Toyota",
-    title: "TOYOTA CROWN RS ADVANCE",
-    subtitle: "GRADE 4.5 • AZSH20 • HYBRID SPEC",
-    image: "/images/car-crown.jpg",
-    vehicleId: "crown-rs"
-  },
-  {
-    id: "gh-yard",
-    brand: "Yokohama",
-    title: "YOKOHAMA DAIKOKU STAGING",
-    subtitle: "GRADE 4.5 & 5A • PRE-EXPORT INSPECTION",
-    image: "/images/editorial-auction.jpg"
-  }
+const GREATEST_HIT_VEHICLE_IDS = [
+  "lexus-dbq4648",
+  "lexus-dbj4959",
+  "jaguar-ddn4485",
+  "jeep-deb7848",
+  "lexus-dar6857",
+  "jeep-dbq8367",
+  "jaguar-ddc7623"
 ];
+
+export const DEFAULT_GREATEST_HITS: GreatestHitItem[] = GREATEST_HIT_VEHICLE_IDS.map((vid) => {
+  const v = VEHICLES.find((item) => item.id === vid);
+  if (!v) {
+    return {
+      id: `real-${vid}`,
+      brand: "Nexora",
+      title: vid.toUpperCase(),
+      subtitle: "READY EXPORT STOCK",
+      image: "/images/car-lexus.jpg",
+      vehicleId: vid
+    };
+  }
+  const cleanTitle = v.title.replace(/^\d{4}(?:\/\d{1,2})?\s+/, "").trim();
+  const stockTag = v.stockId || v.chassis.split("•")[0].trim();
+  const priceTag = v.fobUsd > 0 ? `$${v.fobUsd.toLocaleString()} FOB` : "ASK FOR QUOTE";
+  return {
+    id: `real-${v.id}`,
+    brand: v.brand,
+    title: cleanTitle,
+    subtitle: `${stockTag} • ${v.engineCc || v.engine} • ${priceTag}`,
+    image: v.image,
+    vehicleId: v.id
+  };
+});

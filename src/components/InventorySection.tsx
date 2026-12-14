@@ -149,7 +149,7 @@ export function InventorySection() {
                     <Link href={carHref} className="block w-full h-full">
                       <CarPhotoFrame
                         src={v.image}
-                        alt={`${v.year} ${v.title}`}
+                        alt={v.title.startsWith(String(v.year)) ? v.title : `${v.year} ${v.title}`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                     </Link>
@@ -179,7 +179,7 @@ export function InventorySection() {
                     </span>
                     <Link href={carHref} className="hover:text-[#DA291C] transition">
                       <h3 className="font-display text-2xl font-semibold tracking-[0.04em] uppercase mt-1">
-                        {v.year} {v.title}
+                        {v.title.startsWith(String(v.year)) ? v.title : `${v.year} ${v.title}`}
                       </h3>
                     </Link>
 
@@ -205,7 +205,9 @@ export function InventorySection() {
                         <span className="font-display text-2xl font-bold tracking-[0.04em]">
                           {formatPrice(v.fobUsd)}
                         </span>
-                        <span className="block text-[9px] tracking-[0.14em] text-zinc-500">FOB YOKOHAMA</span>
+                        <span className="block text-[9px] tracking-[0.14em] text-zinc-500">
+                          FOB {(v.city || "READY STOCK").toUpperCase()}
+                        </span>
                       </div>
                       <div className="flex items-center gap-2.5">
                         <button

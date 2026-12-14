@@ -109,6 +109,32 @@ const STORAGE_GREATEST_HITS = "nexora_admin_greatest_hits_v1";
 const STORAGE_MODEL_IMAGES = "nexora_model_images_v1";
 const STORAGE_CONTACT_WHATSAPP = "nexora_contact_whatsapp_v1";
 
+const LEGACY_FAKE_VEHICLE_IDS = new Set([
+  "gtr-supra-a90",
+  "lc300-zx",
+  "lexus-lc500",
+  "civic-typer-fl5",
+  "nissan-gtr-r35",
+  "crown-rs-advance"
+]);
+
+const LEGACY_FAKE_GH_IDS = new Set([
+  "gh-gtr",
+  "gh-supra",
+  "gh-lc300",
+  "gh-lexus",
+  "gh-typer",
+  "gh-crown",
+  "gh-yard"
+]);
+
+function isUntouchedLegacyGreatestHits(items: GreatestHitItem[]): boolean {
+  return (
+    items.length > 0 &&
+    items.every((g) => LEGACY_FAKE_GH_IDS.has(g.id) && (!g.image || g.image.startsWith("/images/")))
+  );
+}
+
 const DEFAULT_SHIPMENT: ShipmentInfo = {
   vessel: "M/V MORNING LOTUS",
   voyage: "VOYAGE 042W",
@@ -236,7 +262,25 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.classList.toggle("dark", initialTheme === "dark");
 
       const rawVeh = localStorage.getItem(STORAGE_VEHICLES);
-      if (rawVeh) setAllVehicles(JSON.parse(rawVeh) as Vehicle[]);
+      if (rawVeh) {
+        const parsedVeh = JSON.parse(rawVeh) as Vehicle[];
+        if (Array.isArray(parsedVeh)) {
+          const hadLegacyFake = parsedVeh.some((v) => LEGACY_FAKE_VEHICLE_IDS.has(v.id));
+          if (hadLegacyFake) {
+            const customRemaining = parsedVeh.filter((v) => !LEGACY_FAKE_VEHICLE_IDS.has(v.id));
+            const existingIds = new Set(customRemaining.map((v) => v.id));
+            const seeded = DEFAULT_VEHICLES.filter((d) => !existingIds.has(d.id)).map((d) => ({
+              ...d,
+              publishStatus: "published" as const
+            }));
+            const upgraded = [...customRemaining, ...seeded];
+            setAllVehicles(upgraded);
+            localStorage.setItem(STORAGE_VEHICLES, JSON.stringify(upgraded));
+          } else if (parsedVeh.length > 0) {
+            setAllVehicles(parsedVeh);
+          }
+        }
+      }
 
       const rawOrd = localStorage.getItem(STORAGE_ORDERS);
       if (rawOrd) setAdminOrders(JSON.parse(rawOrd) as OrderRecord[]);
@@ -251,7 +295,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (rawGh) {
         const parsedGh = JSON.parse(rawGh) as GreatestHitItem[];
         if (Array.isArray(parsedGh) && parsedGh.length > 0) {
-          setGreatestHits(parsedGh);
+          if (isUntouchedLegacyGreatestHits(parsedGh)) {
+            setGreatestHits(DEFAULT_GREATEST_HITS);
+            localStorage.setItem(STORAGE_GREATEST_HITS, JSON.stringify(DEFAULT_GREATEST_HITS));
+          } else {
+            setGreatestHits(parsedGh);
+          }
         }
       }
 
@@ -282,6 +331,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     fetchGreatestHitsSetting().then((res) => {
       if (res.ok && res.items && res.items.length > 0) {
+        if (isUntouchedLegacyGreatestHits(res.items)) return;
         setGreatestHits(res.items);
         try {
           localStorage.setItem(STORAGE_GREATEST_HITS, JSON.stringify(res.items));
