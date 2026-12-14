@@ -37,14 +37,15 @@ import { AuthAndPortal } from "./AuthAndPortal";
 import { CarUploadWizard } from "./admin/CarUploadWizard";
 import { DispatchesEditor } from "./admin/DispatchesEditor";
 import { GreatestHitsEditor } from "./admin/GreatestHitsEditor";
+import { BrandsCatalogEditor } from "./admin/BrandsCatalogEditor";
 
 type AdminTab = "inventory" | "dispatches" | "greatest_hits" | "orders" | "shipment" | "brands" | "contact";
 
 const ORDER_STATUSES = [
-  "PENDING AUCTION DESK",
-  "LOT SHORTLISTED",
-  "BID PLACED",
-  "AUCTION WON",
+  "PENDING STOCK DESK",
+  "PROFORMA INVOICE SENT",
+  "PAYMENT CONFIRMED",
+  "STOCK RESERVED",
   "SHIPPED",
   "CANCELLED"
 ];
@@ -158,16 +159,6 @@ export function AdminPanelClient() {
     [filteredVehicles, safePage]
   );
 
-  const brandCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const v of allVehicles) {
-      if (v.publishStatus === "draft") continue;
-      const k = v.brand.toLowerCase();
-      map[k] = (map[k] || 0) + 1;
-    }
-    return map;
-  }, [allVehicles]);
-
   const confirmTargetVehicle = useMemo(
     () => allVehicles.find((v) => v.id === confirmDeleteId) || null,
     [allVehicles, confirmDeleteId]
@@ -239,7 +230,7 @@ export function AdminPanelClient() {
               </h1>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
                 Sign in with your Supabase administrator account to upload cars, attach gallery media &amp; videos,
-                manage auction inquiries, and dispatch Ro-Ro vessel milestones.
+                manage stock inquiries, and dispatch Ro-Ro vessel milestones.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
@@ -304,7 +295,7 @@ export function AdminPanelClient() {
                     NEXORA ADMIN PANEL
                   </h1>
                   <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                    Complete Car Upload System, Supabase Storage &amp; RLS inventory management, auction orders, and Ro-Ro
+                    Complete Car Upload System, Supabase Storage &amp; RLS inventory management, client stock orders, and Ro-Ro
                     vessel dispatch.
                   </p>
                 </div>
@@ -392,7 +383,7 @@ export function AdminPanelClient() {
                   <p className="font-display text-3xl font-semibold mt-1 text-[#DA291C]">{metrics.featured}</p>
                 </div>
                 <div className="border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0B0B0B] p-4">
-                  <p className="text-[10px] tracking-[0.16em] uppercase text-zinc-500">AUCTION ORDERS</p>
+                  <p className="text-[10px] tracking-[0.16em] uppercase text-zinc-500">STOCK ORDERS</p>
                   <p className="font-display text-3xl font-semibold mt-1">{adminOrders.length}</p>
                 </div>
               </div>
@@ -407,7 +398,7 @@ export function AdminPanelClient() {
                   { id: "inventory" as const, label: `CAR UPLOAD & INVENTORY (${allVehicles.length})`, icon: CarFront },
                   { id: "dispatches" as const, label: "DISPATCHES (4)", icon: Newspaper },
                   { id: "greatest_hits" as const, label: `GREATEST HITS (${greatestHits.length})`, icon: Sparkles },
-                  { id: "orders" as const, label: `AUCTION ORDERS (${adminOrders.length})`, icon: ClipboardList },
+                  { id: "orders" as const, label: `STOCK ORDERS (${adminOrders.length})`, icon: ClipboardList },
                   { id: "shipment" as const, label: "SHIPMENT TRACKER", icon: Ship },
                   { id: "brands" as const, label: `24 BRANDS (${BRANDS.length})`, icon: Layers },
                   { id: "contact" as const, label: "CONTACT SETTINGS", icon: Phone }
@@ -753,10 +744,10 @@ export function AdminPanelClient() {
                 <section className="space-y-4">
                   <div>
                     <h2 className="font-display text-2xl font-semibold uppercase tracking-wide">
-                      CLIENT AUCTION ORDERS &amp; PORT INQUIRIES
+                      CLIENT STOCK ORDERS &amp; PORT INQUIRIES
                     </h2>
                     <p className="text-xs text-zinc-500">
-                      Every contact form lead and custom auction request submitted on Nexora Motors appears here.
+                      Every contact form lead, Proforma Invoice request, and stock reservation submitted on Nexora Motors appears here.
                     </p>
                   </div>
 
@@ -911,7 +902,7 @@ export function AdminPanelClient() {
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         {([
-                          { s: 1, label: "01. AUCTION WON" },
+                          { s: 1, label: "01. STOCK RESERVED" },
                           { s: 2, label: "02. JEVIC CHECK" },
                           { s: 3, label: "03. VESSEL LOADED" },
                           { s: 4, label: "04. PORT ARRIVED" }
@@ -960,37 +951,16 @@ export function AdminPanelClient() {
                 </section>
               )}
 
-              {/* TAB 4: 24 BRANDS OVERVIEW */}
+              {/* TAB 4: 24 BRANDS & MODEL PICS / JAGUAR 585 CSV UPLOAD MANAGER */}
               {activeTab === "brands" && (
-                <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {BRANDS.map((b) => {
-                    const liveUnits = brandCounts[b.id.toLowerCase()] || 0;
-                    return (
-                      <div
-                        key={b.slug}
-                        className="border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0B0B0B] p-4 flex flex-col justify-between gap-3"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-semibold tracking-[0.18em] text-[#DA291C] uppercase">
-                              {b.origin}
-                            </span>
-                            <span className="text-[10px] font-mono text-zinc-500">{liveUnits} PUBLISHED</span>
-                          </div>
-                          <h3 className="font-display text-xl font-semibold uppercase tracking-wide mt-1">{b.name}</h3>
-                          <p className="text-xs text-zinc-500 mt-0.5">{b.count}</p>
-                        </div>
-                        <Link
-                          href={`/brands/${b.slug}`}
-                          className="inline-flex items-center justify-between px-3 py-2 border border-zinc-200 dark:border-white/15 text-[10px] font-bold tracking-[0.16em] uppercase hover:border-[#DA291C] hover:text-[#DA291C] transition"
-                        >
-                          OPEN SHOWROOM
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    );
-                  })}
-                </section>
+                <BrandsCatalogEditor
+                  onPrefillUpload={(draftVehicle) => {
+                    setEditingVehicle(draftVehicle);
+                    setWizardOpen(true);
+                    setActiveTab("inventory");
+                    window.scrollTo({ top: 180, behavior: "smooth" });
+                  }}
+                />
               )}
 
               {activeTab === "contact" && (

@@ -338,7 +338,7 @@ export function EditorialNewsSection() {
                   }}
                   className="px-6 py-3 bg-[#DA291C] hover:bg-[#b82015] text-white text-[10px] font-bold tracking-[0.18em] uppercase transition"
                 >
-                  REQUEST AUCTION ALLOCATION
+                  REQUEST STOCK ALLOCATION
                 </button>
                 <button
                   type="button"
@@ -376,7 +376,7 @@ export function EditorialNewsSection() {
                   NEXORA JAPAN NEWSROOM
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide mt-1">
-                  ALL AUCTION &amp; EXPORT DISPATCHES
+                  ALL STOCK &amp; EXPORT DISPATCHES
                 </h3>
               </div>
               <button

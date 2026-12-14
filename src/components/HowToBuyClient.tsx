@@ -67,7 +67,7 @@ const PAYMENT_CHANNELS: {
       "Follow on-screen 3D-Secure or PayPal login steps until the confirmation reference appears.",
       "If authorization declines, verify international spending limits or switch to T/T Wire Transfer."
     ],
-    note: "Ideal for fast $650 auction buyer deposits and immediate vehicle holds."
+    note: "Ideal for fast $650 stock reservation deposits and immediate vehicle holds."
   },
   {
     id: "paylater",
@@ -76,7 +76,7 @@ const PAYMENT_CHANNELS: {
     details: [
       "Choosing Pay Later temporarily locks your chosen stock unit while our coordinators verify port allocation.",
       "Our export desk contacts you directly via email/WhatsApp with Proforma Invoice validity deadlines.",
-      "Access any order awaiting payment anytime inside Member Profile > Auction Bids."
+      "Access any order awaiting payment anytime inside Member Profile > Stock Orders."
     ],
     note: "Unpaid reservations expire automatically if bank remittance proof is not received within the Proforma window."
   }
@@ -109,17 +109,17 @@ const HELP_TOPICS = [
   {
     id: "general",
     title: "General Questions & Buying Flow",
-    body: "Nexora Motors connects international buyers directly with live Japanese dealer stock and auction lanes (USS Tokyo, TAA Yokohama, HAA Kobe). Every unit can be reserved online or sourced via Custom Car Request."
+    body: "Nexora Motors connects international buyers directly with verified Japanese & global ready dealer stock across Yokohama, Osaka, Kobe, Incheon, and Singapore. Every stock unit can be reserved online or requested via Custom Car Order."
   },
   {
     id: "account",
     title: "Account Assistance (Member Portal)",
-    body: "Sign in via Supabase on the Member Profile (/profile) to save shortlisted vehicles to My Garage, submit custom bids, update destination port metadata, and monitor live shipment milestones."
+    body: "Sign in via Supabase on the Member Profile (/profile) to save shortlisted stock vehicles to My Garage, submit stock reservations, update destination port metadata, and monitor live shipment milestones."
   },
   {
     id: "inventory",
     title: "Inventory & Availability",
-    body: "Stock marked IN YOKOHAMA YARD or READY FOR KARACHI is physically staged for immediate shipment. Live auction units under partner lanes require clicking Request / Get Estimate for same-day confirmation."
+    body: "Stock marked IN YOKOHAMA YARD, READY FOR KARACHI, or city yard stock is physically staged for immediate shipment. Units marked ASK FOR QUOTE require clicking Inquire / Get Quote for same-day Proforma pricing."
   },
   {
     id: "inspection",
@@ -235,8 +235,8 @@ export function HowToBuyClient() {
                 ORDER YOUR DESIRED CAR
               </h2>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Choose the vehicle you want to import by browsing live Yokohama &amp; auction stock. Inspect full
-                multi-angle photography, verified mileage, chassis codes, and translated Japanese auction sheets.
+                Choose the vehicle you want to import by browsing our verified Japan &amp; global ready export stock. Inspect
+                full multi-angle photography, verified mileage, Stock ID, chassis codes, and JEVIC inspection grades.
               </p>
             </div>
 
@@ -267,13 +267,13 @@ export function HowToBuyClient() {
                     CUSTOM CAR REQUEST
                   </h3>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    Cannot locate your dream spec in stock? Submit your year, trim, budget &amp; destination port — our
-                    Yokohama floor buyers will source and inspect matching auction lots.
+                    Cannot locate your exact color or trim in current yard stock? Submit your year, trim, budget &amp;
+                    destination port — our Yokohama export coordinators will prepare matching stock quotes for you.
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => openInquiryModal("Custom Japan Auction Car Request")}
+                  onClick={() => openInquiryModal("Custom Ready Stock Car Request")}
                   className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] uppercase text-[#DA291C] hover:underline text-left"
                 >
                   REQUEST A CAR <ArrowRight className="w-3.5 h-3.5" />
@@ -309,8 +309,8 @@ export function HowToBuyClient() {
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#DA291C] shrink-0 mt-0.5" />
                   <span>
-                    Partner &amp; upcoming auction cars issue a same-day physical inspection check and locked CIF quote
-                    prior to final confirmation.
+                    Direct partner-yard stock units also receive same-day physical inspection confirmation and a locked
+                    CIF quote prior to final payment.
                   </span>
                 </li>
               </ul>
@@ -393,7 +393,7 @@ export function HowToBuyClient() {
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
                 Choose your approved payment channel below. Every pending invoice remains accessible inside your verified{" "}
                 <Link href="/profile" className="text-[#DA291C] underline font-semibold">
-                  Member Profile &gt; Auction Bids
+                  Member Profile &gt; Stock Orders
                 </Link>
                 .
               </p>
@@ -574,7 +574,7 @@ export function HowToBuyClient() {
                 EXPORT SUPPORT &amp; GLOSSARY
               </h2>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Essential answers covering account security, Japanese auction inspections, payment channels, shipping
+                Essential answers covering account security, ready-stock inspections, payment channels, shipping
                 timelines, and customs paperwork.
               </p>
               <button

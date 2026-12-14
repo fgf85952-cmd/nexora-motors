@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!brand) return { title: "Japanese Cars" };
 
   const title = `${brand.name} Cars from Japan`;
-  const description = `Browse ${brand.name} models and verified Japanese import listings from Nexora Motors. Explore auction-grade cars and export options from Japan.`;
+  const description = `Browse ${brand.name} models and verified ready-stock Japanese import listings from Nexora Motors. Explore inspected stock units and direct export options.`;
 
   return {
     title,

@@ -27,10 +27,10 @@ export const PORT_FREIGHT_USD: Record<string, number> = {
 export const HERO_SLIDES = [
   {
     id: "slide-supra",
-    eyebrow: "DIRECT JAPAN AUCTION • GRADE 4.5 & 5A",
+    eyebrow: "DIRECT EXPORT STOCK • GRADE 4.5 & 5A",
     title: "THE ART OF\nPRECISION IMPORTS",
     description:
-      "Hand-selected Japanese performance legends and executive flagships sourced directly from USS Tokyo, TAA Yokohama & HAA Kobe.",
+      "Ready-to-ship Japanese performance legends and executive flagships staged at our Yokohama, Osaka, Kobe & global export yards.",
     image: "/images/hero-supra.jpg",
     video: "/videos/banner-1.mp4",
     durationSeconds: 5,
@@ -56,7 +56,7 @@ export const HERO_SLIDES = [
     eyebrow: "LEXUS LC 500 • JAPAN FLAGSHIP",
     title: "LEXUS LC 500\nGRAND TOURER",
     description:
-      "Japanese engineering artistry featuring naturally aspirated V8 dynamics, verified auction grade 5A, and seamless worldwide delivery.",
+      "Japanese engineering artistry featuring naturally aspirated V8 dynamics, verified Grade 5A inspection, and seamless worldwide delivery.",
     image: "/images/car-lexus.jpg",
     video: "/videos/banner-lexus-lc500.mp4",
     durationSeconds: 18,
@@ -84,13 +84,13 @@ export const BRANDS: BrandInfo[] = [
   { id: "Audi", slug: "audi", name: "Audi", count: "4,439", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Volvo", slug: "volvo", name: "Volvo", count: "2,636", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Land Rover", slug: "land-rover", name: "Land Rover", count: "4,384", origin: "RHD JAPAN IMPORT SPEC" },
-  { id: "Ford", slug: "ford", name: "Ford", count: "4,151", origin: "JAPAN AUCTION SPEC" },
+  { id: "Ford", slug: "ford", name: "Ford", count: "4,151", origin: "GLOBAL EXPORT STOCK" },
   { id: "Peugeot", slug: "peugeot", name: "Peugeot", count: "1,263", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Jeep", slug: "jeep", name: "Jeep", count: "826", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Citroen", slug: "citroen", name: "Citroen", count: "674", origin: "RHD JAPAN IMPORT SPEC" },
-  { id: "Jaguar", slug: "jaguar", name: "Jaguar", count: "601", origin: "RHD JAPAN IMPORT SPEC" },
-  { id: "Hyundai", slug: "hyundai", name: "Hyundai", count: "AUCTION LOTS", origin: "JAPAN AUCTION ACCESS" },
-  { id: "Kia", slug: "kia", name: "Kia", count: "AUCTION LOTS", origin: "JAPAN AUCTION ACCESS" }
+  { id: "Jaguar", slug: "jaguar", name: "Jaguar", count: "585", origin: "RHD GLOBAL EXPORT STOCK" },
+  { id: "Hyundai", slug: "hyundai", name: "Hyundai", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Kia", slug: "kia", name: "Kia", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" }
 ];
 
 export const VEHICLES: Vehicle[] = [
@@ -109,8 +109,8 @@ export const VEHICLES: Vehicle[] = [
     transmission: "8-Speed Sport Auto",
     drive: "RWD",
     color: "Matte Storm Grey",
-    auctionHouse: "USS TOKYO",
-    lotNumber: "LOT #48219",
+    auctionHouse: "TOKYO BAY YARD",
+    lotNumber: "STK #NX48219",
     status: "IN YOKOHAMA YARD",
     fobUsd: 48500,
     image: "/images/hero-supra.jpg",
@@ -138,8 +138,8 @@ export const VEHICLES: Vehicle[] = [
     transmission: "10-Speed Automatic",
     drive: "4WD Full-Time",
     color: "Precious White Pearl",
-    auctionHouse: "TAA YOKOHAMA",
-    lotNumber: "LOT #10942",
+    auctionHouse: "YOKOHAMA YARD",
+    lotNumber: "STK #NX10942",
     status: "READY FOR KARACHI",
     fobUsd: 78900,
     image: "/images/hero-landcruiser.jpg",
@@ -167,9 +167,9 @@ export const VEHICLES: Vehicle[] = [
     transmission: "10-Speed Direct-Shift",
     drive: "RWD",
     color: "Graphite Black Glass",
-    auctionHouse: "HAA KOBE",
-    lotNumber: "LOT #66310",
-    status: "IN YOKOHAMA YARD",
+    auctionHouse: "KOBE YARD",
+    lotNumber: "STK #NX66310",
+    status: "IN KOBE YARD",
     fobUsd: 59400,
     image: "/images/car-lexus.jpg",
     description:
@@ -178,7 +178,7 @@ export const VEHICLES: Vehicle[] = [
       "Carbon fiber roof panel & Torsen limited-slip differential",
       "Full Lexus Kobe dealership maintenance stamps",
       "Alcantara headliner & semi-aniline leather sport seats",
-      "No repair marks (No W/X/XX panels on USS/HAA sheet)"
+      "Zero repair marks (full JEVIC & paint-depth report attached)"
     ]
   },
   {
@@ -196,8 +196,8 @@ export const VEHICLES: Vehicle[] = [
     transmission: "6-Speed Manual",
     drive: "FWD",
     color: "Championship White",
-    auctionHouse: "USS NAGOYA",
-    lotNumber: "LOT #33104",
+    auctionHouse: "NAGOYA YARD",
+    lotNumber: "STK #NX33104",
     status: "IN TRANSIT TO YARD",
     fobUsd: 44800,
     image: "/images/car-typer.jpg",
@@ -225,8 +225,8 @@ export const VEHICLES: Vehicle[] = [
     transmission: "6-Speed Dual-Clutch",
     drive: "ATTESA E-TS AWD",
     color: "Gun Metallic / Carbon",
-    auctionHouse: "USS TOKYO",
-    lotNumber: "LOT #81205",
+    auctionHouse: "YOKOHAMA YARD",
+    lotNumber: "STK #NX81205",
     status: "IN YOKOHAMA YARD",
     fobUsd: 86000,
     image: "/images/editorial-cockpit.jpg",
@@ -254,8 +254,8 @@ export const VEHICLES: Vehicle[] = [
     transmission: "e-CVT",
     drive: "RWD",
     color: "Obsidian Black",
-    auctionHouse: "TAA KANTO",
-    lotNumber: "LOT #20784",
+    auctionHouse: "KANTO YARD",
+    lotNumber: "STK #NX20784",
     status: "KARACHI READY SPEC",
     fobUsd: 26900,
     image: "/images/car-crown.jpg",
@@ -264,7 +264,7 @@ export const VEHICLES: Vehicle[] = [
     notes: [
       "Clean 2.5L hybrid powertrain eligible for Pakistan import schemes",
       "Digital rearview mirror, HUD, and Toyota Safety Sense 2.0",
-      "Auction Grade 4.5 A — zero repainted panels",
+      "Inspection Grade 4.5 A — zero repainted panels",
       "High-res underbody & hybrid battery health scan attached"
     ]
   }
@@ -273,10 +273,10 @@ export const VEHICLES: Vehicle[] = [
 export const SERVICES: ServiceFeature[] = [
   {
     id: "srv-auction",
-    title: "LIVE AUCTION ACCESS",
-    subtitle: "USS • TAA • HAA • JU",
+    title: "GLOBAL READY STOCK YARDS",
+    subtitle: "YOKOHAMA • KOBE • OSAKA • INCHEON",
     description:
-      "Direct seat bidding across 240,000+ weekly Japanese auction lots with full English translations before the gavel drops.",
+      "Immediate direct purchase from our verified 240,000+ global dealer stock inventory with published FOB pricing and instant stock reservation.",
     iconName: "Gavel"
   },
   {
@@ -324,15 +324,15 @@ export const SERVICES: ServiceFeature[] = [
 export const PRICING_PLANS: PricingPlan[] = [
   {
     id: "plan-concierge",
-    name: "DIRECT AUCTION CONCIERGE",
+    name: "DIRECT STOCK PURCHASE",
     badge: "SINGLE VEHICLE",
     feeUsd: 650,
-    cadence: "FLAT BUYER FEE",
-    description: "Ideal for individual buyers importing one personal vehicle directly at raw Japanese auction hammer price.",
+    cadence: "FLAT EXPORT HANDLING FEE",
+    description: "Ideal for individual buyers reserving one personal vehicle directly from our Japan, Korea, or Singapore ready stock yards.",
     features: [
-      "Live USS / TAA / HAA auction lot shortlisting",
-      "Translated auction sheet + buyer floor inspection",
-      "100% original auction invoice transparency",
+      "Direct FOB stock reservation & Proforma Invoice",
+      "Full 180-point yard inspection & condition report",
+      "100% transparent dealer invoice with zero middlemen",
       "Yokohama yard staging & JEVIC odometer cert",
       "Ro-Ro vessel booking & DHL export docs"
     ]
@@ -346,7 +346,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     highlighted: true,
     description: "Complete Yokohama-to-Karachi door-to-port package with marine insurance, radiation check, and clearing liaison.",
     features: [
-      "Everything in Direct Auction Concierge",
+      "Everything in Direct Stock Purchase",
       "Full marine transit insurance (110% CIF value)",
       "4K cold-start & underbody lift video report",
       "Karachi / Port Qasim customs duty briefing",
@@ -428,7 +428,7 @@ export const TESTIMONIALS: Testimonial[] = [
     city: "Mombasa, Kenya",
     vehicle: "2021 Lexus RX 450h F-Sport (Grade 5A)",
     quote:
-      "Smooth BL courier via DHL and accurate ETAs. Having zero auction markups made a massive difference to our landed cost.",
+      "Smooth BL courier via DHL and accurate ETAs. Buying ready stock with zero broker markups made a massive difference to our landed cost.",
     rating: 5
   }
 ];
@@ -436,51 +436,51 @@ export const TESTIMONIALS: Testimonial[] = [
 export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "How do I verify that the Japanese auction sheet and mileage are 100% genuine?",
+    question: "How do I verify that the vehicle inspection grade and mileage are 100% genuine?",
     answer:
-      "Every vehicle includes the official USS, TAA, or HAA lot number, a translated inspector sheet, and a JEVIC odometer verification certificate. You can cross-check any lot number directly with Japanese auction archives before shipping."
+      "Every stock unit includes its unique Stock ID, verified inspector condition report, and a JEVIC odometer verification certificate. Our yard engineers also shoot live walkaround videos prior to shipping."
   },
   {
     id: "faq-2",
     question: "Which cars can be imported from Japan to Pakistan right now?",
     answer:
-      "Under Pakistan's import policy (Personal Baggage, Gift Scheme, and Transfer of Residence), passenger cars up to 3 years old and SUVs/4x4s up to 5 years old are eligible. Our desk checks chassis manufacture month/year before you bid."
+      "Under Pakistan's import policy (Personal Baggage, Gift Scheme, and Transfer of Residence), passenger cars up to 3 years old and SUVs/4x4s up to 5 years old are eligible. Our desk verifies chassis manufacture month/year before your reservation."
   },
   {
     id: "faq-3",
     question: "How long does shipping take from Yokohama to Karachi Port Qasim?",
     answer:
-      "Once won at auction, yard inspection and export de-registration take 5–7 days. Weekly Ro-Ro vessels from Yokohama or Nagoya reach Karachi / Port Qasim in approximately 22 to 26 days."
+      "Once your stock order is confirmed and settled, yard inspection and export de-registration take 5–7 days. Weekly Ro-Ro vessels from Yokohama or Nagoya reach Karachi / Port Qasim in approximately 22 to 26 days."
   },
   {
     id: "faq-4",
-    question: "Can I order a specific brand or model that is not in your ready yard stock?",
+    question: "Can I reserve a specific brand or trim not currently listed in yard stock?",
     answer:
-      "Yes! Use the Browse by Make section or Custom Order form to request any of our 24 supported marques—from Toyota, Honda, Nissan, and Suzuki to Japan-spec BMW, Mercedes, and Land Rover."
+      "Yes! Use the Browse by Make section or Custom Order form to request any of our 24 supported marques—from Toyota, Honda, Nissan, and Suzuki to Japan-spec BMW, Mercedes, Jaguar, and Land Rover."
   },
   {
     id: "faq-5",
-    question: "How does payment work for direct Japan auction purchases?",
+    question: "How does payment work for direct stock export purchases?",
     answer:
-      "Payments are settled transparently via Telegraphic Transfer (TT) or Letter of Credit (LC) directly to Nexora Motors Japan Co., Ltd. with itemized Japanese yen invoicing—no hidden broker markups."
+      "Payments are settled transparently via Telegraphic Transfer (TT) directly to Nexora Motors Japan Co., Ltd. against an official Proforma Invoice in JPY, USD, or PKR—no hidden broker markups."
   }
 ];
 
 export const DEFAULT_DISPATCHES: NewsDispatchItem[] = [
   {
     id: "supra-rz-final-allocation",
-    tag: "AUCTION DISPATCH • TOKYO",
+    tag: "STOCK DISPATCH • TOKYO",
     date: "DEC 2026",
-    headline: "NEXORA DB02 RZ:\nFINAL 6-SPEED JDM\nALLOCATION OPEN",
+    headline: "NEXORA DB02 RZ:\nFINAL 6-SPEED JDM\nSTOCK ALLOCATION",
     summary:
-      "Hand-picked Grade 5A DB02 GR Supra RZ manual chassis sourced directly from USS Tokyo. Zero accident panels with full Toyota Gazoo Racing service stamps verified in Yokohama.",
+      "Ready-to-ship Grade 5A DB02 GR Supra RZ manual chassis staged at our Tokyo Bay facility. Zero accident panels with full Toyota Gazoo Racing service stamps verified in Yokohama.",
     plateKicker: "Nexora",
     platePrimary: "DB02",
     plateAccent: "RZ",
     image: "/images/hero-supra.jpg",
     fullText: [
-      "Our Yokohama floor specialists inspected three unmodified Grade 5A DB02 GR Supra RZ units ahead of this week's USS Tokyo premier lane.",
-      "Every allocated chassis includes translated original auction sheets, paint-depth micrometer logs across all panels, and priority Ro-Ro vessel loading at Daikoku Pier.",
+      "Our Yokohama yard specialists completed physical multi-point checks on three unmodified Grade 5A DB02 GR Supra RZ stock units ready for immediate export.",
+      "Every stock chassis includes verified inspection certificates, paint-depth micrometer logs across all panels, and priority Ro-Ro vessel loading at Daikoku Pier.",
       "Direct CIF clearance and bill-of-lading courier dispatch are coordinated for Port Qasim (Karachi), Jebel Ali, Southampton, and Mombasa."
     ],
     inquiryModel: "2023 Toyota GR Supra RZ (DB02 Manual)"
@@ -505,18 +505,18 @@ export const DEFAULT_DISPATCHES: NewsDispatchItem[] = [
   },
   {
     id: "lexus-lc500-kobe",
-    tag: "V8 GRAND TOURER • HAA KOBE",
+    tag: "V8 GRAND TOURER • KOBE YARD",
     date: "NOV 2026",
     headline: "LEXUS LC 500 GT:\nLAST NATURALLY\nASPIRATED V8 UNITS",
     summary:
-      "Collector-grade S-Package LC 500s featuring factory carbon roof panels and Mark Levinson acoustics, inspected live on the HAA Kobe auction floor.",
+      "Collector-grade S-Package LC 500 stock units featuring factory carbon roof panels and Mark Levinson acoustics, inspected and ready at our Kobe export bay.",
     plateKicker: "Nexora",
     platePrimary: "LC500",
     plateAccent: "V8",
     image: "/images/car-lexus.jpg",
     fullText: [
-      "Featuring Yamaha-tuned 5.0-liter 2UR-GSE V8 powertrains, clean Grade 4.5+ Lexus LC 500 coupes are becoming scarce at Japanese domestic auctions.",
-      "Nexora inspectors conduct cold-start acoustic checks, active spoiler actuators, and carbonweave roof inspections prior to placing any live floor bid.",
+      "Featuring Yamaha-tuned 5.0-liter 2UR-GSE V8 powertrains, clean Grade 4.5+ Lexus LC 500 coupes are becoming scarce across Japan export stock.",
+      "Nexora engineers conduct cold-start acoustic checks, active spoiler actuators, and carbonweave roof inspections before locking any customer stock reservation.",
       "Original Japanese dealership service booklets and export deregistration certificates travel directly via tracked DHL Express."
     ],
     inquiryModel: "2020 Lexus LC 500 S-Package"
@@ -534,10 +534,10 @@ export const DEFAULT_DISPATCHES: NewsDispatchItem[] = [
     image: "/images/editorial-auction.jpg",
     fullText: [
       "Through direct carrier slot allocations at Daikoku Pier, Nexora Motors reduces port dwell time to under 96 hours after Japanese customs clearance.",
-      "Every shipment includes real-time milestone updates synced directly inside your verified Nexora Buyer Profile dashboard from hammer fall to destination arrival.",
+      "Every shipment includes real-time milestone updates synced directly inside your verified Nexora Buyer Profile dashboard from stock reservation to destination arrival.",
       "Flat transparent freight rates eliminate hidden port storage or intermediary clearing markups."
     ],
-    inquiryModel: "Custom Japan Auction & Ro-Ro Slot Booking"
+    inquiryModel: "Custom Ready Stock & Ro-Ro Slot Booking"
   }
 ];
 

@@ -35,7 +35,7 @@ export function AboutSection() {
             BUILT IN YOKOHAMA FOR COLLECTORS &amp; IMPORTERS
           </h2>
           <p className="text-xs sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Operating directly from Daikoku-futo, Yokohama with a dedicated liaison desk in Karachi, Nexora Motors eliminates opaque export brokers. Every vehicle is physically inspected by our team before bidding, certified against odometer tampering, and invoiced transparently in JPY, USD, or PKR.
+            Operating directly from Daikoku-futo, Yokohama with a dedicated liaison desk in Karachi, Nexora Motors eliminates opaque export brokers. Every ready-stock vehicle in our yard is physically inspected by our team prior to listing, certified against odometer tampering, and invoiced transparently in JPY, USD, or PKR.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-zinc-300 dark:border-white/15">

@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     template: "%s | Nexora Motors"
   },
   description:
-    "Buy verified Japanese used cars direct from Yokohama. Browse auction-grade JDM sports cars, luxury sedans and SUVs with export support to Pakistan and worldwide.",
+    "Buy verified ready-stock Japanese used cars direct from Yokohama. Browse Grade 4.5 & 5A JDM sports cars, luxury sedans and SUVs with global export support.",
   keywords: [
     "Nexora Motors",
     "Japanese used cars for sale",
     "Japan car exports to Pakistan",
     "JDM cars",
-    "Japanese car auction",
+    "Japanese export stock",
     "Yokohama car exporter",
     "used cars Karachi",
     "Toyota Land Cruiser Japan",
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Nexora Motors | Japanese Used Cars & JDM Exports",
     description:
-      "Browse verified Japanese auction-grade cars and arrange export from Yokohama to Pakistan and worldwide."
+      "Browse verified ready-stock Japanese export cars and arrange shipment from Yokohama to Pakistan and worldwide."
   },
   twitter: {
     card: "summary",
     title: "Nexora Motors | Japanese Used Cars & JDM Exports",
     description:
-      "Browse verified Japanese auction-grade cars and arrange export from Yokohama to Pakistan and worldwide."
+      "Browse verified ready-stock Japanese export cars and arrange shipment from Yokohama to Pakistan and worldwide."
   }
 };
 

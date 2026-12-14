@@ -174,7 +174,7 @@ export function HeroSection() {
               onClick={() => openInquiryModal()}
               className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-white/75 hover:text-white border-b border-white/30 hover:border-[#DA291C] pb-1 transition"
             >
-              REQUEST AUCTION ACCESS
+              REQUEST STOCK QUOTE
             </button>
           </div>
         </motion.div>

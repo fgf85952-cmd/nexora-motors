@@ -39,7 +39,7 @@ export function BrandReelSection() {
           </h2>
         </div>
         <span className="text-[10px] font-bold tracking-[0.16em] text-zinc-600 border border-zinc-300 bg-white/70 px-3.5 py-2">
-          240,000+ WEEKLY AUCTION LOTS
+          240,000+ READY EXPORT STOCK UNITS
         </span>
       </div>
 
@@ -116,9 +116,9 @@ export function BrandReelSection() {
           className="flex flex-col items-center text-center px-5 w-full"
         >
           <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] text-[#DA291C] uppercase">
-            {active.count === "AUCTION LOTS"
-              ? "DIRECT USS / TAA JAPAN AUCTION ACCESS"
-              : `${active.count} LIVE JAPAN AUCTION LOTS`}
+            {active.count === "READY STOCK" || active.count === "AUCTION LOTS"
+              ? "DIRECT GLOBAL EXPORT STOCK ACCESS"
+              : `${active.count} STOCK UNITS READY TO SHIP`}
           </span>
           <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-[0.08em] uppercase mt-1">
             {active.name}
@@ -133,10 +133,10 @@ export function BrandReelSection() {
             </Link>
             <button
               type="button"
-              onClick={() => openInquiryModal(`${active.name} — Live Japan Auction`)}
+              onClick={() => openInquiryModal(`${active.name} — Ready Export Stock`)}
               className="px-6 py-3 text-[11px] font-semibold tracking-[0.18em] uppercase border border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white transition"
             >
-              REQUEST AUCTION LOTS
+              REQUEST STOCK QUOTE
             </button>
           </div>
         </motion.div>

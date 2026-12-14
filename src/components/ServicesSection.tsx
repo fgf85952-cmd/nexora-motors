@@ -32,7 +32,7 @@ export function ServicesSection() {
             </h2>
           </div>
           <p className="max-w-md text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-            Zero middleman guesswork. Every step from Tokyo auction lane to Port Qasim vessel berth is audited by Nexora engineers.
+            Zero middleman guesswork. Every step from Yokohama stock yard inspection to Port Qasim vessel berth is audited by Nexora engineers.
           </p>
         </div>
 

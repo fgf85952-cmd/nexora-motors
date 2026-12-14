@@ -13,21 +13,19 @@ import {
   ThemeMode,
   Vehicle
 } from "@/types";
-import {
-  CURRENCY_CONFIG,
-  DEFAULT_DISPATCHES,
-  DEFAULT_GREATEST_HITS,
-  VEHICLES as DEFAULT_VEHICLES
-} from "@/data/nexoraData";
+import { CURRENCY_CONFIG, DEFAULT_DISPATCHES, DEFAULT_GREATEST_HITS, VEHICLES as DEFAULT_VEHICLES } from "@/data/nexoraData";
+import { modelImageKey } from "@/data/makerModelsData";
 import { supabase } from "@/lib/supabaseClient";
 import {
   deleteCarFromSupabase,
   fetchContactWhatsappSetting,
   fetchCarsFromSupabase,
   fetchGreatestHitsSetting,
+  fetchModelImagesSetting,
   isAdminUser,
   saveContactWhatsappSetting,
   saveGreatestHitsSetting,
+  saveModelImagesSetting,
   upsertCarInSupabase
 } from "@/lib/supabaseCars";
 
@@ -65,6 +63,9 @@ interface AppContextValue {
   deleteGreatestHit: (id: string) => Promise<void>;
   reorderGreatestHits: (nextOrder: GreatestHitItem[]) => Promise<void>;
   resetGreatestHits: () => Promise<void>;
+  modelImages: Record<string, string>;
+  updateModelImage: (brandName: string, modelName: string, url: string) => Promise<void>;
+  removeModelImage: (brandName: string, modelName: string) => Promise<void>;
   selectedVehicle: Vehicle | null;
   openVehicleModal: (v: Vehicle) => void;
   closeVehicleModal: () => void;
@@ -105,6 +106,7 @@ const STORAGE_ORDERS = "nexora_admin_orders_v1";
 const STORAGE_SHIPMENT = "nexora_admin_shipment_v1";
 const STORAGE_DISPATCHES = "nexora_admin_dispatches_v1";
 const STORAGE_GREATEST_HITS = "nexora_admin_greatest_hits_v1";
+const STORAGE_MODEL_IMAGES = "nexora_model_images_v1";
 const STORAGE_CONTACT_WHATSAPP = "nexora_contact_whatsapp_v1";
 
 const DEFAULT_SHIPMENT: ShipmentInfo = {
@@ -120,8 +122,8 @@ const DEFAULT_ADMIN_ORDERS: OrderRecord[] = [
     id: "ORD-7841",
     vehicle: "2023 TOYOTA LAND CRUISER 300 ZX",
     port: "Karachi / Port Qasim (PK)",
-    status: "BID APPROVED • YOKOHAMA YARD",
-    date: "Today • TAA Yokohama",
+    status: "STOCK RESERVED • YOKOHAMA YARD",
+    date: "Today • Yokohama Yard",
     notes: "Grade 5A pearl white verified. Awaiting vessel berth.",
     buyerName: "Hamza Tariq",
     buyerPhone: "+92 300 8421900"
@@ -171,6 +173,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [shipment, setShipment] = useState<ShipmentInfo>(DEFAULT_SHIPMENT);
   const [dispatches, setDispatches] = useState<NewsDispatchItem[]>(DEFAULT_DISPATCHES);
   const [greatestHits, setGreatestHits] = useState<GreatestHitItem[]>(DEFAULT_GREATEST_HITS);
+  const [modelImages, setModelImages] = useState<Record<string, string>>({});
 
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [inquiryOpen, setInquiryOpen] = useState(false);
@@ -254,6 +257,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       const savedContactWhatsapp = localStorage.getItem(STORAGE_CONTACT_WHATSAPP);
       if (savedContactWhatsapp) setContactWhatsapp(savedContactWhatsapp);
+
+      const rawModelImgs = localStorage.getItem(STORAGE_MODEL_IMAGES);
+      if (rawModelImgs) {
+        const parsedImgs = JSON.parse(rawModelImgs) as Record<string, string>;
+        if (parsedImgs && typeof parsedImgs === "object") setModelImages(parsedImgs);
+      }
     } catch {
       // ignore storage errors
     }
@@ -282,6 +291,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
+    fetchModelImagesSetting().then((res) => {
+      if (res.ok && res.images && Object.keys(res.images).length > 0) {
+        setModelImages(res.images);
+        try {
+          localStorage.setItem(STORAGE_MODEL_IMAGES, JSON.stringify(res.images));
+        } catch {
+          // ignore
+        }
+      }
+    });
+
     const onStorageSync = (e: StorageEvent) => {
       if (e.key === STORAGE_CONTACT_WHATSAPP && e.newValue !== null) {
         contactWhatsappChangeVersion.current += 1;
@@ -291,6 +311,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         try {
           const parsed = JSON.parse(e.newValue) as GreatestHitItem[];
           if (Array.isArray(parsed) && parsed.length > 0) setGreatestHits(parsed);
+        } catch {
+          // ignore
+        }
+      }
+      if (e.key === STORAGE_MODEL_IMAGES && e.newValue !== null) {
+        try {
+          const parsedImgs = JSON.parse(e.newValue) as Record<string, string>;
+          if (parsedImgs && typeof parsedImgs === "object") setModelImages(parsedImgs);
         } catch {
           // ignore
         }
@@ -587,6 +615,43 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     showToast("Reset Greatest Hits car pics to defaults.");
   }, [showToast]);
 
+  const updateModelImage = useCallback(
+    async (brandName: string, modelName: string, url: string) => {
+      const key = modelImageKey(brandName, modelName);
+      const nextMap = { ...modelImages, [key]: url };
+      setModelImages(nextMap);
+      try {
+        localStorage.setItem(STORAGE_MODEL_IMAGES, JSON.stringify(nextMap));
+      } catch {
+        // ignore
+      }
+      const res = await saveModelImagesSetting(nextMap);
+      showToast(
+        res.ok
+          ? `Uploaded photo for ${brandName} ${modelName} (Synced to Supabase).`
+          : `Saved photo for ${brandName} ${modelName}.`
+      );
+    },
+    [modelImages, showToast]
+  );
+
+  const removeModelImage = useCallback(
+    async (brandName: string, modelName: string) => {
+      const key = modelImageKey(brandName, modelName);
+      const nextMap = { ...modelImages };
+      delete nextMap[key];
+      setModelImages(nextMap);
+      try {
+        localStorage.setItem(STORAGE_MODEL_IMAGES, JSON.stringify(nextMap));
+      } catch {
+        // ignore
+      }
+      await saveModelImagesSetting(nextMap);
+      showToast(`Removed custom photo for ${brandName} ${modelName}.`);
+    },
+    [modelImages, showToast]
+  );
+
   const loginWithCredentials = async (email: string, password: string): Promise<AuthResult> => {
     setAuthLoading(true);
     try {
@@ -718,7 +783,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       port,
       status: "REQUEST RECEIVED • YOKOHAMA DESK",
       date: "Just Now",
-      notes: notes || "Awaiting live Japanese auction sheet match.",
+      notes: notes || "Stock availability & landed CIF quote requested.",
       buyerName: buyerName || currentUser?.name || "Guest Buyer",
       buyerPhone: buyerPhone || currentUser?.phone || ""
     };
@@ -759,6 +824,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         deleteGreatestHit,
         reorderGreatestHits,
         resetGreatestHits,
+        modelImages,
+        updateModelImage,
+        removeModelImage,
         selectedVehicle,
         openVehicleModal: (v) => setSelectedVehicle(v),
         closeVehicleModal: () => setSelectedVehicle(null),

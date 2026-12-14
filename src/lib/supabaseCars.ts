@@ -369,3 +369,43 @@ export async function saveGreatestHitsSetting(items: GreatestHitItem[]): Promise
     return { ok: false, error: String(err) };
   }
 }
+
+export async function fetchModelImagesSetting(): Promise<{
+  ok: boolean;
+  images?: Record<string, string>;
+  error?: string;
+}> {
+  try {
+    const { data, error } = await supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "model_images")
+      .maybeSingle();
+
+    if (error) return { ok: false, error: error.message };
+    const raw = data?.value as { images?: unknown } | null | undefined;
+    if (raw && raw.images && typeof raw.images === "object") {
+      return { ok: true, images: raw.images as Record<string, string> };
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
+}
+
+export async function saveModelImagesSetting(images: Record<string, string>): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const { error } = await supabase.from("site_settings").upsert(
+      {
+        key: "model_images",
+        value: { images },
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: "key" }
+    );
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
+}

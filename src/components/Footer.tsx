@@ -12,7 +12,7 @@ export function Footer() {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    showToast(`Subscribed ${email.trim()} to Weekly Japan Auction Drops.`);
+    showToast(`Subscribed ${email.trim()} to Weekly Japan Stock Updates.`);
     setEmail("");
   };
 
@@ -26,7 +26,7 @@ export function Footer() {
               NEXORA DISPATCH
             </span>
             <h3 className="font-display text-2xl sm:text-3xl tracking-[0.08em] uppercase mt-1">
-              WEEKLY JAPAN AUCTION DROPS &amp; PORT ARRIVALS
+              WEEKLY READY STOCK DROPS &amp; PORT ARRIVALS
             </h3>
           </div>
           <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row w-full lg:w-[500px] gap-2 sm:gap-0">
@@ -70,12 +70,12 @@ export function Footer() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 py-10 sm:py-12 border-b border-white/10 text-xs sm:text-sm">
           <div>
-            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase mb-4">AUCTIONS</h4>
+            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase mb-4">STOCK YARDS</h4>
             <ul className="space-y-2.5 text-zinc-400">
-              <li><a href="#collection" className="hover:text-white">USS Tokyo &amp; Nagoya</a></li>
-              <li><a href="#collection" className="hover:text-white">TAA Yokohama</a></li>
-              <li><a href="#collection" className="hover:text-white">HAA Kobe</a></li>
-              <li><a href="#faq" className="hover:text-white">Auction Grade Guide</a></li>
+              <li><a href="#collection" className="hover:text-white">Yokohama Daikoku Yard</a></li>
+              <li><a href="#collection" className="hover:text-white">Osaka &amp; Kobe Stock</a></li>
+              <li><a href="#collection" className="hover:text-white">Incheon &amp; Singapore Stock</a></li>
+              <li><a href="#faq" className="hover:text-white">Inspection Grade Guide</a></li>
               <li><Link href="/how-to-buy#step-4" className="hover:text-white">JEVIC Verification</Link></li>
             </ul>
           </div>
@@ -104,7 +104,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-zinc-400">
               <li>
                 <button type="button" onClick={() => openInquiryModal()} className="hover:text-white text-left">
-                  Custom Auction Order
+                  Custom Stock Order
                 </button>
               </li>
               <li><Link href="/how-to-buy" className="hover:text-white">How to Buy Guide</Link></li>
@@ -126,7 +126,7 @@ export function Footer() {
         </div>
 
         <div className="pt-7 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>&copy; 2026 Nexora Motors Japan Co., Ltd. All rights reserved. Auction grades verified via USS / JEVIC.</p>
+          <p>&copy; 2026 Nexora Motors Japan Co., Ltd. All rights reserved. Inspection grades verified via JEVIC.</p>
           <div className="flex flex-wrap gap-5 uppercase tracking-wider text-[10px]">
             <a href="#faq" className="hover:text-white">Terms of Export</a>
             <a href="#faq" className="hover:text-white">Privacy Policy</a>

@@ -23,6 +23,7 @@ import {
   UserCheck
 } from "lucide-react";
 import { PORT_FREIGHT_USD } from "@/data/nexoraData";
+import { getCarDetailHref } from "@/data/makerModelsData";
 import { useApp } from "./AppContext";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
@@ -40,8 +41,8 @@ const BUYER_TYPES = [
 const SHIPMENT_STAGES = [
   {
     step: 1,
-    title: "01. AUCTION WON & SETTLED",
-    desc: "USS / TAA Japan settlement & ownership transfer complete."
+    title: "01. STOCK RESERVED & CONFIRMED",
+    desc: "Proforma Invoice settled & stock unit allocated in export yard."
   },
   {
     step: 2,
@@ -159,7 +160,7 @@ export function ProfilePageClient() {
               </h1>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
                 Sign in with your verified Supabase buyer account to manage your export profile, saved
-                JDM garage, auction bids, and Yokohama Ro-Ro shipment tracking.
+                JDM garage, stock orders, and Yokohama Ro-Ro shipment tracking.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
@@ -253,7 +254,7 @@ export function ProfilePageClient() {
                     </p>
                   </div>
                   <div className="p-3.5 bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/10">
-                    <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-500">AUCTION REQUESTS</p>
+                    <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-500">STOCK ORDERS</p>
                     <p className="font-display text-2xl font-semibold mt-1">
                       {currentUser.orders.length} ACTIVE
                     </p>
@@ -295,7 +296,7 @@ export function ProfilePageClient() {
                 {[
                   { id: "settings" as const, label: "PROFILE SETTINGS", icon: Settings },
                   { id: "garage" as const, label: `MY GARAGE (${savedVehicles.length})`, icon: CarFront },
-                  { id: "orders" as const, label: `AUCTION BIDS (${currentUser.orders.length})`, icon: ClipboardList },
+                  { id: "orders" as const, label: `STOCK ORDERS (${currentUser.orders.length})`, icon: ClipboardList },
                   { id: "shipping" as const, label: "SHIPPING TRACKER", icon: Ship }
                 ].map((tab) => {
                   const Icon = tab.icon;
@@ -430,7 +431,7 @@ export function ProfilePageClient() {
                       </h3>
                     </div>
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      Your Supabase buyer profile syncs directly with our Yokohama auction floor desk and
+                      Your Supabase buyer profile syncs directly with our Yokohama stock export desk and
                       destination port documentation team.
                     </p>
                     <div className="space-y-3 text-xs border-t border-zinc-200 dark:border-white/10 pt-4">
@@ -451,7 +452,7 @@ export function ProfilePageClient() {
                       href="/#collection"
                       className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 border border-zinc-300 dark:border-white/20 text-[10px] font-bold tracking-[0.18em] uppercase hover:border-[#DA291C] transition"
                     >
-                      EXPLORE AUCTION STOCK
+                      EXPLORE READY STOCK
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </aside>
@@ -469,7 +470,7 @@ export function ProfilePageClient() {
                       </h2>
                       <p className="text-xs sm:text-sm text-zinc-500 max-w-md mx-auto">
                         Bookmark any Grade 4.5 or 5A vehicle in our live Japan showroom to compare FOB pricing and
-                        reserve auction inspection slots.
+                        reserve inspection videos.
                       </p>
                       <Link
                         href="/#collection"
@@ -515,12 +516,18 @@ export function ProfilePageClient() {
                                 </p>
                               </div>
                               <div className="flex items-center gap-2">
+                                <Link
+                                  href={getCarDetailHref(v)}
+                                  className="px-3 py-2 bg-[#DA291C] text-white text-[10px] font-bold tracking-[0.15em] uppercase hover:bg-[#b82015] transition"
+                                >
+                                  VIEW CAR
+                                </Link>
                                 <button
                                   type="button"
                                   onClick={() => openVehicleModal(v)}
-                                  className="px-3 py-2 bg-zinc-900 dark:bg-white text-white dark:text-black text-[10px] font-bold tracking-[0.15em] uppercase hover:bg-[#DA291C] dark:hover:bg-[#DA291C] dark:hover:text-white transition"
+                                  className="px-3 py-2 border border-zinc-300 dark:border-white/20 text-[10px] font-bold tracking-[0.15em] uppercase hover:border-[#DA291C] transition"
                                 >
-                                  SPEC SHEET
+                                  QUICK
                                 </button>
                                 <button
                                   type="button"
@@ -546,10 +553,10 @@ export function ProfilePageClient() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h2 className="font-display text-2xl font-semibold uppercase tracking-wide">
-                        AUCTION SOURCING &amp; BID HISTORY
+                        STOCK RESERVATIONS &amp; INQUIRIES
                       </h2>
                       <p className="text-xs text-zinc-500">
-                        All custom auction orders and vehicle reservations linked to your buyer account.
+                        All ready-stock reservations, Proforma quotes, and custom car orders linked to your buyer account.
                       </p>
                     </div>
                     <button
@@ -558,17 +565,17 @@ export function ProfilePageClient() {
                       className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#DA291C] text-white text-[10px] font-bold tracking-[0.18em] uppercase"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      SUBMIT NEW AUCTION ORDER
+                      NEW STOCK INQUIRY
                     </button>
                   </div>
 
                   {currentUser.orders.length === 0 ? (
                     <div className="border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0B0B0B] p-10 text-center space-y-3">
                       <ClipboardList className="w-10 h-10 mx-auto text-zinc-400" />
-                      <h3 className="font-display text-xl font-semibold uppercase">NO AUCTION REQUESTS YET</h3>
+                      <h3 className="font-display text-xl font-semibold uppercase">NO STOCK INQUIRIES YET</h3>
                       <p className="text-xs text-zinc-500 max-w-md mx-auto">
-                        Submit a custom vehicle specification to receive USS Tokyo &amp; TAA Yokohama lot sheets
-                        directly in your dashboard.
+                        Submit a stock reservation or Proforma Invoice request on any car to track order confirmation
+                        and vessel booking directly in your dashboard.
                       </p>
                     </div>
                   ) : (

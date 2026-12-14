@@ -1,24 +1,38 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bookmark, Check, Copy, ExternalLink, Film, MapPin, X } from "lucide-react";
+import { Bookmark, Check, Copy, ExternalLink, Film, MapPin, MessageCircle, X } from "lucide-react";
 import { PORT_FREIGHT_USD } from "@/data/nexoraData";
+import { getCarDetailHref } from "@/data/makerModelsData";
+import { CarPhotoFrame } from "./CarPhotoFrame";
 import { useApp } from "./AppContext";
 
 export function VehicleModal() {
-  const { selectedVehicle, closeVehicleModal, formatPrice, openInquiryModal, toggleGarage, isSavedInGarage, showToast } =
-    useApp();
+  const {
+    selectedVehicle,
+    closeVehicleModal,
+    formatPrice,
+    openInquiryModal,
+    toggleGarage,
+    isSavedInGarage,
+    showToast,
+    contactWhatsapp
+  } = useApp();
   const [port, setPort] = useState("Karachi / Port Qasim (PK)");
   const [activePhotoUrl, setActivePhotoUrl] = useState<string>("");
   const [showVideo, setShowVideo] = useState(false);
 
   const gallery = useMemo(() => {
     if (!selectedVehicle) return [];
-    const items = selectedVehicle.mediaGallery || [];
+    const items = (selectedVehicle.mediaGallery || []).filter((m) => Boolean(m.url));
     if (items.length === 0) {
-      return [{ id: "main", url: selectedVehicle.image, slot: "Thumbnail" as const, alt: selectedVehicle.title }];
+      return selectedVehicle.image
+        ? [{ id: "main", url: selectedVehicle.image, slot: "Thumbnail" as const, alt: selectedVehicle.title }]
+        : [];
     }
+    if (!selectedVehicle.image) return items;
     const hasMain = items.some((m) => m.url === selectedVehicle.image);
     return hasMain
       ? items
@@ -41,6 +55,16 @@ export function VehicleModal() {
   }, [closeVehicleModal]);
 
   const freight = PORT_FREIGHT_USD[port] || 0;
+  const whatsappDigits = contactWhatsapp.replace(/\D/g, "");
+  const waHref = selectedVehicle
+    ? (() => {
+        const priceLabel = selectedVehicle.fobUsd > 0 ? formatPrice(selectedVehicle.fobUsd) : "Ask for Quote";
+        const msg = `Hello Nexora Motors, I am interested in ${selectedVehicle.year} ${selectedVehicle.title} (${selectedVehicle.lotNumber}, FOB: ${priceLabel}, Port: ${port}).`;
+        return whatsappDigits
+          ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      })()
+    : "https://wa.me/";
 
   return (
     <AnimatePresence>
@@ -53,7 +77,7 @@ export function VehicleModal() {
           className="fixed inset-0 z-[1200] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Vehicle Auction Sheet Details"
+          aria-label="Vehicle Inspection Report Details"
         >
           <motion.div
             initial={{ scale: 0.96, opacity: 0 }}
@@ -82,11 +106,13 @@ export function VehicleModal() {
                     className="w-full aspect-[16/10] bg-black object-contain"
                   />
                 ) : (
-                  <img
-                    src={activePhotoUrl || selectedVehicle.image}
-                    alt={selectedVehicle.imageAlt || `${selectedVehicle.year} ${selectedVehicle.title}`}
-                    className="w-full aspect-[16/10] object-cover"
-                  />
+                  <div className="w-full aspect-[16/10] bg-zinc-950 overflow-hidden">
+                    <CarPhotoFrame
+                      src={activePhotoUrl || selectedVehicle.image}
+                      alt={selectedVehicle.imageAlt || `${selectedVehicle.year} ${selectedVehicle.title}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 )}
 
                 {selectedVehicle.videoUrl && (
@@ -118,7 +144,7 @@ export function VehicleModal() {
                           active ? "border-[#DA291C] ring-1 ring-[#DA291C]" : "border-white/15 opacity-70 hover:opacity-100"
                         }`}
                       >
-                        <img src={item.url} alt={item.alt || item.slot} className="w-full h-full object-cover" />
+                        <img src={item.url} alt={item.alt || item.slot} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                         <span className="absolute inset-x-0 bottom-0 bg-black/75 text-[8px] font-bold uppercase text-center py-0.5 truncate px-1">
                           {item.slot}
                         </span>
@@ -131,7 +157,7 @@ export function VehicleModal() {
               <div className="p-5 sm:p-6 bg-[#09090b] border-t border-white/10">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
                   <h4 className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-[#DA291C] uppercase">
-                    VERIFIED JAPAN AUCTION SHEET ({selectedVehicle.auctionHouse} &bull; {selectedVehicle.lotNumber})
+                    VERIFIED STOCK REPORT ({selectedVehicle.auctionHouse} &bull; {selectedVehicle.lotNumber})
                   </h4>
                   {selectedVehicle.auctionSheetUrl && (
                     <a
@@ -266,12 +292,28 @@ export function VehicleModal() {
                 <div className="flex items-baseline justify-between mt-3 gap-2">
                   <span className="text-[10px] tracking-[0.12em] text-zinc-400">EST. TOTAL (VEHICLE + FREIGHT)</span>
                   <span className="font-display text-xl sm:text-2xl font-bold shrink-0">
-                    {formatPrice(selectedVehicle.fobUsd + freight)}
+                    {selectedVehicle.fobUsd > 0 ? formatPrice(selectedVehicle.fobUsd + freight) : "ASK FOR QUOTE"}
                   </span>
                 </div>
               </div>
 
-              <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
+              <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-4 bg-[#25D366] hover:bg-[#1fb857] text-black font-bold text-[11px] tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2 transition"
+                >
+                  <MessageCircle className="w-4 h-4 fill-current" />
+                  WHATSAPP DESK{contactWhatsapp ? ` · ${contactWhatsapp}` : " NOW"}
+                </a>
+                <Link
+                  href={getCarDetailHref(selectedVehicle)}
+                  onClick={closeVehicleModal}
+                  className="flex-1 min-w-[140px] py-3 px-4 text-center text-[11px] font-semibold tracking-[0.16em] uppercase border border-white/30 hover:border-[#DA291C] text-white transition"
+                >
+                  FULL CAR PAGE
+                </Link>
                 <button
                   type="button"
                   onClick={() => {
@@ -279,9 +321,9 @@ export function VehicleModal() {
                     closeVehicleModal();
                     openInquiryModal(target);
                   }}
-                  className="flex-1 min-w-[180px] py-3 px-4 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#DA291C] hover:bg-[#FF2800] text-white transition"
+                  className="flex-1 min-w-[160px] py-3 px-4 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#DA291C] hover:bg-[#FF2800] text-white transition"
                 >
-                  RESERVE / REQUEST VIDEO
+                  RESERVE STOCK
                 </button>
                 <button
                   type="button"

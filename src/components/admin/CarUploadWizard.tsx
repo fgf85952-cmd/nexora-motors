@@ -1379,7 +1379,7 @@ export function CarUploadWizard({
 
             <div>
               <label className="block text-[10px] tracking-[0.16em] uppercase text-zinc-500 mb-1">
-                AUCTION HOUSE / YARD
+                STOCK YARD / ORIGIN
               </label>
               <input
                 type="text"
@@ -1444,7 +1444,7 @@ export function CarUploadWizard({
                 if (!metaDescription) {
                   setMetaDescription(
                     shortDescription ||
-                      `Buy ${base} direct from Japan with Grade ${grade} auction verification and insured Ro-Ro shipping.`
+                      `Buy ${base} direct from Japan with Grade ${grade} inspection verification and insured Ro-Ro shipping.`
                   );
                 }
               }}

@@ -20,14 +20,23 @@ import {
   SlidersHorizontal
 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
-import { getCarsForSelectedModel, MAKER_MODELS, type MakerModelEntry } from "@/data/makerModelsData";
+import {
+  type BodyStyleTag,
+  getCarDetailHref,
+  getCarsForSelectedModel,
+  MAKER_MODELS,
+  type MakerModelEntry,
+  modelImageKey
+} from "@/data/makerModelsData";
 import { BrandEmblem, NexoraCrest } from "./BrandCrest";
+import { CarPhotoFrame } from "./CarPhotoFrame";
 import { useApp } from "./AppContext";
 import { Footer } from "./Footer";
 import { VehicleModal } from "./VehicleModal";
 import { AuthAndPortal } from "./AuthAndPortal";
 
 type SortMode = "newest" | "price-asc" | "price-desc" | "mileage-asc";
+const CAR_PAGE_SIZE = 18;
 
 export function BrandShowroomClient({ slug }: { slug: string }) {
   const router = useRouter();
@@ -39,27 +48,31 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
     openVehicleModal,
     toggleGarage,
     isSavedInGarage,
-    vehicles
+    vehicles,
+    modelImages
   } = useApp();
 
   const activeBrand = BRANDS.find((b) => b.slug === slug) || BRANDS[0];
-  const brandModels: MakerModelEntry[] = useMemo(
-    () =>
-      MAKER_MODELS[activeBrand.id] || [
-        {
-          name: `${activeBrand.name.toUpperCase()} SERIES`,
-          lotsCount: "120",
-          bodyType: "LUXURY SEDANS",
-          chassisPrefix: "RHD-JP",
-          engineSample: "Japan Domestic Powertrain",
-          transmissionSample: "Automatic / Manual",
-          driveSample: "2WD / 4WD",
-          baseFobUsd: 24500,
-          image: "/images/car-crown.jpg"
-        }
-      ],
-    [activeBrand.id, activeBrand.name]
-  );
+  const brandModels: MakerModelEntry[] = useMemo(() => {
+    const raw: MakerModelEntry[] = MAKER_MODELS[activeBrand.id] || [
+      {
+        name: `${activeBrand.name.toUpperCase()} SERIES`,
+        lotsCount: "120",
+        bodyType: "LUXURY SEDANS",
+        bodyStyle: "Sedan",
+        chassisPrefix: "RHD-JP",
+        engineSample: "Japan Domestic Powertrain",
+        transmissionSample: "Automatic / Manual",
+        driveSample: "2WD / 4WD",
+        baseFobUsd: 24500,
+        image: ""
+      }
+    ];
+    return raw.map((m) => ({
+      ...m,
+      image: modelImages[modelImageKey(activeBrand.id, m.name)] || m.image
+    }));
+  }, [activeBrand.id, activeBrand.name, modelImages]);
 
   // 7-slice fan-out deck populated from brand models
   const fanDeck = useMemo(
@@ -73,8 +86,10 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
   const [modelSearch, setModelSearch] = useState("");
   const [letterFilter, setLetterFilter] = useState<string>("ALL");
   const [bodyFilter, setBodyFilter] = useState<string>("ALL");
+  const [styleFilter, setStyleFilter] = useState<string>("ALL");
   const [gradeFilter, setGradeFilter] = useState<string>("ALL");
   const [sortMode, setSortMode] = useState<SortMode>("newest");
+  const [carPage, setCarPage] = useState(1);
   const resultsRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -83,7 +98,9 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
     setModelSearch("");
     setLetterFilter("ALL");
     setBodyFilter("ALL");
+    setStyleFilter("ALL");
     setGradeFilter("ALL");
+    setCarPage(1);
   }, [slug]);
 
   useEffect(() => {
@@ -106,15 +123,22 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
     return ["ALL", ...Array.from(set).sort()];
   }, [brandModels]);
 
+  const availableStyles = useMemo(() => {
+    const set = new Set<BodyStyleTag>();
+    brandModels.forEach((m) => set.add(m.bodyStyle));
+    return ["ALL", ...Array.from(set)];
+  }, [brandModels]);
+
   const filteredModels = useMemo(() => {
     const q = modelSearch.trim().toLowerCase();
     return brandModels.filter((m) => {
       const searchOk = !q || m.name.toLowerCase().includes(q) || m.chassisPrefix.toLowerCase().includes(q);
       const letterOk = letterFilter === "ALL" || m.name.toUpperCase().startsWith(letterFilter);
       const bodyOk = bodyFilter === "ALL" || m.bodyType === bodyFilter;
-      return searchOk && letterOk && bodyOk;
+      const styleOk = styleFilter === "ALL" || m.bodyStyle === styleFilter;
+      return searchOk && letterOk && bodyOk && styleOk;
     });
-  }, [brandModels, modelSearch, letterFilter, bodyFilter]);
+  }, [brandModels, modelSearch, letterFilter, bodyFilter, styleFilter]);
 
   const selectedModel = useMemo(
     () => brandModels.find((m) => m.name === selectedModelName) || null,
@@ -123,21 +147,35 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
 
   const selectedModelCars = useMemo(() => {
     if (!selectedModel) return [];
-    const list = getCarsForSelectedModel(activeBrand.name, selectedModel, vehicles).filter((car) => {
+    const list = getCarsForSelectedModel(
+      activeBrand.name,
+      selectedModel,
+      vehicles,
+      selectedModel.image,
+      modelImages
+    ).filter((car) => {
       if (gradeFilter !== "ALL" && car.grade !== gradeFilter) return false;
       return true;
     });
     return [...list].sort((a, b) => {
-      if (sortMode === "price-asc") return a.fobUsd - b.fobUsd;
+      if (sortMode === "price-asc") return (a.fobUsd || 999999) - (b.fobUsd || 999999);
       if (sortMode === "price-desc") return b.fobUsd - a.fobUsd;
       if (sortMode === "mileage-asc") return a.mileageKm - b.mileageKm;
       return b.year - a.year;
     });
-  }, [selectedModel, activeBrand.name, vehicles, gradeFilter, sortMode]);
+  }, [selectedModel, activeBrand.name, vehicles, modelImages, gradeFilter, sortMode]);
+
+  const totalCarPages = Math.max(1, Math.ceil(selectedModelCars.length / CAR_PAGE_SIZE));
+  const safeCarPage = Math.min(carPage, totalCarPages);
+  const pagedModelCars = useMemo(
+    () => selectedModelCars.slice((safeCarPage - 1) * CAR_PAGE_SIZE, safeCarPage * CAR_PAGE_SIZE),
+    [selectedModelCars, safeCarPage]
+  );
 
   const handleSelectModel = (modelName: string) => {
     setSelectedModelName(modelName);
     setGradeFilter("ALL");
+    setCarPage(1);
     window.setTimeout(() => {
       resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 60);
@@ -166,7 +204,9 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
               {activeBrand.name}
             </strong>
             <small className="block text-[9px] tracking-[0.14em] opacity-85">
-              {activeBrand.count === "AUCTION LOTS" ? "GREATEST JAPAN IMPORTS" : `${activeBrand.count} AUCTION LOTS`}
+              {activeBrand.count === "READY STOCK" || activeBrand.count === "AUCTION LOTS"
+                ? "DIRECT EXPORT INVENTORY"
+                : `${activeBrand.count} STOCK UNITS`}
             </small>
           </div>
         </div>
@@ -207,7 +247,7 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
             type="button"
             onClick={() =>
               openInquiryModal(
-                selectedModel ? `${activeBrand.name} ${selectedModel.name}` : `${activeBrand.name} — Live Japan Auction`
+                selectedModel ? `${activeBrand.name} ${selectedModel.name}` : `${activeBrand.name} — Ready Export Stock`
               )
             }
             className="px-3 py-1.5 bg-[#DA291C] hover:bg-[#b82015] text-[10px] font-semibold tracking-[0.14em] uppercase transition whitespace-nowrap"
@@ -227,7 +267,9 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
           <BrandEmblem id={activeBrand.id} className="w-7 h-4 sm:w-8 sm:h-5" />
           <span>
             {activeBrand.name.toUpperCase()} &bull;{" "}
-            {activeBrand.count === "AUCTION LOTS" ? activeBrand.origin : `${activeBrand.count} LIVE LOTS`}
+            {activeBrand.count === "READY STOCK" || activeBrand.count === "AUCTION LOTS"
+              ? activeBrand.origin
+              : `${activeBrand.count} STOCK UNITS`}
           </span>
         </div>
 
@@ -254,11 +296,16 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                 aria-label={depth === 0 ? `View ${item.name} vehicles` : `Focus ${item.name}`}
                 className={`relative overflow-hidden bg-zinc-950 shadow-2xl shrink-0 transition-all duration-300 hover:-translate-y-1.5 ${sizeClass}`}
               >
-                <img src={item.image} alt={`${activeBrand.name} ${item.name}`} className="w-full h-full object-cover" />
+                <CarPhotoFrame
+                  src={item.image}
+                  alt={`${activeBrand.name} ${item.name}`}
+                  compact={depth > 0}
+                  className="w-full h-full object-cover"
+                />
                 {depth === 0 && (
                   <>
                     <span className="absolute left-2.5 bottom-2.5 sm:left-3 sm:bottom-3 bg-black/85 text-white px-2.5 py-1 text-[9px] sm:text-[10px] font-bold tracking-[0.14em] border-l-2 border-[#DA291C]">
-                      {item.chassisPrefix} &bull; ({item.lotsCount} LOTS)
+                      {item.chassisPrefix} &bull; ({item.lotsCount} UNITS)
                     </span>
                     <span className="hidden sm:inline-block absolute right-3 top-3 bg-black/75 text-white/90 px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">
                       CLICK TO VIEW CARS
@@ -347,7 +394,7 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
 
         <button
           type="button"
-          onClick={() => openInquiryModal(`${activeBrand.name} — Live Japan Auction`)}
+          onClick={() => openInquiryModal(`${activeBrand.name} — Ready Export Stock`)}
           aria-label="Direct Yokohama Inquiry"
           className="hidden sm:flex absolute right-6 bottom-6 w-12 h-12 rounded-full bg-[#DA291C] hover:bg-[#FF2800] text-white items-center justify-center shadow-xl transition hover:scale-105"
         >
@@ -369,7 +416,7 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-zinc-400 max-w-md">
-              Select any model card below to view all matching Japan auction units, grades, and FOB pricing.
+              Select any model card below to view ready-to-ship dealer stock, verified grades, mileage, and FOB pricing.
             </p>
           </div>
 
@@ -404,6 +451,29 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                 ))}
               </div>
             </div>
+
+            {/* Body Style Sub-Categories Filter Bar */}
+            {availableStyles.length > 2 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-white/10">
+                <span className="text-[10px] font-semibold tracking-[0.16em] text-zinc-400 uppercase mr-1.5">
+                  BODY TYPE:
+                </span>
+                {availableStyles.map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setStyleFilter(st)}
+                    className={`px-2.5 py-1 text-[10px] font-bold uppercase border transition ${
+                      styleFilter === st
+                        ? "bg-white text-black border-white"
+                        : "border-white/15 text-zinc-400 hover:border-[#DA291C] hover:text-white"
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* A-Z Alphabet Index Bar */}
             <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-white/10">
@@ -459,9 +529,10 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                     }`}
                   >
                     <div className="relative h-24 sm:h-28 bg-zinc-900 overflow-hidden">
-                      <img
+                      <CarPhotoFrame
                         src={model.image}
                         alt={`${activeBrand.name} ${model.name}`}
+                        compact
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-2 right-2 px-2 py-0.5 bg-black/85 text-white text-[9px] font-mono font-bold">
@@ -515,8 +586,8 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-zinc-400">
-                    Showing all inspected {activeBrand.name} {selectedModel.name} lots ({selectedModel.lotsCount} live
-                    pool across USS / TAA / HAA Japan).
+                    Showing all inspected {activeBrand.name} {selectedModel.name} ready-stock units (
+                    {selectedModel.lotsCount} units staged across Japan &amp; global export yards).
                   </p>
                 </div>
 
@@ -554,19 +625,22 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
 
               {/* Matching Cars Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {selectedModelCars.map((car) => {
+                {pagedModelCars.map((car) => {
                   const saved = isSavedInGarage(car.id);
+                  const carHref = getCarDetailHref(car, selectedModel.name);
                   return (
                     <article
                       key={car.id}
                       className="bg-[#0E0E10] border border-white/15 flex flex-col overflow-hidden group"
                     >
                       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
-                        <img
-                          src={car.image}
-                          alt={`${car.year} ${car.title}`}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
+                        <Link href={carHref} className="block w-full h-full">
+                          <CarPhotoFrame
+                            src={car.image}
+                            alt={`${car.year} ${car.title}`}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </Link>
                         <span className="absolute top-3 left-3 bg-black/85 text-white px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] border-l-2 border-[#DA291C]">
                           GRADE {car.grade}
                           {car.exteriorGrade}
@@ -592,9 +666,11 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                         <span className="text-[10px] font-semibold tracking-[0.16em] text-[#DA291C] uppercase">
                           {car.status} &bull; {car.chassis}
                         </span>
-                        <h3 className="font-display text-2xl font-semibold uppercase mt-1 leading-tight">
-                          {car.year} {car.title}
-                        </h3>
+                        <Link href={carHref} className="hover:text-[#DA291C] transition">
+                          <h3 className="font-display text-2xl font-semibold uppercase mt-1 leading-tight">
+                            {car.year} {car.title}
+                          </h3>
+                        </Link>
 
                         <div className="grid grid-cols-3 gap-2 my-4 py-3 border-y border-white/10 text-xs">
                           <div>
@@ -614,9 +690,11 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                         <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <span className="font-display text-2xl font-bold text-[#DA291C]">
-                              {formatPrice(car.fobUsd)}
+                              {car.fobUsd > 0 ? formatPrice(car.fobUsd) : "ASK FOR QUOTE"}
                             </span>
-                            <span className="block text-[9px] text-zinc-500">EST. FOB YOKOHAMA</span>
+                            <span className="block text-[9px] text-zinc-500">
+                              {car.fobUsd > 0 ? "FOB STOCK PRICE" : "ASK DESK FOR QUOTE"}
+                            </span>
                           </div>
 
                           <div className="flex items-center gap-2">
@@ -626,16 +704,15 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                               className="inline-flex items-center gap-1.5 px-3 py-2 border border-white/20 text-[10px] font-bold tracking-[0.14em] uppercase hover:border-[#DA291C] transition"
                             >
                               <Eye className="w-3.5 h-3.5" />
-                              SPEC SHEET
+                              QUICK VIEW
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => openInquiryModal(`${car.year} ${car.title} (${car.lotNumber})`)}
+                            <Link
+                              href={carHref}
                               className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#DA291C] hover:bg-[#b82015] text-white text-[10px] font-bold tracking-[0.14em] uppercase transition"
                             >
-                              BID
+                              VIEW DETAILS
                               <ArrowRight className="w-3.5 h-3.5" />
-                            </button>
+                            </Link>
                           </div>
                         </div>
                       </div>
@@ -643,6 +720,39 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                   );
                 })}
               </div>
+
+              {totalCarPages > 1 && (
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10 text-xs">
+                  <span className="text-zinc-400">
+                    Showing page <strong className="text-white">{safeCarPage}</strong> of{" "}
+                    <strong className="text-white">{totalCarPages}</strong> ({selectedModelCars.length} vehicles)
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={safeCarPage <= 1}
+                      onClick={() => {
+                        setCarPage((p) => Math.max(1, p - 1));
+                        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }}
+                      className="px-4 py-2 border border-white/20 text-[10px] font-bold uppercase tracking-wider disabled:opacity-40 hover:border-[#DA291C]"
+                    >
+                      PREVIOUS
+                    </button>
+                    <button
+                      type="button"
+                      disabled={safeCarPage >= totalCarPages}
+                      onClick={() => {
+                        setCarPage((p) => Math.min(totalCarPages, p + 1));
+                        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }}
+                      className="px-4 py-2 border border-white/20 text-[10px] font-bold uppercase tracking-wider disabled:opacity-40 hover:border-[#DA291C]"
+                    >
+                      NEXT
+                    </button>
+                  </div>
+                </div>
+              )}
             </>
           ) : (
             <div className="border border-dashed border-white/20 bg-[#0B0B0D] p-8 sm:p-10 text-center space-y-4">
@@ -653,8 +763,8 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                 CLICK ANY {activeBrand.name.toUpperCase()} MODEL CARD ABOVE
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
-                Picking a model above immediately displays all available auction units, verified grades, mileage,
-                translated auction sheets, and FOB pricing for that exact {activeBrand.name} model.
+                Picking a model above immediately displays all available ready-stock units, verified inspection grades,
+                mileage, and FOB pricing for that exact {activeBrand.name} model.
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-2">
                 {brandModels.slice(0, 5).map((m) => (
@@ -691,7 +801,7 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#DA291C] text-white text-[10px] font-bold tracking-[0.18em] uppercase"
             >
               <MessageSquare className="w-3.5 h-3.5" />
-              CUSTOM AUCTION REQUEST
+              CUSTOM STOCK REQUEST
             </button>
           </div>
 
@@ -707,7 +817,9 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                 <BrandEmblem id={b.id} className="w-9 h-6 sm:w-11 sm:h-7 shrink-0" />
                 <div className="min-w-0">
                   <strong className="block text-xs sm:text-sm uppercase truncate">{b.name}</strong>
-                  <small className="text-[11px] text-zinc-500">{b.count === "AUCTION LOTS" ? "LIVE" : b.count}</small>
+                  <small className="text-[11px] text-zinc-500">
+                    {b.count === "READY STOCK" || b.count === "AUCTION LOTS" ? "STOCK" : b.count}
+                  </small>
                 </div>
               </Link>
             ))}

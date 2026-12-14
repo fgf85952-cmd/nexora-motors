@@ -44,7 +44,7 @@ export function ContactSection() {
             START YOUR JAPAN IMPORT ORDER
           </h2>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Request live auction lots, translated grade sheets, or CIF shipping quotes straight from our Yokohama inspection yard.
+            Request ready yard stock details, JEVIC inspection reports, or CIF shipping quotes straight from our Yokohama export yard.
           </p>
 
           <div className="space-y-4 pt-4 border-t border-zinc-300 dark:border-white/15 text-xs sm:text-sm">
@@ -168,7 +168,7 @@ export function ContactSection() {
 
           <label className="block">
             <span className="block text-[10px] font-semibold tracking-[0.16em] text-zinc-500 uppercase mb-1.5">
-              AUCTION GRADE &amp; BUDGET NOTES
+              INSPECTION GRADE &amp; BUDGET NOTES
             </span>
             <textarea
               rows={3}

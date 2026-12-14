@@ -44,14 +44,14 @@ const ROW_1_LEFT_CARD: MosaicCardConfig = {
 const ADDITIONAL_MOSAIC_CARDS: MosaicCardConfig[] = [
   {
     id: "uss-tokyo-floor",
-    eyebrow: "Live Auction Houses",
-    title: "USS TOKYO & TAA FLOOR",
+    eyebrow: "Yokohama & Global Yards",
+    title: "VERIFIED DEALER STOCK BAY",
     ctaLabel: "DISCOVER",
     image: "/images/editorial-auction.jpg",
-    alt: "USS Tokyo and TAA Yokohama live export staging yard",
+    alt: "Yokohama and global ready-export staging yard",
     overlayGradient: "from-zinc-900/45 via-[#18120c]/55 to-black/95",
     bgClass: "bg-[#12100d]",
-    inquiryTopic: "USS Tokyo / TAA Yokohama Live Floor Bid Concierge"
+    inquiryTopic: "Yokohama Ready-Stock Yard & Direct Export Inquiry"
   },
   {
     id: "daikoku-roro",
@@ -153,7 +153,7 @@ export function SplitShowcaseSection() {
   const slides = React.useMemo(() => {
     const source = greatestHits.length > 0 ? greatestHits : EXTRA_GALLERY.map((g) => ({
       ...g,
-      subtitle: "JAPAN DIRECT AUCTION ICON",
+      subtitle: "JAPAN DIRECT EXPORT STOCK",
       vehicleId: undefined
     }));
     return source.map((g, i) => ({
@@ -338,10 +338,10 @@ export function SplitShowcaseSection() {
               </button>
               <button
                 type="button"
-                onClick={() => openInquiryModal(`${activeSlide.title} — Live Japan Auction`)}
+                onClick={() => openInquiryModal(`${activeSlide.title} — Ready Export Stock`)}
                 className="px-5 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase border border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white transition"
               >
-                REQUEST AUCTION LOTS
+                REQUEST STOCK QUOTE
               </button>
             </div>
           </motion.div>

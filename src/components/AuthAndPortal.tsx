@@ -337,7 +337,7 @@ export function AuthAndPortal() {
             className="fixed inset-0 z-[1300] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
             role="dialog"
             aria-modal="true"
-            aria-label="Custom Auction Order"
+            aria-label="Stock Reservation & Quote Order"
           >
             <motion.div
               initial={{ scale: 0.96, opacity: 0 }}
@@ -358,10 +358,10 @@ export function AuthAndPortal() {
                 DIRECT JAPAN DESK
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[0.05em] uppercase mt-1 pr-6">
-                REQUEST AUCTION ORDER / QUOTE
+                RESERVE STOCK / REQUEST QUOTE
               </h2>
               <p className="text-xs text-zinc-400 mt-1 mb-5">
-                Our Yokohama buyers will send live auction lots, translated grade sheets, and landed CIF pricing.
+                Our Yokohama export desk will confirm stock availability, JEVIC inspection report, and landed CIF Proforma Invoice.
               </p>
               <form onSubmit={handleInquirySubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -425,7 +425,7 @@ export function AuthAndPortal() {
                 </div>
                 <label className="block">
                   <span className="block text-[10px] font-semibold tracking-[0.15em] text-zinc-400 mb-1">
-                    AUCTION NOTES
+                    ORDER / BUDGET NOTES
                   </span>
                   <textarea
                     rows={2}
