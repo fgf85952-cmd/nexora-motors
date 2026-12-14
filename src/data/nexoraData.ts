@@ -86,7 +86,7 @@ export const BRANDS: BrandInfo[] = [
   { id: "Land Rover", slug: "land-rover", name: "Land Rover", count: "4,384", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Ford", slug: "ford", name: "Ford", count: "4,151", origin: "GLOBAL EXPORT STOCK" },
   { id: "Peugeot", slug: "peugeot", name: "Peugeot", count: "1,263", origin: "RHD JAPAN IMPORT SPEC" },
-  { id: "Jeep", slug: "jeep", name: "Jeep", count: "826", origin: "RHD JAPAN IMPORT SPEC" },
+  { id: "Jeep", slug: "jeep", name: "Jeep", count: "400", origin: "GLOBAL READY EXPORT STOCK" },
   { id: "Citroen", slug: "citroen", name: "Citroen", count: "674", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Jaguar", slug: "jaguar", name: "Jaguar", count: "585", origin: "RHD GLOBAL EXPORT STOCK" },
   { id: "Hyundai", slug: "hyundai", name: "Hyundai", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" },

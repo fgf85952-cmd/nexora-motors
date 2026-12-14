@@ -1,5 +1,6 @@
 import type { Vehicle } from "@/types";
 import { expandJaguarRecord, firstJaguarModelPhoto, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "./jaguarCatalogData";
+import { expandJeepRecord, firstJeepModelPhoto, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "./jeepCatalogData";
 
 export type BodyStyleTag =
   | "SUV / 4x4"
@@ -372,12 +373,10 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "508 GT FASTBACK", lotsCount: "263", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "R83G06", engineSample: "1.6L Hybrid", transmissionSample: "8-Speed EAT8", driveSample: "FWD", baseFobUsd: 22100, image: "" }
   ],
   Jeep: [
-    { name: "CHEROKEE TRAILHAWK", lotsCount: "210", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "KL32L", engineSample: "3.2L V6 / 2.0L Turbo", transmissionSample: "9-Speed Auto", driveSample: "Active Drive 4WD", baseFobUsd: 17900, image: "" },
-    { name: "COMPASS LIMITED 4X4", lotsCount: "340", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "M624", engineSample: "2.4L Tigershark", transmissionSample: "9-Speed Auto", driveSample: "4WD", baseFobUsd: 16800, image: "" },
-    { name: "GLADIATOR RUBICON", lotsCount: "115", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "JT36L", engineSample: "3.6L Pentastar V6", transmissionSample: "8-Speed Auto", driveSample: "4WD", baseFobUsd: 43900, image: "" },
-    { name: "GRAND CHEROKEE L", lotsCount: "290", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "WL75", engineSample: "3.6L Pentastar V6", transmissionSample: "8-Speed Auto", driveSample: "4WD", baseFobUsd: 41200, image: "" },
-    { name: "RENEGADE 4XE PHEV", lotsCount: "480", bodyType: "SUV & 4X4", bodyStyle: "Hybrid", chassisPrefix: "BU13", engineSample: "1.3L Plug-in Hybrid", transmissionSample: "6-Speed Auto", driveSample: "eAWD", baseFobUsd: 19400, image: "" },
-    { name: "WRANGLER UNLIMITED RUBICON", lotsCount: "536", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "JL36L", engineSample: "3.6L V6 / 2.0L Turbo", transmissionSample: "8-Speed Auto", driveSample: "Rock-Trac 4WD", baseFobUsd: 39800, image: "" }
+    { name: "CHEROKEE", lotsCount: "118", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "KL / LHD & RHD", engineSample: "2,000cc–3,200cc Petrol & Diesel", transmissionSample: "Automatic / Manual", driveSample: "2WD / 4WD", baseFobUsd: 4200, image: firstJeepModelPhoto("CHEROKEE") },
+    { name: "COMPASS", lotsCount: "83", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "MP / MK", engineSample: "1,400cc / 2,000cc / 2,360cc", transmissionSample: "Automatic / Manual", driveSample: "2WD / 4WD", baseFobUsd: 3300, image: firstJeepModelPhoto("COMPASS") },
+    { name: "GLADIATOR", lotsCount: "33", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "JT 3.6L", engineSample: "3,604cc V6 Petrol", transmissionSample: "Automatic", driveSample: "4WD", baseFobUsd: 25500, image: firstJeepModelPhoto("GLADIATOR") },
+    { name: "GRAND CHEROKEE", lotsCount: "166", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "WK2 / WL", engineSample: "3.0L CRD / 3.6L V6 / 6.1L–6.4L SRT8", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 6880, image: firstJeepModelPhoto("GRAND CHEROKEE") }
   ],
   Citroen: [
     { name: "BERLINGO SHINE XTR", lotsCount: "380", bodyType: "SUV & 4X4", bodyStyle: "MPV / Van", chassisPrefix: "K9CYH01", engineSample: "1.5L BlueHDi Diesel", transmissionSample: "8-Speed EAT8", driveSample: "FWD", baseFobUsd: 16900, image: "" },
@@ -464,7 +463,7 @@ export function getCarsForSelectedModel(
     return modelWords.every((w) => titleLower.includes(w));
   });
 
-  // For Jaguar: return the full imported CSV vehicle records matching this exact model!
+  // For Jaguar & Jeep: return full imported CSV vehicle records matching this exact model!
   if (brandLower === "jaguar") {
     const modelUpper = model.name.trim().toUpperCase();
     const csvMatches = JAGUAR_CSV_RECORDS.filter((r) => r.m === modelUpper).map((rec) => {
@@ -472,6 +471,19 @@ export function getCarsForSelectedModel(
       const csvPrimary = getJaguarPrimaryImage(rec);
       const imageOverride = perStock || (csvPrimary ? undefined : customModelImage || model.image || "");
       return expandJaguarRecord(rec, imageOverride);
+    });
+    if (csvMatches.length > 0) {
+      return [...directMatches, ...csvMatches];
+    }
+  }
+
+  if (brandLower === "jeep") {
+    const modelUpper = model.name.trim().toUpperCase();
+    const csvMatches = JEEP_CSV_RECORDS.filter((r) => r.m === modelUpper).map((rec) => {
+      const perStock = allModelImages?.[stockImageKey(rec.s)];
+      const csvPrimary = getJeepPrimaryImage(rec);
+      const imageOverride = perStock || (csvPrimary ? undefined : customModelImage || model.image || "");
+      return expandJeepRecord(rec, imageOverride);
     });
     if (csvMatches.length > 0) {
       return [...directMatches, ...csvMatches];
@@ -540,7 +552,7 @@ export function findVehicleById(
   );
   if (direct) return direct;
 
-  // 2. Imported Jaguar CSV pool (585 vehicles)
+  // 2. Imported Jaguar (585) & Jeep (400) CSV pools
   const jagMatch = JAGUAR_CSV_RECORDS.find(
     (r) => `jaguar-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
   );
@@ -551,6 +563,18 @@ export function findVehicleById(
       allModelImages?.[modelImageKey("Jaguar", jagMatch.m)] || firstJaguarModelPhoto(jagMatch.m);
     const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
     return expandJaguarRecord(jagMatch, imageOverride);
+  }
+
+  const jeepMatch = JEEP_CSV_RECORDS.find(
+    (r) => `jeep-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
+  );
+  if (jeepMatch) {
+    const perStock = allModelImages?.[stockImageKey(jeepMatch.s)];
+    const csvPrimary = getJeepPrimaryImage(jeepMatch);
+    const modelCover =
+      allModelImages?.[modelImageKey("Jeep", jeepMatch.m)] || firstJeepModelPhoto(jeepMatch.m);
+    const imageOverride = perStock || (csvPrimary ? undefined : modelCover || "");
+    return expandJeepRecord(jeepMatch, imageOverride);
   }
 
   // 3. Generated 24-brand catalog units (<brand>-<model-slug>-lot-<1..6>)

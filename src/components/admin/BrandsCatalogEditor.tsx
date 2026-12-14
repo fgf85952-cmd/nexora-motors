@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
+import { expandJeepRecord, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "@/data/jeepCatalogData";
 import { MAKER_MODELS, modelImageKey, stockImageKey, type MakerModelEntry } from "@/data/makerModelsData";
 import { uploadCarMediaFile } from "@/lib/supabaseCars";
 import type { Vehicle } from "@/types";
@@ -66,11 +67,43 @@ export function BrandsCatalogEditor({
     [filteredModels, safeModelPage]
   );
 
-  // Jaguar CSV records filter (for per-car Stock ID pic uploads or pushing single unit into Upload Wizard)
-  const filteredJaguarCars = useMemo(() => {
-    if (activeBrand.id !== "Jaguar") return [];
+  // Jaguar (585) & Jeep (400) CSV individual stock manager controls
+  const csvPool = useMemo(() => {
+    if (activeBrand.id === "Jaguar") {
+      return JAGUAR_CSV_RECORDS.map((rec) => ({
+        s: rec.s,
+        n: rec.n,
+        m: rec.m,
+        y: rec.y,
+        k: rec.k,
+        c: rec.c,
+        l: rec.l,
+        p: rec.p,
+        csvPrimary: getJaguarPrimaryImage(rec),
+        toVehicle: (img?: string) => expandJaguarRecord(rec, img)
+      }));
+    }
+    if (activeBrand.id === "Jeep") {
+      return JEEP_CSV_RECORDS.map((rec) => ({
+        s: rec.s,
+        n: rec.n,
+        m: rec.m,
+        y: rec.y,
+        k: rec.k,
+        c: rec.c,
+        l: rec.l,
+        p: rec.p,
+        csvPrimary: getJeepPrimaryImage(rec),
+        toVehicle: (img?: string) => expandJeepRecord(rec, img)
+      }));
+    }
+    return [];
+  }, [activeBrand.id]);
+
+  const filteredCsvCars = useMemo(() => {
+    if (csvPool.length === 0) return [];
     const q = stockSearch.trim().toLowerCase();
-    return JAGUAR_CSV_RECORDS.filter((rec) => {
+    return csvPool.filter((rec) => {
       if (stockModelFilter !== "ALL" && rec.m !== stockModelFilter) return false;
       if (!q) return true;
       return (
@@ -80,13 +113,13 @@ export function BrandsCatalogEditor({
         String(rec.y).includes(q)
       );
     });
-  }, [activeBrand.id, stockSearch, stockModelFilter]);
+  }, [csvPool, stockSearch, stockModelFilter]);
 
-  const totalStockPages = Math.max(1, Math.ceil(filteredJaguarCars.length / STOCK_PAGE_SIZE));
+  const totalStockPages = Math.max(1, Math.ceil(filteredCsvCars.length / STOCK_PAGE_SIZE));
   const safeStockPage = Math.min(stockPage, totalStockPages);
-  const pagedJaguarCars = useMemo(
-    () => filteredJaguarCars.slice((safeStockPage - 1) * STOCK_PAGE_SIZE, safeStockPage * STOCK_PAGE_SIZE),
-    [filteredJaguarCars, safeStockPage]
+  const pagedCsvCars = useMemo(
+    () => filteredCsvCars.slice((safeStockPage - 1) * STOCK_PAGE_SIZE, safeStockPage * STOCK_PAGE_SIZE),
+    [filteredCsvCars, safeStockPage]
   );
 
   const handleUploadForModel = async (m: MakerModelEntry, file: File) => {
@@ -130,8 +163,8 @@ export function BrandsCatalogEditor({
     transmission: m.transmissionSample,
     drive: m.driveSample,
     color: "Factory Finish",
-    auctionHouse: "USS TOKYO",
-    lotNumber: "LOT #NEW",
+    auctionHouse: "YOKOHAMA YARD",
+    lotNumber: "STK #NEW",
     status: "IN YOKOHAMA YARD",
     fobUsd: m.baseFobUsd,
     sellingPrice: m.baseFobUsd,
@@ -154,8 +187,8 @@ export function BrandsCatalogEditor({
               UPLOAD PICS BY BRAND &amp; MODEL
             </h2>
             <p className="text-xs text-zinc-500 mt-0.5">
-              Select any brand below (e.g. Jaguar with 585 CSV cars or Toyota with 87 models) to upload photos per model
-              or publish individual cars to live inventory.
+              Select any brand below (e.g. Jaguar with 585 CSV cars, Jeep with 400 CSV cars, or Toyota with 87 models)
+              to upload photos per model or publish individual cars to live inventory.
             </p>
           </div>
           <Link
@@ -181,6 +214,8 @@ export function BrandsCatalogEditor({
                   setSelectedBrandId(b.id);
                   setSearch("");
                   setModelPage(1);
+                  setStockSearch("");
+                  setStockModelFilter("ALL");
                   setStockPage(1);
                 }}
                 className={`px-3 py-2 text-[10px] font-bold tracking-[0.12em] uppercase border transition ${
@@ -189,7 +224,13 @@ export function BrandsCatalogEditor({
                     : "bg-zinc-50 dark:bg-black/40 border-zinc-200 dark:border-white/10 hover:border-[#DA291C]"
                 }`}
               >
-                {b.name} ({b.id === "Jaguar" ? "585 CARS" : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`})
+                {b.name} (
+                {b.id === "Jaguar"
+                  ? "585 CARS"
+                  : b.id === "Jeep"
+                    ? "400 CARS"
+                    : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
+                )
               </button>
             );
           })}
@@ -333,20 +374,20 @@ export function BrandsCatalogEditor({
         </div>
       )}
 
-      {/* Jaguar 585 Imported CSV Individual Stock Manager */}
-      {activeBrand.id === "Jaguar" && (
+      {/* Imported CSV Pool Individual Stock Manager (Jaguar & Jeep) */}
+      {csvPool.length > 0 && (
         <div className="border border-[#DA291C]/40 bg-white dark:bg-[#0B0B0B] p-5 sm:p-6 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-zinc-200 dark:border-white/10 pb-4">
             <div>
               <span className="text-[10px] font-bold tracking-[0.2em] text-[#DA291C] uppercase">
-                IMPORTED JAGUAR CSV POOL ({JAGUAR_CSV_RECORDS.length} VEHICLES)
+                IMPORTED {activeBrand.name.toUpperCase()} CSV POOL ({csvPool.length} VEHICLES)
               </span>
               <h3 className="font-display text-2xl font-semibold uppercase tracking-wide">
-                INDIVIDUAL JAGUAR STOCK PICS &amp; LISTINGS
+                INDIVIDUAL {activeBrand.name.toUpperCase()} STOCK PICS &amp; LISTINGS
               </h3>
               <p className="text-xs text-zinc-500">
-                Upload a photo specifically for any Stock ID (e.g. DAP4658), or click &ldquo;OPEN WIZARD&rdquo; to attach
-                20 gallery photos &amp; publish as an individual showcase car.
+                Upload a photo specifically for any Stock ID, or click &ldquo;OPEN WIZARD&rdquo; to attach gallery
+                photos &amp; publish as a featured showcase car.
               </p>
             </div>
 
@@ -370,11 +411,13 @@ export function BrandsCatalogEditor({
                   setStockModelFilter(e.target.value);
                   setStockPage(1);
                 }}
-                aria-label="Filter Jaguar model"
+                aria-label={`Filter ${activeBrand.name} model`}
                 className="px-3 py-2 text-xs bg-zinc-50 dark:bg-black/40 border border-zinc-300 dark:border-white/15"
               >
-                <option value="ALL">ALL 13 MODELS ({JAGUAR_CSV_RECORDS.length})</option>
-                {(MAKER_MODELS.Jaguar || []).map((jm) => (
+                <option value="ALL">
+                  ALL {models.length} MODELS ({csvPool.length})
+                </option>
+                {models.map((jm) => (
                   <option key={jm.name} value={jm.name}>
                     {jm.name} ({jm.lotsCount})
                   </option>
@@ -384,12 +427,11 @@ export function BrandsCatalogEditor({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {pagedJaguarCars.map((rec) => {
+            {pagedCsvCars.map((rec) => {
               const sKey = stockImageKey(rec.s);
               const perStockUrl = modelImages[sKey];
-              const csvPrimaryUrl = getJaguarPrimaryImage(rec);
-              const fallbackModelUrl = modelImages[modelImageKey("Jaguar", rec.m)] || "";
-              const previewUrl = perStockUrl || csvPrimaryUrl || fallbackModelUrl;
+              const fallbackModelUrl = modelImages[modelImageKey(activeBrand.id, rec.m)] || "";
+              const previewUrl = perStockUrl || rec.csvPrimary || fallbackModelUrl;
               const isUploading = uploadingKey === sKey;
 
               return (
@@ -438,7 +480,7 @@ export function BrandsCatalogEditor({
                       )}
                       <button
                         type="button"
-                        onClick={() => onPrefillUpload(expandJaguarRecord(rec, previewUrl))}
+                        onClick={() => onPrefillUpload(rec.toVehicle(previewUrl))}
                         className="px-2.5 py-1 border border-zinc-300 dark:border-white/20 text-[9px] font-bold uppercase hover:border-[#DA291C]"
                       >
                         OPEN WIZARD
@@ -453,7 +495,7 @@ export function BrandsCatalogEditor({
           {totalStockPages > 1 && (
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-200 dark:border-white/10 text-xs">
               <span className="text-zinc-500">
-                Page <strong>{safeStockPage}</strong> of <strong>{totalStockPages}</strong> ({filteredJaguarCars.length} cars)
+                Page <strong>{safeStockPage}</strong> of <strong>{totalStockPages}</strong> ({filteredCsvCars.length} cars)
               </span>
               <div className="flex items-center gap-2">
                 <button
