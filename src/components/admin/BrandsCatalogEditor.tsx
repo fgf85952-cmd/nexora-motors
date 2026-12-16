@@ -265,7 +265,7 @@ export function BrandsCatalogEditor({
                       : b.id === "Isuzu"
                         ? "1,756 CARS"
                         : b.id === "Toyota"
-                          ? `${mCount} MOD • 5,076 CSV`
+                          ? `${mCount} MOD • 6,893 CSV`
                           : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
                 )
               </button>
