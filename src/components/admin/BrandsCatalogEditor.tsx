@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
+import { expandHondaRecord, getHondaPrimaryImage, HONDA_CSV_RECORDS } from "@/data/hondaCatalogData";
 import { expandIsuzuRecord, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "@/data/isuzuCatalogData";
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
 import { expandJeepRecord, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "@/data/jeepCatalogData";
@@ -70,7 +71,7 @@ export function BrandsCatalogEditor({
     [filteredModels, safeModelPage]
   );
 
-  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756) & Toyota (5,076) CSV pools
+  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756), Toyota (9,905) & Honda (396) CSV pools
   const csvPool = useMemo(() => {
     const pools: Record<
       string,
@@ -109,6 +110,12 @@ export function BrandsCatalogEditor({
         records: TOYOTA_CSV_RECORDS,
         getPrimary: getToyotaPrimaryImage as (rec: never) => string,
         expand: expandToyotaRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Honda: {
+        records: HONDA_CSV_RECORDS,
+        getPrimary: getHondaPrimaryImage as (rec: never) => string,
+        expand: expandHondaRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0
       }
     };
@@ -265,8 +272,10 @@ export function BrandsCatalogEditor({
                       : b.id === "Isuzu"
                         ? "1,756 CARS"
                         : b.id === "Toyota"
-                          ? `${mCount} MOD • 6,893 CSV`
-                          : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
+                          ? `${mCount} MOD • 9,905 CSV`
+                          : b.id === "Honda"
+                            ? `${mCount} MOD • 396 CSV`
+                            : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
                 )
               </button>
             );

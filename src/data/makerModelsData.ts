@@ -1,4 +1,5 @@
 import type { Vehicle } from "@/types";
+import { expandHondaRecord, firstHondaModelPhoto, getHondaPrimaryImage, HONDA_CSV_RECORDS } from "./hondaCatalogData";
 import { expandIsuzuRecord, firstIsuzuModelPhoto, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "./isuzuCatalogData";
 import { expandJaguarRecord, firstJaguarModelPhoto, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "./jaguarCatalogData";
 import { expandJeepRecord, firstJeepModelPhoto, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "./jeepCatalogData";
@@ -38,22 +39,22 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "ALTEZZA", lotsCount: "77", bodyType: "JDM SPORTS", bodyStyle: "Sedan", chassisPrefix: "SXE10 / GXE10", engineSample: "2.0L 3S-GE BEAMS / 1G-FE", transmissionSample: "6-Speed Manual / AT", driveSample: "RWD / 2WD", baseFobUsd: 3556, image: firstToyotaModelPhoto("ALTEZZA") },
     { name: "AQUA", lotsCount: "3,910", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "NHP10 / MXPK11", engineSample: "1.5L THS-II Hybrid", transmissionSample: "e-CVT", driveSample: "FWD / E-Four", baseFobUsd: 7800, image: "" },
     { name: "ARISTO", lotsCount: "104", bodyType: "JDM SPORTS", bodyStyle: "Sedan", chassisPrefix: "JZS161 / JZS160", engineSample: "3.0L 2JZ-GTE / 2JZ-GE", transmissionSample: "AT / MT", driveSample: "RWD / 2WD", baseFobUsd: 4139, image: firstToyotaModelPhoto("ARISTO") },
-    { name: "AURIS", lotsCount: "520", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "NRE185H / ZWE186H", engineSample: "1.2L Turbo / 1.8L Hybrid", transmissionSample: "CVT / e-CVT", driveSample: "FWD", baseFobUsd: 9800, image: "" },
+    { name: "AURIS", lotsCount: "132", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "NRE185H / ZWE186H", engineSample: "1.2L Turbo / 1.8L Hybrid", transmissionSample: "CVT / e-CVT", driveSample: "FWD / 4WD", baseFobUsd: 3649, image: "" },
     { name: "AVENSIS", lotsCount: "190", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "ZRT272W", engineSample: "2.0L 3ZR-FAE", transmissionSample: "CVT", driveSample: "FWD", baseFobUsd: 9200, image: "" },
     { name: "BB", lotsCount: "410", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "QNC20 / QNC21", engineSample: "1.3L / 1.5L DOHC", transmissionSample: "4-Speed Auto", driveSample: "FWD", baseFobUsd: 5400, image: "" },
     { name: "BELTA", lotsCount: "340", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "KSP92 / SCP92", engineSample: "1.0L / 1.3L VVT-i", transmissionSample: "CVT", driveSample: "FWD", baseFobUsd: 5200, image: "" },
     { name: "BLADE", lotsCount: "110", bodyType: "JDM SPORTS", bodyStyle: "Hatchback", chassisPrefix: "AZE156H / GRE156H", engineSample: "2.4L / 3.5L V6", transmissionSample: "6-Speed Auto", driveSample: "FWD", baseFobUsd: 6900, image: "" },
-    { name: "C-HR", lotsCount: "913", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "ZYX10 / NGX50", engineSample: "1.8L Hybrid / 1.2L Turbo", transmissionSample: "e-CVT", driveSample: "FWD / AWD", baseFobUsd: 14200, image: "" },
+    { name: "C-HR", lotsCount: "947", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "ZYX10 / NGX50", engineSample: "1.8L Hybrid / 1.2L Turbo", transmissionSample: "AT / 6MT", driveSample: "2WD / 4WD", baseFobUsd: 7404, image: "" },
     { name: "CALDINA", lotsCount: "175", bodyType: "JDM SPORTS", bodyStyle: "Hatchback", chassisPrefix: "ST246W", engineSample: "2.0L 3S-GTE GT-Four", transmissionSample: "4AT / Super ECT", driveSample: "4WD", baseFobUsd: 11200, image: "" },
-    { name: "CAMRY", lotsCount: "752", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "AXVH70", engineSample: "2.5L Dynamic Force Hybrid", transmissionSample: "e-CVT", driveSample: "FWD", baseFobUsd: 19600, image: "" },
+    { name: "CAMRY", lotsCount: "832", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "AXVH70 / ACV40", engineSample: "2.5L Dynamic Force Hybrid / 2.4L", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 3550, image: firstToyotaModelPhoto("CAMRY") },
     { name: "CELICA", lotsCount: "138", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "ZZT231", engineSample: "1.8L VVTL-i 2ZZ-GE", transmissionSample: "6-Speed Manual", driveSample: "FWD", baseFobUsd: 12400, image: "" },
     { name: "CENTURY", lotsCount: "74", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "GZG50 / UWG60", engineSample: "5.0L V12 / V8 Hybrid", transmissionSample: "e-CVT / 6AT", driveSample: "RWD", baseFobUsd: 39800, image: "" },
     { name: "CHASER", lotsCount: "125", bodyType: "JDM SPORTS", bodyStyle: "Sedan", chassisPrefix: "JZX100", engineSample: "2.5L 1JZ-GTE VVT-i Turbo", transmissionSample: "5-Speed Manual", driveSample: "RWD", baseFobUsd: 24900, image: "" },
     { name: "COASTER BUS", lotsCount: "310", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "XZB70 / HZB50", engineSample: "4.0L N04C / 4.2L 1HZ", transmissionSample: "5MT / 6AT", driveSample: "2WD", baseFobUsd: 34500, image: "" },
-    { name: "COROLLA", lotsCount: "381", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "ZWE211 / ZRE212", engineSample: "1.8L Hybrid THS-II", transmissionSample: "e-CVT", driveSample: "FWD", baseFobUsd: 12900, image: "" },
+    { name: "COROLLA", lotsCount: "558", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "ZWE211 / ZRE212 / NZE121", engineSample: "1.5L / 1.8L / Hybrid THS-II", transmissionSample: "AT / MT", driveSample: "2WD / 4WD", baseFobUsd: 2384, image: firstToyotaModelPhoto("COROLLA") },
     { name: "COROLLA AXIO", lotsCount: "1,480", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "NKE165 / NRE161", engineSample: "1.5L Hybrid / 1.5L VVT-i", transmissionSample: "e-CVT / CVT", driveSample: "FWD / 4WD", baseFobUsd: 7900, image: "" },
     { name: "COROLLA CROSS", lotsCount: "394", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "ZVG11", engineSample: "1.8L Hybrid", transmissionSample: "e-CVT", driveSample: "FWD / E-Four", baseFobUsd: 19800, image: "" },
-    { name: "COROLLA FIELDER", lotsCount: "1,525", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "NKE165G / NZE161G", engineSample: "1.5L Hybrid Wagon", transmissionSample: "e-CVT", driveSample: "FWD", baseFobUsd: 8900, image: "" },
+    { name: "COROLLA FIELDER", lotsCount: "543", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "NKE165G / NZE161G", engineSample: "1.5L Hybrid / 1.8L Wagon", transmissionSample: "AT / MT", driveSample: "2WD / 4WD", baseFobUsd: 1854, image: "" },
     { name: "COROLLA RUMION", lotsCount: "410", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "NZE151N / ZRE152N", engineSample: "1.5L / 1.8L Valvematic", transmissionSample: "Super CVT-i", driveSample: "FWD", baseFobUsd: 6800, image: "" },
     { name: "COROLLA SPORT", lotsCount: "640", bodyType: "JDM SPORTS", bodyStyle: "Hatchback", chassisPrefix: "ZWE211H / NRE210H", engineSample: "1.8L Hybrid / 1.2L Turbo", transmissionSample: "e-CVT / 6iMT", driveSample: "FWD", baseFobUsd: 16200, image: "" },
     { name: "COROLLA TOURING", lotsCount: "720", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "ZWE211W", engineSample: "1.8L Hybrid", transmissionSample: "e-CVT", driveSample: "FWD / E-Four", baseFobUsd: 15800, image: "" },
@@ -121,7 +122,10 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "YARIS CROSS", lotsCount: "1,926", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "MXPJ10", engineSample: "1.5L Hybrid Z-Adventure", transmissionSample: "e-CVT", driveSample: "FWD / E-Four", baseFobUsd: 18400, image: "" }
   ],
   Honda: [
-    { name: "ACCORD", lotsCount: "412", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "CV3 / CR6", engineSample: "2.0L e:HEV Hybrid", transmissionSample: "e-CVT", driveSample: "FWD", baseFobUsd: 21800, image: "" },
+    { name: "ACCORD", lotsCount: "271", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "CV3 / CL7 / CR6", engineSample: "1.5L / 2.0L / 2.4L VTEC & Hybrid", transmissionSample: "AT / 6-Speed MT", driveSample: "2WD / 4WD", baseFobUsd: 2730, image: firstHondaModelPhoto("ACCORD") },
+    { name: "ACCORD HYBRID", lotsCount: "76", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "CR6 / CR7 / CV3", engineSample: "2.0L i-MMD e:HEV Hybrid", transmissionSample: "Automatic", driveSample: "2WD", baseFobUsd: 2750, image: "" },
+    { name: "ACCORD TOURER", lotsCount: "33", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "CW2 / CW1", engineSample: "2.0L / 2.4L DOHC i-VTEC", transmissionSample: "Automatic", driveSample: "2WD", baseFobUsd: 2620, image: "" },
+    { name: "ACCORD WAGON", lotsCount: "16", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "CM2 / CH9 / CF6", engineSample: "2.3L / 2.4L DOHC VTEC", transmissionSample: "Automatic", driveSample: "2WD / 4WD", baseFobUsd: 3290, image: "" },
     { name: "ACTY TRUCK / VAN", lotsCount: "760", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "HA9 / HH6", engineSample: "660cc Mid-Engine E07Z", transmissionSample: "5MT / 3AT", driveSample: "4WD", baseFobUsd: 6400, image: "" },
     { name: "AIRWAVE", lotsCount: "310", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "GJ1", engineSample: "1.5L VTEC Sky Roof", transmissionSample: "CVT", driveSample: "FWD", baseFobUsd: 4900, image: "" },
     { name: "CIVIC", lotsCount: "984", bodyType: "JDM SPORTS", bodyStyle: "Hatchback", chassisPrefix: "FL1 / FK7", engineSample: "1.5L VTEC Turbo", transmissionSample: "6MT / CVT", driveSample: "FWD", baseFobUsd: 19400, image: "" },
@@ -507,6 +511,13 @@ const CSV_CATALOG_ADAPTERS: Record<string, CsvCatalogAdapter> = {
     getPrimary: getToyotaPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstToyotaModelPhoto,
     expand: expandToyotaRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  honda: {
+    brandName: "Honda",
+    records: HONDA_CSV_RECORDS,
+    getPrimary: getHondaPrimaryImage as (rec: never) => string,
+    firstModelPhoto: firstHondaModelPhoto,
+    expand: expandHondaRecord as (rec: never, imageOverride?: string) => Vehicle
   }
 };
 
