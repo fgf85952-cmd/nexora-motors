@@ -8,6 +8,7 @@ import { expandIsuzuRecord, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "@/da
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
 import { expandJeepRecord, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "@/data/jeepCatalogData";
 import { expandLexusRecord, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "@/data/lexusCatalogData";
+import { expandToyotaRecord, getToyotaPrimaryImage, TOYOTA_CSV_RECORDS } from "@/data/toyotaCatalogData";
 import { MAKER_MODELS, modelImageKey, stockImageKey, type MakerModelEntry } from "@/data/makerModelsData";
 import { uploadCarMediaFile } from "@/lib/supabaseCars";
 import type { Vehicle } from "@/types";
@@ -69,7 +70,7 @@ export function BrandsCatalogEditor({
     [filteredModels, safeModelPage]
   );
 
-  // Imported Jaguar (585), Jeep (400), Lexus (3,372) & Isuzu (1,756) CSV pools
+  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756) & Toyota (5,076) CSV pools
   const csvPool = useMemo(() => {
     const pools: Record<
       string,
@@ -102,6 +103,12 @@ export function BrandsCatalogEditor({
         records: ISUZU_CSV_RECORDS,
         getPrimary: getIsuzuPrimaryImage as (rec: never) => string,
         expand: expandIsuzuRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Toyota: {
+        records: TOYOTA_CSV_RECORDS,
+        getPrimary: getToyotaPrimaryImage as (rec: never) => string,
+        expand: expandToyotaRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0
       }
     };
@@ -257,7 +264,9 @@ export function BrandsCatalogEditor({
                       ? "3,372 CARS"
                       : b.id === "Isuzu"
                         ? "1,756 CARS"
-                        : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
+                        : b.id === "Toyota"
+                          ? `${mCount} MOD • 5,076 CSV`
+                          : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
                 )
               </button>
             );
@@ -445,11 +454,13 @@ export function BrandsCatalogEditor({
                 <option value="ALL">
                   ALL {models.length} MODELS ({csvPool.length})
                 </option>
-                {models.map((jm) => (
-                  <option key={jm.name} value={jm.name}>
-                    {jm.name} ({jm.lotsCount})
-                  </option>
-                ))}
+                {models
+                  .filter((jm) => csvPool.some((c) => c.m === jm.name.toUpperCase()))
+                  .map((jm) => (
+                    <option key={jm.name} value={jm.name}>
+                      {jm.name} ({jm.lotsCount})
+                    </option>
+                  ))}
               </select>
             </div>
           </div>
@@ -458,7 +469,10 @@ export function BrandsCatalogEditor({
             {pagedCsvCars.map((rec) => {
               const sKey = stockImageKey(rec.s);
               const perStockUrl = modelImages[sKey];
-              const fallbackModelUrl = modelImages[modelImageKey(activeBrand.id, rec.m)] || "";
+              const fallbackModelUrl =
+                modelImages[modelImageKey(activeBrand.id, rec.m)] ||
+                models.find((jm) => jm.name.toUpperCase() === rec.m)?.image ||
+                "";
               const previewUrl = perStockUrl || rec.csvPrimary || fallbackModelUrl;
               const isUploading = uploadingKey === sKey;
 

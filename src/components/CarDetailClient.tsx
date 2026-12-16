@@ -33,6 +33,7 @@ import { Footer } from "./Footer";
 import { VehicleModal } from "./VehicleModal";
 import { AuthAndPortal } from "./AuthAndPortal";
 import { CarPhotoFrame } from "./CarPhotoFrame";
+import { getVehiclePriceCaption } from "@/lib/inventoryCsv";
 
 export function CarDetailClient() {
   const searchParams = useSearchParams();
@@ -149,7 +150,7 @@ export function CarDetailClient() {
     `• Stock ID: ${vehicle.lotNumber}${vehicle.stockId ? ` (${vehicle.stockId})` : ""}`,
     `• Chassis: ${vehicle.chassis}`,
     `• Yard: ${vehicle.auctionHouse}`,
-    `• Price (FOB): ${priceText}`,
+    `• ${getVehiclePriceCaption(vehicle)}: ${priceText}`,
     `• Destination Port: ${port}`,
     pageUrl ? `• Listing: ${pageUrl}` : ""
   ]
@@ -458,7 +459,7 @@ export function CarDetailClient() {
                 {/* FOB Price Box */}
                 <div className="p-4 bg-zinc-50 dark:bg-black/60 border border-zinc-200 dark:border-white/15">
                   <span className="block text-[10px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
-                    FOB STOCK PRICE ({vehicle.auctionHouse})
+                    {getVehiclePriceCaption(vehicle)} ({vehicle.auctionHouse})
                   </span>
                   <div className="flex items-baseline gap-3 mt-1">
                     <span className="font-display text-4xl font-bold text-[#DA291C]">

@@ -27,7 +27,7 @@ export interface Vehicle {
   year: number;
   title: string;
   chassis: string;
-  grade: "5" | "4.5" | "4";
+  grade: "5" | "4.5" | "4" | "N/A";
   exteriorGrade: string;
   interiorGrade: string;
   mileageKm: number;

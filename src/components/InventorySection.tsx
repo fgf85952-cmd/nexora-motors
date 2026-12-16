@@ -9,6 +9,7 @@ import { getCarDetailHref } from "@/data/makerModelsData";
 import { CarPhotoFrame } from "./CarPhotoFrame";
 import { useApp } from "./AppContext";
 import { EditorialHorizontalTrack } from "./EditorialHorizontalTrack";
+import { getVehiclePriceCaption } from "@/lib/inventoryCsv";
 
 const CATEGORIES = ["ALL", "JDM SPORTS", "LUXURY SEDANS", "SUV & 4X4"] as const;
 
@@ -203,10 +204,10 @@ export function InventorySection() {
                     <div className="mt-auto flex items-center justify-between gap-3">
                       <div>
                         <span className="font-display text-2xl font-bold tracking-[0.04em]">
-                          {formatPrice(v.fobUsd)}
+                          {v.fobUsd > 0 ? formatPrice(v.fobUsd) : "ASK FOR QUOTE"}
                         </span>
                         <span className="block text-[9px] tracking-[0.14em] text-zinc-500">
-                          FOB {(v.city || "READY STOCK").toUpperCase()}
+                          {getVehiclePriceCaption(v)}
                         </span>
                       </div>
                       <div className="flex items-center gap-2.5">

@@ -8,6 +8,7 @@ import { PORT_FREIGHT_USD } from "@/data/nexoraData";
 import { getCarDetailHref } from "@/data/makerModelsData";
 import { CarPhotoFrame } from "./CarPhotoFrame";
 import { useApp } from "./AppContext";
+import { getVehiclePriceCaption } from "@/lib/inventoryCsv";
 
 export function VehicleModal() {
   const {
@@ -59,7 +60,7 @@ export function VehicleModal() {
   const waHref = selectedVehicle
     ? (() => {
         const priceLabel = selectedVehicle.fobUsd > 0 ? formatPrice(selectedVehicle.fobUsd) : "Ask for Quote";
-        const msg = `Hello Nexora Motors, I am interested in ${selectedVehicle.year} ${selectedVehicle.title} (${selectedVehicle.lotNumber}, FOB: ${priceLabel}, Port: ${port}).`;
+        const msg = `Hello Nexora Motors, I am interested in ${selectedVehicle.year} ${selectedVehicle.title} (${selectedVehicle.lotNumber}, ${getVehiclePriceCaption(selectedVehicle)}: ${priceLabel}, Port: ${port}).`;
         return whatsappDigits
           ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(msg)}`
           : `https://wa.me/?text=${encodeURIComponent(msg)}`;
@@ -282,7 +283,9 @@ export function VehicleModal() {
 
               <div className="p-4 bg-[#18181b] border border-white/10">
                 <label className="block text-[10px] tracking-[0.16em] text-zinc-400 uppercase mb-1.5">
-                  LANDED CIF / FOB DESTINATION ESTIMATOR
+                  {selectedVehicle.tags?.includes("SBT TOTAL PRICE")
+                    ? "SBT SOURCE TOTAL PRICE"
+                    : "LANDED CIF / FOB DESTINATION ESTIMATOR"}
                 </label>
                 <select
                   value={port}
@@ -296,9 +299,18 @@ export function VehicleModal() {
                   ))}
                 </select>
                 <div className="flex items-baseline justify-between mt-3 gap-2">
-                  <span className="text-[10px] tracking-[0.12em] text-zinc-400">EST. TOTAL (VEHICLE + FREIGHT)</span>
+                  <span className="text-[10px] tracking-[0.12em] text-zinc-400">
+                    {selectedVehicle.tags?.includes("SBT TOTAL PRICE")
+                      ? "SOURCE TOTAL PRICE"
+                      : "EST. TOTAL (VEHICLE + FREIGHT)"}
+                  </span>
                   <span className="font-display text-xl sm:text-2xl font-bold shrink-0">
-                    {selectedVehicle.fobUsd > 0 ? formatPrice(selectedVehicle.fobUsd + freight) : "ASK FOR QUOTE"}
+                    {selectedVehicle.fobUsd > 0
+                      ? formatPrice(
+                          selectedVehicle.fobUsd +
+                            (selectedVehicle.tags?.includes("SBT TOTAL PRICE") ? 0 : freight)
+                        )
+                      : "ASK FOR QUOTE"}
                   </span>
                 </div>
               </div>

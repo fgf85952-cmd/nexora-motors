@@ -56,7 +56,7 @@ interface DbCarRow {
   import_status: string | null;
   auction_house: string | null;
   lot_number: string | null;
-  auction_grade: string | null;
+  auction_grade: "5" | "4.5" | "4" | "N/A" | null;
   seo_title: string | null;
   meta_description: string | null;
   slug: string | null;
@@ -66,9 +66,12 @@ interface DbCarRow {
 }
 
 export function dbRowToVehicle(row: DbCarRow): Vehicle {
-  const gradeRaw = row.auction_grade === "5" || row.auction_grade === "4" ? row.auction_grade : "4.5";
+  const gradeRaw =
+    row.auction_grade === "5" || row.auction_grade === "4" || row.auction_grade === "N/A"
+      ? row.auction_grade
+      : "4.5";
   const gallery = Array.isArray(row.media_gallery) ? row.media_gallery : [];
-  const mainImg = row.thumbnail_url || gallery[0]?.url || "/images/hero-supra.jpg";
+  const mainImg = row.thumbnail_url || gallery[0]?.url || "";
   return {
     id: row.id,
     brand: row.brand || "Toyota",
@@ -231,6 +234,29 @@ export async function upsertCarInSupabase(vehicle: Vehicle): Promise<{ ok: boole
   } catch (err) {
     return { ok: false, error: String(err) };
   }
+}
+
+export async function bulkUpsertCarsInSupabase(
+  vehicles: Vehicle[],
+  onProgress?: (completed: number, total: number) => void
+): Promise<{ ok: boolean; completed: number; error?: string }> {
+  const batchSize = 50;
+
+  for (let start = 0; start < vehicles.length; start += batchSize) {
+    const batch = vehicles.slice(start, start + batchSize).map(vehicleToDbRow);
+    try {
+      const { error } = await supabase.from("cars").upsert(batch, { onConflict: "id" });
+      if (error) {
+        return { ok: false, completed: start, error: error.message };
+      }
+    } catch (err) {
+      return { ok: false, completed: start, error: String(err) };
+    }
+
+    onProgress?.(Math.min(start + batchSize, vehicles.length), vehicles.length);
+  }
+
+  return { ok: true, completed: vehicles.length };
 }
 
 export async function deleteCarFromSupabase(id: string): Promise<{ ok: boolean; error?: string }> {

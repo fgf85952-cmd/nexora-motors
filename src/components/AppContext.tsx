@@ -23,6 +23,7 @@ import {
   fetchGreatestHitsSetting,
   fetchModelImagesSetting,
   isAdminUser,
+  bulkUpsertCarsInSupabase,
   saveContactWhatsappSetting,
   saveGreatestHitsSetting,
   saveModelImagesSetting,
@@ -45,6 +46,10 @@ interface AppContextValue {
   supabaseSchemaReady: boolean | null;
   supabaseLastSyncError: string | null;
   refreshVehiclesFromDb: () => Promise<void>;
+  bulkImportVehicles: (
+    vehicles: Vehicle[],
+    onProgress?: (completed: number, total: number) => void
+  ) => Promise<void>;
   addVehicle: (v: Omit<Vehicle, "id">) => Promise<Vehicle>;
   saveFullVehicle: (v: Vehicle) => Promise<void>;
   updateVehicleStatus: (id: string, status: string, fobUsd?: number) => Promise<void>;
@@ -253,6 +258,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       persistLocalVehicles([...res.vehicles, ...seededRemainder]);
     }
   }, [persistLocalVehicles]);
+
+  const bulkImportVehicles = useCallback(
+    async (vehiclesToImport: Vehicle[], onProgress?: (completed: number, total: number) => void) => {
+      const result = await bulkUpsertCarsInSupabase(vehiclesToImport, onProgress);
+      if (!result.ok) {
+        const message = `Import stopped after ${result.completed} of ${vehiclesToImport.length} listings: ${result.error || "Supabase error."}`;
+        setSupabaseLastSyncError(message);
+        throw new Error(message);
+      }
+
+      setSupabaseLastSyncError(null);
+      setSupabaseSchemaReady(true);
+      setAllVehicles((current) => {
+        const importedIds = new Set(vehiclesToImport.map((vehicle) => vehicle.id));
+        return [...vehiclesToImport, ...current.filter((vehicle) => !importedIds.has(vehicle.id))];
+      });
+      showToast(`${result.completed.toLocaleString()} listings published to Supabase inventory.`);
+    },
+    [showToast]
+  );
 
   useEffect(() => {
     try {
@@ -856,6 +881,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         supabaseSchemaReady,
         supabaseLastSyncError,
         refreshVehiclesFromDb,
+        bulkImportVehicles,
         addVehicle,
         saveFullVehicle,
         updateVehicleStatus,

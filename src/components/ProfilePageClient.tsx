@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { PORT_FREIGHT_USD } from "@/data/nexoraData";
 import { getCarDetailHref } from "@/data/makerModelsData";
+import { getVehiclePriceCaption } from "@/lib/inventoryCsv";
 import { useApp } from "./AppContext";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
@@ -510,9 +511,11 @@ export function ProfilePageClient() {
                             </div>
                             <div className="pt-3 border-t border-zinc-200 dark:border-white/10 flex items-center justify-between gap-2">
                               <div>
-                                <p className="text-[9px] tracking-[0.18em] text-zinc-500 uppercase">FOB JAPAN</p>
+                                <p className="text-[9px] tracking-[0.18em] text-zinc-500 uppercase">
+                                  {getVehiclePriceCaption(v)}
+                                </p>
                                 <p className="font-display text-xl font-semibold text-[#DA291C]">
-                                  {formatPrice(v.fobUsd)}
+                                  {v.fobUsd > 0 ? formatPrice(v.fobUsd) : "ASK FOR QUOTE"}
                                 </p>
                               </div>
                               <div className="flex items-center gap-2">

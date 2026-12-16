@@ -1374,6 +1374,7 @@ export function CarUploadWizard({
                 <option value="5">Grade 5A</option>
                 <option value="4.5">Grade 4.5</option>
                 <option value="4">Grade 4.0</option>
+                <option value="N/A">Not provided</option>
               </select>
             </div>
 

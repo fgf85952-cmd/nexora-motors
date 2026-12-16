@@ -3,6 +3,7 @@ import { expandIsuzuRecord, firstIsuzuModelPhoto, getIsuzuPrimaryImage, ISUZU_CS
 import { expandJaguarRecord, firstJaguarModelPhoto, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "./jaguarCatalogData";
 import { expandJeepRecord, firstJeepModelPhoto, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "./jeepCatalogData";
 import { expandLexusRecord, firstLexusModelPhoto, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "./lexusCatalogData";
+import { expandToyotaRecord, firstToyotaModelPhoto, getToyotaPrimaryImage, TOYOTA_CSV_RECORDS } from "./toyotaCatalogData";
 
 export type BodyStyleTag =
   | "SUV / 4x4"
@@ -29,11 +30,11 @@ export interface MakerModelEntry {
 
 export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
   Toyota: [
-    { name: "4RUNNER", lotsCount: "18", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "GRN285", engineSample: "4.0L V6 DOHC", transmissionSample: "5-Speed Auto", driveSample: "4WD", baseFobUsd: 29400, image: "" },
-    { name: "86", lotsCount: "1,115", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "ZN6", engineSample: "2.0L Boxer FA20", transmissionSample: "6-Speed Manual", driveSample: "RWD", baseFobUsd: 16800, image: "" },
+    { name: "4RUNNER", lotsCount: "18", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "GRN285", engineSample: "4.0L V6 DOHC", transmissionSample: "5-Speed Auto", driveSample: "4WD", baseFobUsd: 16700, image: firstToyotaModelPhoto("4RUNNER") },
+    { name: "86", lotsCount: "696", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "ZN6", engineSample: "2.0L Boxer FA20", transmissionSample: "6-Speed Manual", driveSample: "RWD", baseFobUsd: 4220, image: firstToyotaModelPhoto("86") },
     { name: "ALLION", lotsCount: "940", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "ZRT260 / NZT260", engineSample: "1.5L / 1.8L Valvematic", transmissionSample: "Super CVT-i", driveSample: "FWD / 4WD", baseFobUsd: 8900, image: "" },
-    { name: "ALPHARD", lotsCount: "3,879", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "AGH30W", engineSample: "2.5L 2AR-FE Executive", transmissionSample: "CVT-i", driveSample: "2WD / 4WD", baseFobUsd: 31200, image: "" },
-    { name: "ALPHARD HYBRID", lotsCount: "1,657", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "AYH30W", engineSample: "2.5L E-Four Hybrid", transmissionSample: "e-CVT", driveSample: "E-Four AWD", baseFobUsd: 34500, image: "" },
+    { name: "ALPHARD", lotsCount: "3,883", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "AGH30W / ANH20W", engineSample: "2.4L / 2.5L / 3.5L V6", transmissionSample: "AT / CVT-i", driveSample: "2WD / 4WD", baseFobUsd: 2000, image: firstToyotaModelPhoto("ALPHARD") },
+    { name: "ALPHARD HYBRID", lotsCount: "46", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "AYH30W / ATH20W", engineSample: "2.5L E-Four Hybrid", transmissionSample: "e-CVT", driveSample: "E-Four AWD", baseFobUsd: 15850, image: firstToyotaModelPhoto("ALPHARD HYBRID") },
     { name: "ALTEZZA", lotsCount: "145", bodyType: "JDM SPORTS", bodyStyle: "Sedan", chassisPrefix: "SXE10", engineSample: "2.0L 3S-GE BEAMS", transmissionSample: "6-Speed Manual", driveSample: "RWD", baseFobUsd: 11900, image: "" },
     { name: "AQUA", lotsCount: "3,910", bodyType: "LUXURY SEDANS", bodyStyle: "Hybrid", chassisPrefix: "NHP10 / MXPK11", engineSample: "1.5L THS-II Hybrid", transmissionSample: "e-CVT", driveSample: "FWD / E-Four", baseFobUsd: 7800, image: "" },
     { name: "ARISTO", lotsCount: "88", bodyType: "JDM SPORTS", bodyStyle: "Sedan", chassisPrefix: "JZS161", engineSample: "3.0L 2JZ-GTE Twin-Turbo", transmissionSample: "4-Speed Auto", driveSample: "RWD", baseFobUsd: 18500, image: "" },
@@ -67,7 +68,7 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "ESTIMA", lotsCount: "1,120", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "ACR50W / AHR20W", engineSample: "2.4L 2AZ-FE / E-Four Hybrid", transmissionSample: "Super CVT-i", driveSample: "FWD / 4WD", baseFobUsd: 13200, image: "" },
     { name: "FJ CRUISER", lotsCount: "388", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "GSJ15W", engineSample: "4.0L V6 Dual VVT-i", transmissionSample: "5-Speed Auto", driveSample: "4WD", baseFobUsd: 25600, image: "" },
     { name: "FORTUNER", lotsCount: "2,107", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "GUN156", engineSample: "2.8L D-4D Turbo Diesel", transmissionSample: "6-Speed Auto", driveSample: "4WD", baseFobUsd: 31500, image: "" },
-    { name: "GR 86", lotsCount: "230", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "ZN8", engineSample: "2.4L Boxer FA24", transmissionSample: "6-Speed Manual", driveSample: "RWD", baseFobUsd: 26400, image: "" },
+    { name: "GR 86", lotsCount: "433", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "ZN8", engineSample: "2.4L Boxer FA24", transmissionSample: "6-Speed Manual", driveSample: "RWD", baseFobUsd: 15548, image: firstToyotaModelPhoto("GR 86") },
     { name: "GR COROLLA", lotsCount: "48", bodyType: "JDM SPORTS", bodyStyle: "Hatchback", chassisPrefix: "GZEA14H", engineSample: "1.6L G16E-GTS 304PS", transmissionSample: "6-Speed iMT", driveSample: "GR-FOUR AWD", baseFobUsd: 39800, image: "" },
     { name: "GR YARIS", lotsCount: "130", bodyType: "JDM SPORTS", bodyStyle: "Hatchback", chassisPrefix: "GXPA16", engineSample: "1.6L G16E-GTS Turbo", transmissionSample: "6-Speed iMT", driveSample: "GR-FOUR AWD", baseFobUsd: 31800, image: "" },
     { name: "GRANACE", lotsCount: "140", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "GDH303W", engineSample: "2.8L 1GD-FTV Premium", transmissionSample: "6-Speed Auto", driveSample: "RWD", baseFobUsd: 36900, image: "" },
@@ -499,6 +500,13 @@ const CSV_CATALOG_ADAPTERS: Record<string, CsvCatalogAdapter> = {
     getPrimary: getIsuzuPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstIsuzuModelPhoto,
     expand: expandIsuzuRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  toyota: {
+    brandName: "Toyota",
+    records: TOYOTA_CSV_RECORDS,
+    getPrimary: getToyotaPrimaryImage as (rec: never) => string,
+    firstModelPhoto: firstToyotaModelPhoto,
+    expand: expandToyotaRecord as (rec: never, imageOverride?: string) => Vehicle
   }
 };
 
@@ -599,7 +607,7 @@ export function findVehicleById(
   );
   if (direct) return direct;
 
-  // 2. Imported Jaguar, Jeep, Lexus & Isuzu CSV pools
+  // 2. Imported Jaguar, Jeep, Lexus, Isuzu & Toyota CSV pools
   for (const [brandKey, adapter] of Object.entries(CSV_CATALOG_ADAPTERS)) {
     const match = adapter.records.find(
       (r) => `${brandKey}-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target

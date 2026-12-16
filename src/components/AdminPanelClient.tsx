@@ -38,6 +38,7 @@ import { CarUploadWizard } from "./admin/CarUploadWizard";
 import { DispatchesEditor } from "./admin/DispatchesEditor";
 import { GreatestHitsEditor } from "./admin/GreatestHitsEditor";
 import { BrandsCatalogEditor } from "./admin/BrandsCatalogEditor";
+import { InventoryCsvImporter } from "./admin/InventoryCsvImporter";
 
 type AdminTab = "inventory" | "dispatches" | "greatest_hits" | "orders" | "shipment" | "brands" | "contact";
 
@@ -463,6 +464,8 @@ export function AdminPanelClient() {
                     />
                   )}
 
+                  {!wizardOpen && <InventoryCsvImporter />}
+
                   {/* Recently Uploaded Cars Quick Strip */}
                   {!wizardOpen && recentUploads.length > 0 && (
                     <div className="border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0B0B0B] p-4 sm:p-5 space-y-3">
@@ -479,7 +482,7 @@ export function AdminPanelClient() {
                             <div className="min-w-0 flex-1">
                               <p className="text-[10px] font-bold uppercase truncate">{v.title}</p>
                               <p className="text-[10px] text-zinc-500">
-                                {v.year} &bull; {formatPrice(v.fobUsd)}
+                                {v.year} &bull; {v.fobUsd > 0 ? formatPrice(v.fobUsd) : "ASK FOR QUOTE"}
                               </p>
                               <span className="text-[9px] font-bold text-[#DA291C] uppercase">
                                 {v.publishStatus === "draft" ? "DRAFT" : v.status}
@@ -616,7 +619,9 @@ export function AdminPanelClient() {
                                 </h3>
                                 <p className="text-xs text-zinc-500">
                                   {v.stockId || v.lotNumber} &bull; {v.mileageKm.toLocaleString()} km &bull;{" "}
-                                  <strong className="text-zinc-900 dark:text-white">{formatPrice(v.fobUsd)}</strong>
+                                  <strong className="text-zinc-900 dark:text-white">
+                                    {v.fobUsd > 0 ? formatPrice(v.fobUsd) : "ASK FOR QUOTE"}
+                                  </strong>
                                   {v.mediaGallery && v.mediaGallery.length > 0 && ` • ${v.mediaGallery.length} photos`}
                                   {v.videoUrl && " • Video attached"}
                                 </p>
