@@ -71,7 +71,7 @@ export function BrandsCatalogEditor({
     [filteredModels, safeModelPage]
   );
 
-  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756), Toyota (9,905) & Honda (1,154) CSV pools
+  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756), Toyota (9,905) & Honda (1,197) CSV pools
   const csvPool = useMemo(() => {
     const pools: Record<
       string,
@@ -274,7 +274,7 @@ export function BrandsCatalogEditor({
                         : b.id === "Toyota"
                           ? `${mCount} MOD • 9,905 CSV`
                           : b.id === "Honda"
-                            ? `${mCount} MOD • 1,154 CSV`
+                            ? `${mCount} MOD • 1,197 CSV`
                             : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
                 )
               </button>
