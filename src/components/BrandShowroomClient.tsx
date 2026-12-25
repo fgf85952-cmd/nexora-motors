@@ -366,7 +366,7 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                 {fanCurrent.chassisPrefix} &bull; {fanCurrent.engineSample}
               </span>
               <span className="text-[#DA291C] font-bold">
-                From {formatPrice(fanCurrent.baseFobUsd * 0.74)} FOB
+                {fanCurrent.baseFobUsd > 0 ? `From ${formatPrice(fanCurrent.baseFobUsd * 0.74)} FOB` : "ASK FOR QUOTE"}
               </span>
             </div>
 
@@ -550,7 +550,9 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                         <span className="text-[10px] text-zinc-400 block mt-0.5">{model.chassisPrefix}</span>
                       </div>
                       <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[10px] font-semibold">
-                        <span className="text-zinc-400">From {formatPrice(model.baseFobUsd * 0.74)}</span>
+                        <span className="text-zinc-400">
+                          {model.baseFobUsd > 0 ? `From ${formatPrice(model.baseFobUsd * 0.74)}` : "ASK FOR QUOTE"}
+                        </span>
                         <span className="inline-flex items-center gap-0.5 text-[#DA291C] uppercase tracking-wider">
                           CARS <ChevronRight className="w-3.5 h-3.5" />
                         </span>
