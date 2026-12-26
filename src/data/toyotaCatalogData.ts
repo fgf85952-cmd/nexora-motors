@@ -73,27 +73,29 @@ export function bodyStyleForToyotaModel(model: ToyotaCsvModel): BodyStyleTag {
 }
 
 function buildToyotaPhotoUrl(rec: CompactToyotaRecord, file: string): string {
-  if (rec.pt === "c") {
+  if (rec.pt === "c" || (!rec.pt && !rec.s.startsWith("D"))) {
     const suffix = rec.v ? `?v=${rec.v}&imwidth=640` : "";
     return `${SBT_CAR_PHOTO_BASE}/${rec.s}/normal/${file}${suffix}`;
   }
-  const ver = rec.v || "20261215";
+  const ver = rec.v || "20261227";
   return `${SBT_DEALER_PHOTO_BASE}/${rec.s}/${file}?v=${ver}&imwidth=640`;
 }
 
 export function getToyotaImageUrls(rec: CompactToyotaRecord): string[] {
-  if (!rec.i || rec.i.length === 0) return [];
-  return rec.i.map((file) => buildToyotaPhotoUrl(rec, file));
+  const files = rec.i && rec.i.length > 0 ? rec.i : ["f.jpg"];
+  return files.map((file) => buildToyotaPhotoUrl(rec, file));
 }
 
 export function getToyotaPrimaryImage(rec: CompactToyotaRecord): string {
-  if (!rec.i || rec.i.length === 0) return "";
-  return buildToyotaPhotoUrl(rec, rec.i[0]);
+  const file = rec.i && rec.i.length > 0 ? rec.i[0] : "f.jpg";
+  return buildToyotaPhotoUrl(rec, file);
 }
 
 export function firstToyotaModelPhoto(modelName: string): string {
   const upper = modelName.trim().toUpperCase();
-  const hit = TOYOTA_CSV_RECORDS.find((r) => r.m === upper && r.i && r.i.length > 0);
+  const hit =
+    TOYOTA_CSV_RECORDS.find((r) => r.m === upper && r.i && r.i.length > 0) ||
+    TOYOTA_CSV_RECORDS.find((r) => r.m === upper);
   return hit ? getToyotaPrimaryImage(hit) : "";
 }
 

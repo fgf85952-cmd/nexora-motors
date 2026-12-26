@@ -111,13 +111,19 @@ export function createAsyncSbtCatalog(cfg: AsyncSbtCatalogConfig) {
   let pending: Promise<boolean> | null = null;
 
   const getPrimaryImage = (rec: CompactSbtRecord): string => {
-    if (!rec.i || rec.i.length === 0) return "";
-    return buildPhotoUrl(rec, rec.i[0]);
+    const file = rec.i && rec.i.length > 0 ? rec.i[0] : "f.jpg";
+    const resolvedRec = rec.pt
+      ? rec
+      : { ...rec, pt: (rec.s.startsWith("D") ? "d" : "c") as "c" | "d" };
+    return buildPhotoUrl(resolvedRec, file);
   };
 
   const getImageUrls = (rec: CompactSbtRecord): string[] => {
-    if (!rec.i || rec.i.length === 0) return [];
-    return rec.i.map((file) => buildPhotoUrl(rec, file));
+    const files = rec.i && rec.i.length > 0 ? rec.i : ["f.jpg"];
+    const resolvedRec = rec.pt
+      ? rec
+      : { ...rec, pt: (rec.s.startsWith("D") ? "d" : "c") as "c" | "d" };
+    return files.map((file) => buildPhotoUrl(resolvedRec, file));
   };
 
   const ensureLoaded = async (): Promise<boolean> => {

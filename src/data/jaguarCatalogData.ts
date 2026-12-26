@@ -45,19 +45,29 @@ export function bodyStyleForJaguarModel(model: string): BodyStyleTag {
   return "Sedan";
 }
 
+function buildJaguarPhotoUrl(rec: CompactJaguarRecord, file: string): string {
+  if (!rec.s.startsWith("D")) {
+    return `https://img.sbtjapan.com/img/carphoto/${rec.s}/normal/${file}`;
+  }
+  const ver = rec.v || 20261227;
+  return `${SBT_PHOTO_BASE}/${rec.s}/${file}?v=${ver}&imwidth=640`;
+}
+
 export function getJaguarImageUrls(rec: CompactJaguarRecord): string[] {
-  if (!rec.i || rec.i.length === 0 || !rec.v) return [];
-  return rec.i.map((file) => `${SBT_PHOTO_BASE}/${rec.s}/${file}?v=${rec.v}&imwidth=640`);
+  const files = rec.i && rec.i.length > 0 ? rec.i : ["f.jpg"];
+  return files.map((file) => buildJaguarPhotoUrl(rec, file));
 }
 
 export function getJaguarPrimaryImage(rec: CompactJaguarRecord): string {
-  if (!rec.i || rec.i.length === 0 || !rec.v) return "";
-  return `${SBT_PHOTO_BASE}/${rec.s}/${rec.i[0]}?v=${rec.v}&imwidth=640`;
+  const file = rec.i && rec.i.length > 0 ? rec.i[0] : "f.jpg";
+  return buildJaguarPhotoUrl(rec, file);
 }
 
 export function firstJaguarModelPhoto(modelName: string): string {
   const upper = modelName.trim().toUpperCase();
-  const hit = JAGUAR_CSV_RECORDS.find((r) => r.m === upper && r.i && r.i.length > 0 && r.v);
+  const hit =
+    JAGUAR_CSV_RECORDS.find((r) => r.m === upper && r.i && r.i.length > 0 && r.v) ||
+    JAGUAR_CSV_RECORDS.find((r) => r.m === upper);
   return hit ? getJaguarPrimaryImage(hit) : "";
 }
 

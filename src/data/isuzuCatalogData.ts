@@ -60,19 +60,29 @@ export function bodyStyleForIsuzuModel(model: string): BodyStyleTag {
   return "SUV / 4x4";
 }
 
+function buildIsuzuPhotoUrl(rec: CompactIsuzuRecord, file: string): string {
+  if (!rec.s.startsWith("D")) {
+    return `https://img.sbtjapan.com/img/carphoto/${rec.s}/normal/${file}`;
+  }
+  const ver = rec.v || 20261227;
+  return `${SBT_PHOTO_BASE}/${rec.s}/${file}?v=${ver}&imwidth=640`;
+}
+
 export function getIsuzuImageUrls(rec: CompactIsuzuRecord): string[] {
-  if (!rec.i || rec.i.length === 0 || !rec.v) return [];
-  return rec.i.map((file) => `${SBT_PHOTO_BASE}/${rec.s}/${file}?v=${rec.v}&imwidth=640`);
+  const files = rec.i && rec.i.length > 0 ? rec.i : ["f.jpg"];
+  return files.map((file) => buildIsuzuPhotoUrl(rec, file));
 }
 
 export function getIsuzuPrimaryImage(rec: CompactIsuzuRecord): string {
-  if (!rec.i || rec.i.length === 0 || !rec.v) return "";
-  return `${SBT_PHOTO_BASE}/${rec.s}/${rec.i[0]}?v=${rec.v}&imwidth=640`;
+  const file = rec.i && rec.i.length > 0 ? rec.i[0] : "f.jpg";
+  return buildIsuzuPhotoUrl(rec, file);
 }
 
 export function firstIsuzuModelPhoto(modelName: string): string {
   const upper = modelName.trim().toUpperCase();
-  const hit = ISUZU_CSV_RECORDS.find((r) => r.m === upper && r.i && r.i.length > 0 && r.v);
+  const hit =
+    ISUZU_CSV_RECORDS.find((r) => r.m === upper && r.i && r.i.length > 0 && r.v) ||
+    ISUZU_CSV_RECORDS.find((r) => r.m === upper);
   return hit ? getIsuzuPrimaryImage(hit) : "";
 }
 
