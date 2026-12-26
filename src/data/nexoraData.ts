@@ -420,7 +420,7 @@ export const DEFAULT_DISPATCHES: NewsDispatchItem[] = [
 const GREATEST_HIT_VEHICLE_IDS = [
   "lexus-dbq4648",
   "lexus-dbj4959",
-  "jaguar-ddn4485",
+  "jaguar-dcw4665",
   "jeep-deb7848",
   "lexus-dar6857",
   "jeep-dbq8367",
