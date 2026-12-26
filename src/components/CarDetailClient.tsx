@@ -95,7 +95,8 @@ export function CarDetailClient() {
     return vehicles[0] || allVehicles[0] || null;
   }, [idParam, allVehicles, vehicles, modelImages, csvRev, csvLoading]);
 
-  const gallery = useCarGallery(vehicle);
+  const rawGallery = useCarGallery(vehicle);
+  const [failedGalleryUrls, setFailedGalleryUrls] = useState<Record<string, boolean>>({});
 
   const [photoIdx, setPhotoIdx] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
@@ -104,7 +105,19 @@ export function CarDetailClient() {
   useEffect(() => {
     setPhotoIdx(0);
     setShowVideo(false);
+    setFailedGalleryUrls({});
   }, [vehicle?.id]);
+
+  const gallery = useMemo(() => {
+    if (rawGallery.length <= 1) return rawGallery;
+    const healthy = rawGallery.filter((item) => !failedGalleryUrls[item.url]);
+    return healthy.length > 0 ? healthy : [rawGallery[0]];
+  }, [rawGallery, failedGalleryUrls]);
+
+  const markGalleryUrlFailed = React.useCallback((url?: string) => {
+    if (!url) return;
+    setFailedGalleryUrls((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
+  }, []);
 
   const relatedCars = useMemo<Vehicle[]>(() => {
     if (!vehicle) return [];
@@ -288,6 +301,9 @@ export function CarDetailClient() {
                       src={activeMedia?.url || vehicle.image}
                       alt={activeMedia?.alt || `${vehicle.year} ${vehicle.title}`}
                       className="w-full h-full object-cover"
+                      onAllFailed={
+                        gallery.length > 1 && activeMedia?.url ? () => markGalleryUrlFailed(activeMedia.url) : undefined
+                      }
                     />
                   )}
 
@@ -358,6 +374,7 @@ export function CarDetailClient() {
                             alt={item.alt || item.slot}
                             compact
                             className="w-full h-full object-cover"
+                            onAllFailed={gallery.length > 1 ? () => markGalleryUrlFailed(item.url) : undefined}
                           />
                           <span className="absolute inset-x-0 bottom-0 bg-black/75 text-[8px] font-bold uppercase text-white text-center py-0.5 truncate px-1">
                             {item.slot}

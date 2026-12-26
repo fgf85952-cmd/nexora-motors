@@ -26,14 +26,27 @@ export function VehicleModal() {
   const [activePhotoUrl, setActivePhotoUrl] = useState<string>("");
   const [showVideo, setShowVideo] = useState(false);
 
-  const gallery = useCarGallery(selectedVehicle);
+  const rawGallery = useCarGallery(selectedVehicle);
+  const [failedGalleryUrls, setFailedGalleryUrls] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (selectedVehicle) {
       setActivePhotoUrl(selectedVehicle.image);
       setShowVideo(false);
+      setFailedGalleryUrls({});
     }
   }, [selectedVehicle]);
+
+  const gallery = useMemo(() => {
+    if (rawGallery.length <= 1) return rawGallery;
+    const healthy = rawGallery.filter((item) => !failedGalleryUrls[item.url]);
+    return healthy.length > 0 ? healthy : [rawGallery[0]];
+  }, [rawGallery, failedGalleryUrls]);
+
+  const markGalleryUrlFailed = React.useCallback((url?: string) => {
+    if (!url) return;
+    setFailedGalleryUrls((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -97,9 +110,16 @@ export function VehicleModal() {
                 ) : (
                   <div className="w-full aspect-[16/10] bg-zinc-950 overflow-hidden">
                     <CarPhotoFrame
-                      src={activePhotoUrl || selectedVehicle.image}
+                      src={
+                        gallery.some((g) => g.url === activePhotoUrl)
+                          ? activePhotoUrl
+                          : gallery[0]?.url || selectedVehicle.image
+                      }
                       alt={selectedVehicle.imageAlt || `${selectedVehicle.year} ${selectedVehicle.title}`}
                       className="w-full h-full object-cover"
+                      onAllFailed={
+                        gallery.length > 1 ? () => markGalleryUrlFailed(activePhotoUrl || selectedVehicle.image) : undefined
+                      }
                     />
                   </div>
                 )}
@@ -133,7 +153,13 @@ export function VehicleModal() {
                           active ? "border-[#DA291C] ring-1 ring-[#DA291C]" : "border-white/15 opacity-70 hover:opacity-100"
                         }`}
                       >
-                        <CarPhotoFrame src={item.url} alt={item.alt || item.slot} compact className="w-full h-full object-cover" />
+                        <CarPhotoFrame
+                          src={item.url}
+                          alt={item.alt || item.slot}
+                          compact
+                          className="w-full h-full object-cover"
+                          onAllFailed={gallery.length > 1 ? () => markGalleryUrlFailed(item.url) : undefined}
+                        />
                         <span className="absolute inset-x-0 bottom-0 bg-black/75 text-[8px] font-bold uppercase text-center py-0.5 truncate px-1">
                           {item.slot}
                         </span>

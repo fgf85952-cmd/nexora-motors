@@ -99,32 +99,37 @@ export function useCarGallery(vehicle: Vehicle | null): CarMediaItem[] {
   return useMemo<CarMediaItem[]>(() => {
     if (!vehicle) return [];
     const extraUrls = fetchedById[vehicle.id] || [];
-    if (extraUrls.length <= baseGallery.length) {
+    if (extraUrls.length === 0) {
       return baseGallery;
+    }
+
+    const baseByPath = new Map<string, CarMediaItem>();
+    for (const item of baseGallery) {
+      baseByPath.set(item.url.split("?")[0].toLowerCase(), item);
     }
 
     const seenPaths = new Set<string>();
     const merged: CarMediaItem[] = [];
 
-    for (const item of baseGallery) {
-      const p = item.url.split("?")[0].toLowerCase();
-      if (!seenPaths.has(p)) {
-        seenPaths.add(p);
-        merged.push(item);
-      }
-    }
-
     extraUrls.forEach((url, idx) => {
       const p = url.split("?")[0].toLowerCase();
       if (seenPaths.has(p)) return;
       seenPaths.add(p);
+      const existing = baseByPath.get(p);
       merged.push({
-        id: `${vehicle.id}-live-${idx}`,
+        id: existing?.id || `${vehicle.id}-live-${idx}`,
         url,
-        slot: classifySlot(url, merged.length),
-        alt: `${vehicle.year} ${vehicle.title}`
+        slot: existing?.slot || classifySlot(url, merged.length),
+        alt: existing?.alt || `${vehicle.year} ${vehicle.title}`
       });
     });
+
+    for (const item of baseGallery) {
+      const p = item.url.split("?")[0].toLowerCase();
+      if (seenPaths.has(p)) continue;
+      seenPaths.add(p);
+      merged.push(item);
+    }
 
     return merged;
   }, [vehicle, baseGallery, fetchedById]);

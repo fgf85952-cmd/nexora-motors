@@ -9,6 +9,7 @@ interface CarPhotoFrameProps {
   label?: string;
   className?: string;
   compact?: boolean;
+  onAllFailed?: () => void;
 }
 
 function getAlternateSbtUrl(url: string): string | null {
@@ -28,9 +29,11 @@ export function CarPhotoFrame({
   alt,
   label = "PHOTO PENDING • ADMIN UPLOAD",
   className = "w-full h-full object-cover",
-  compact = false
+  compact = false,
+  onAllFailed
 }: CarPhotoFrameProps) {
   const [failedUrls, setFailedUrls] = React.useState<Record<string, boolean>>({});
+  const notifiedRef = React.useRef<string>("");
   const trimmed = src?.trim() || "";
 
   let activeSrc = "";
@@ -44,6 +47,13 @@ export function CarPhotoFrame({
       }
     }
   }
+
+  React.useEffect(() => {
+    if (trimmed && !activeSrc && notifiedRef.current !== trimmed) {
+      notifiedRef.current = trimmed;
+      onAllFailed?.();
+    }
+  }, [trimmed, activeSrc, onAllFailed]);
 
   if (activeSrc) {
     return (

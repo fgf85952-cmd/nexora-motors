@@ -105,18 +105,18 @@ const HOMEPAGE_SHOWCASE_PICKS: {
 }[] = [
   { source: "lexus", stockId: "DBQ4648", featured: true },
   { source: "lexus", stockId: "DBJ4959", featured: true },
-  { source: "jaguar", stockId: "DDN4485", featured: true },
+  { source: "jaguar", stockId: "DCW4665", featured: true },
   { source: "jeep", stockId: "DEB7848", featured: true },
   { source: "lexus", stockId: "DAR6857", featured: true },
   { source: "jaguar", stockId: "DDC7623", featured: true },
   { source: "jeep", stockId: "DBQ8367" },
-  { source: "lexus", stockId: "DAX3862" },
+  { source: "lexus", stockId: "DAK9735" },
   { source: "lexus", stockId: "DAJ3498" },
   { source: "jaguar", stockId: "DAP4658" },
   { source: "lexus", stockId: "DCW7825" },
   { source: "lexus", stockId: "DAA8657" },
   { source: "jaguar", stockId: "DAF7828" },
-  { source: "jeep", stockId: "DAA7222" }
+  { source: "jeep", stockId: "DDH8899" }
 ];
 
 function buildShowcaseVehicles(): Vehicle[] {
