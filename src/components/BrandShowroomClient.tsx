@@ -22,8 +22,11 @@ import {
 import { BRANDS } from "@/data/nexoraData";
 import {
   type BodyStyleTag,
+  ensureCsvCatalogLoaded,
   getCarDetailHref,
   getCarsForSelectedModel,
+  isCsvCatalogAsyncBrand,
+  isCsvCatalogLoaded,
   MAKER_MODELS,
   type MakerModelEntry,
   modelImageKey
@@ -90,7 +93,29 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
   const [gradeFilter, setGradeFilter] = useState<string>("ALL");
   const [sortMode, setSortMode] = useState<SortMode>("newest");
   const [carPage, setCarPage] = useState(1);
+  const [csvRev, setCsvRev] = useState(0);
+  const [csvLoading, setCsvLoading] = useState(
+    () => isCsvCatalogAsyncBrand(activeBrand.id) && !isCsvCatalogLoaded(activeBrand.id)
+  );
   const resultsRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isCsvCatalogAsyncBrand(activeBrand.id) || isCsvCatalogLoaded(activeBrand.id)) {
+      setCsvLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setCsvLoading(true);
+    ensureCsvCatalogLoaded(activeBrand.id).finally(() => {
+      if (!cancelled) {
+        setCsvLoading(false);
+        setCsvRev((r) => r + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBrand.id]);
 
   useEffect(() => {
     setFanIndex(0);
@@ -163,7 +188,7 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
       if (sortMode === "mileage-asc") return a.mileageKm - b.mileageKm;
       return b.year - a.year;
     });
-  }, [selectedModel, activeBrand.name, vehicles, modelImages, gradeFilter, sortMode]);
+  }, [selectedModel, activeBrand.name, vehicles, modelImages, gradeFilter, sortMode, csvRev]);
 
   const totalCarPages = Math.max(1, Math.ceil(selectedModelCars.length / CAR_PAGE_SIZE));
   const safeCarPage = Math.min(carPage, totalCarPages);
@@ -626,7 +651,12 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
               </div>
 
               {/* Matching Cars Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {csvLoading && pagedModelCars.length === 0 ? (
+                <div className="border border-white/15 bg-[#0E0E10] p-10 text-center text-xs tracking-[0.2em] uppercase text-zinc-400">
+                  Loading {activeBrand.name} CSV export stock...
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {pagedModelCars.map((car) => {
                   const saved = isSavedInGarage(car.id);
                   const carHref = getCarDetailHref(car, selectedModel.name);
@@ -727,7 +757,8 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                     </article>
                   );
                 })}
-              </div>
+                </div>
+              )}
 
               {totalCarPages > 1 && (
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10 text-xs">

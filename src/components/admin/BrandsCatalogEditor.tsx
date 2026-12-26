@@ -1,16 +1,26 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
 import { expandHondaRecord, getHondaPrimaryImage, HONDA_CSV_RECORDS } from "@/data/hondaCatalogData";
+import { expandHyundaiRecord, getHyundaiPrimaryImage, getHyundaiRecords } from "@/data/hyundaiCatalogData";
 import { expandIsuzuRecord, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "@/data/isuzuCatalogData";
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
 import { expandJeepRecord, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "@/data/jeepCatalogData";
 import { expandLexusRecord, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "@/data/lexusCatalogData";
+import { expandMercedesRecord, getMercedesPrimaryImage, getMercedesRecords } from "@/data/mercedesCatalogData";
 import { expandToyotaRecord, getToyotaPrimaryImage, TOYOTA_CSV_RECORDS } from "@/data/toyotaCatalogData";
-import { MAKER_MODELS, modelImageKey, stockImageKey, type MakerModelEntry } from "@/data/makerModelsData";
+import {
+  ensureCsvCatalogLoaded,
+  isCsvCatalogAsyncBrand,
+  isCsvCatalogLoaded,
+  MAKER_MODELS,
+  modelImageKey,
+  stockImageKey,
+  type MakerModelEntry
+} from "@/data/makerModelsData";
 import { uploadCarMediaFile } from "@/lib/supabaseCars";
 import type { Vehicle } from "@/types";
 import { useApp } from "../AppContext";
@@ -38,6 +48,18 @@ export function BrandsCatalogEditor({
 
   const activeBrand = BRANDS.find((b) => b.id === selectedBrandId) || BRANDS[0];
   const models = useMemo(() => MAKER_MODELS[activeBrand.id] || [], [activeBrand.id]);
+  const [csvRev, setCsvRev] = useState(0);
+
+  useEffect(() => {
+    if (!isCsvCatalogAsyncBrand(activeBrand.id) || isCsvCatalogLoaded(activeBrand.id)) return;
+    let cancelled = false;
+    ensureCsvCatalogLoaded(activeBrand.id).finally(() => {
+      if (!cancelled) setCsvRev((r) => r + 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBrand.id]);
 
   const brandPublishedCounts = useMemo(() => {
     const map: Record<string, number> = {};
@@ -71,7 +93,7 @@ export function BrandsCatalogEditor({
     [filteredModels, safeModelPage]
   );
 
-  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756), Toyota (9,905) & Honda (2,536) CSV pools
+  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756), Toyota (9,905), Honda (2,536), Mercedes (11,789) & Hyundai (30,798) CSV pools
   const csvPool = useMemo(() => {
     const pools: Record<
       string,
@@ -117,6 +139,18 @@ export function BrandsCatalogEditor({
         getPrimary: getHondaPrimaryImage as (rec: never) => string,
         expand: expandHondaRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0
+      },
+      Hyundai: {
+        records: getHyundaiRecords(),
+        getPrimary: getHyundaiPrimaryImage as (rec: never) => string,
+        expand: expandHyundaiRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Mercedes: {
+        records: getMercedesRecords(),
+        getPrimary: getMercedesPrimaryImage as (rec: never) => string,
+        expand: expandMercedesRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
       }
     };
     const cfg = pools[activeBrand.id];
@@ -136,7 +170,7 @@ export function BrandsCatalogEditor({
         toVehicle: (img?: string) => cfg.expand(rec as never, img)
       };
     });
-  }, [activeBrand.id]);
+  }, [activeBrand.id, csvRev]);
 
   const filteredCsvCars = useMemo(() => {
     if (csvPool.length === 0) return [];
@@ -275,7 +309,11 @@ export function BrandsCatalogEditor({
                           ? `${mCount} MOD • 9,905 CSV`
                           : b.id === "Honda"
                             ? `${mCount} MOD • 2,536 CSV`
-                            : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
+                            : b.id === "Mercedes"
+                              ? `${mCount} MOD • 11,789 CSV`
+                              : b.id === "Hyundai"
+                                ? `${mCount} MOD • 30,798 CSV`
+                                : `${mCount} MOD${liveCount ? ` • ${liveCount}` : ""}`}
                 )
               </button>
             );

@@ -20,9 +20,11 @@ import {
 } from "lucide-react";
 import { BRANDS, PORT_FREIGHT_USD } from "@/data/nexoraData";
 import {
+  ensureCsvCatalogLoaded,
   findVehicleById,
   getCarDetailHref,
   getCarsForSelectedModel,
+  isCsvCatalogLoaded,
   MAKER_MODELS,
   modelImageKey
 } from "@/data/makerModelsData";
@@ -39,6 +41,34 @@ export function CarDetailClient() {
   const searchParams = useSearchParams();
   const idParam = searchParams.get("id") || "";
   const modelParam = searchParams.get("model") || "";
+  const asyncBrandKey = useMemo(() => {
+    const lower = idParam.trim().toLowerCase();
+    if (lower.startsWith("hyundai-")) return "hyundai";
+    if (lower.startsWith("mercedes-")) return "mercedes";
+    return "";
+  }, [idParam]);
+  const [csvRev, setCsvRev] = useState(0);
+  const [csvLoading, setCsvLoading] = useState(
+    () => Boolean(asyncBrandKey && !isCsvCatalogLoaded(asyncBrandKey))
+  );
+
+  useEffect(() => {
+    if (!asyncBrandKey || isCsvCatalogLoaded(asyncBrandKey)) {
+      setCsvLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setCsvLoading(true);
+    ensureCsvCatalogLoaded(asyncBrandKey).finally(() => {
+      if (!cancelled) {
+        setCsvLoading(false);
+        setCsvRev((r) => r + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [asyncBrandKey]);
 
   const {
     allVehicles,
@@ -59,8 +89,9 @@ export function CarDetailClient() {
       const hit = findVehicleById(idParam, allVehicles, modelImages);
       if (hit) return hit;
     }
+    if (csvLoading) return null;
     return vehicles[0] || allVehicles[0] || null;
-  }, [idParam, allVehicles, vehicles, modelImages]);
+  }, [idParam, allVehicles, vehicles, modelImages, csvRev, csvLoading]);
 
   const gallery = useMemo<CarMediaItem[]>(() => {
     if (!vehicle) return [];
@@ -107,7 +138,7 @@ export function CarDetailClient() {
     }
 
     return vehicles.filter((v) => v.id !== vehicle.id).slice(0, 6);
-  }, [vehicle, modelParam, vehicles, modelImages]);
+  }, [vehicle, modelParam, vehicles, modelImages, csvRev]);
 
   if (!vehicle) {
     return (
@@ -115,9 +146,13 @@ export function CarDetailClient() {
         <Navbar />
         <main className="min-h-screen pt-28 pb-20 px-5 bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white">
           <div className="max-w-2xl mx-auto border border-zinc-200 dark:border-white/15 bg-white dark:bg-[#0B0B0D] p-10 text-center space-y-4">
-            <h1 className="font-display text-3xl font-bold uppercase">VEHICLE NOT FOUND</h1>
+            <h1 className="font-display text-3xl font-bold uppercase">
+              {csvLoading ? "LOADING VEHICLE..." : "VEHICLE NOT FOUND"}
+            </h1>
             <p className="text-sm text-zinc-500">
-              This stock unit may have been sold or removed. Explore our live ready-export inventory below.
+              {csvLoading
+                ? "Fetching verified export inspection record..."
+                : "This stock unit may have been sold or removed. Explore our live ready-export inventory below."}
             </p>
             <Link
               href="/#collection"

@@ -1,9 +1,23 @@
 import type { Vehicle } from "@/types";
 import { expandHondaRecord, firstHondaModelPhoto, getHondaPrimaryImage, HONDA_CSV_RECORDS } from "./hondaCatalogData";
+import {
+  ensureHyundaiCatalogLoaded,
+  expandHyundaiRecord,
+  getHyundaiPrimaryImage,
+  getHyundaiRecords,
+  isHyundaiCatalogLoaded
+} from "./hyundaiCatalogData";
 import { expandIsuzuRecord, firstIsuzuModelPhoto, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "./isuzuCatalogData";
 import { expandJaguarRecord, firstJaguarModelPhoto, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "./jaguarCatalogData";
 import { expandJeepRecord, firstJeepModelPhoto, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "./jeepCatalogData";
 import { expandLexusRecord, firstLexusModelPhoto, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "./lexusCatalogData";
+import {
+  ensureMercedesCatalogLoaded,
+  expandMercedesRecord,
+  getMercedesPrimaryImage,
+  getMercedesRecords,
+  isMercedesCatalogLoaded
+} from "./mercedesCatalogData";
 import { expandToyotaRecord, firstToyotaModelPhoto, getToyotaPrimaryImage, TOYOTA_CSV_RECORDS } from "./toyotaCatalogData";
 
 export type BodyStyleTag =
@@ -346,18 +360,58 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "X5 xDrive35d M SPORT", lotsCount: "1,120", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "G05", engineSample: "3.0L Straight-6 Diesel", transmissionSample: "8-Speed Steptronic", driveSample: "xDrive AWD", baseFobUsd: 43800, image: "" }
   ],
   Mercedes: [
-    { name: "A180 / A200d AMG LINE", lotsCount: "1,140", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "W177", engineSample: "1.3L / 2.0L Clean Diesel", transmissionSample: "7G / 8G-DCT", driveSample: "FWD", baseFobUsd: 18900, image: "" },
-    { name: "A45 S AMG 4MATIC+", lotsCount: "310", bodyType: "JDM SPORTS", bodyStyle: "Hatchback", chassisPrefix: "W177", engineSample: "2.0L M139 Hand-Built", transmissionSample: "8G-DCT", driveSample: "4MATIC+", baseFobUsd: 41200, image: "" },
-    { name: "C200 AMG LINE RHD-JP", lotsCount: "2,480", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "W206 / W205", engineSample: "1.5L ISG Mild Hybrid", transmissionSample: "9G-TRONIC", driveSample: "RWD", baseFobUsd: 33400, image: "" },
-    { name: "CLA 200d SHOOTING BRAKE", lotsCount: "640", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "X118", engineSample: "2.0L Clean Diesel", transmissionSample: "8G-DCT", driveSample: "FWD", baseFobUsd: 24500, image: "" },
-    { name: "E220d / E300 AMG LINE", lotsCount: "980", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "W213", engineSample: "2.0L OM654 Diesel", transmissionSample: "9G-TRONIC", driveSample: "RWD", baseFobUsd: 28900, image: "" },
-    { name: "G63 AMG / G400d", lotsCount: "412", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "W463A", engineSample: "4.0L V8 Biturbo / 3.0L D", transmissionSample: "9G-TRONIC", driveSample: "4MATIC", baseFobUsd: 112000, image: "" },
-    { name: "GLA 200d 4MATIC", lotsCount: "890", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "H247", engineSample: "2.0L Diesel AMG Line", transmissionSample: "8G-DCT", driveSample: "4MATIC", baseFobUsd: 24900, image: "" },
-    { name: "GLB 200d AMG LINE", lotsCount: "720", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "X247", engineSample: "2.0L 7-Seater Diesel", transmissionSample: "8G-DCT", driveSample: "FWD / 4MATIC", baseFobUsd: 29400, image: "" },
-    { name: "GLC 220d 4MATIC COUPE", lotsCount: "1,120", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "X253 / C254", engineSample: "2.0L OM654 Diesel", transmissionSample: "9G-TRONIC", driveSample: "4MATIC", baseFobUsd: 34800, image: "" },
-    { name: "GLE 400d AMG LINE", lotsCount: "490", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "W167", engineSample: "2.9L Straight-6 Diesel", transmissionSample: "9G-TRONIC", driveSample: "4MATIC", baseFobUsd: 54200, image: "" },
-    { name: "S500 LONG AMG LINE", lotsCount: "640", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "W223", engineSample: "3.0L Inline-6 ISG", transmissionSample: "9G-TRONIC", driveSample: "4MATIC", baseFobUsd: 71500, image: "" },
-    { name: "V220d AVANTGARDE LONG", lotsCount: "520", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "W447", engineSample: "2.0L Clean Diesel 7-Seater", transmissionSample: "9G-TRONIC", driveSample: "RWD", baseFobUsd: 36900, image: "" }
+    {"name":"190 CLASS","lotsCount":"3","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"201028 / 201024","engineSample":"2,300cc / 2,000cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":5550,"image":"https://img.sbtjapan.com/dealercarphoto/DAS6939/f.jpg?v=20261226&imwidth=640"},
+    {"name":"A CLASS","lotsCount":"708","bodyType":"LUXURY SEDANS","bodyStyle":"Hatchback","chassisPrefix":"176042 / 169032 / 177051M","engineSample":"1,600cc / 1,700cc / 1,300cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":1040,"image":"https://img.sbtjapan.com/img/carphoto/AZ0840/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"A CLASS SEDAN","lotsCount":"32","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"177184 / 177147M / 177112","engineSample":"1,300cc / 1,990cc / 2,000cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":10450,"image":"https://img.sbtjapan.com/dealercarphoto/DAJ9689/f.jpg?v=20261226&imwidth=640"},
+    {"name":"ACTROS","lotsCount":"65","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"ACTROS","engineSample":"7,698cc / 10,677cc / 11,946cc","transmissionSample":"Automatic / Manual","driveSample":"6-2 / 4-2","baseFobUsd":11600,"image":"https://img.sbtjapan.com/dealercarphoto/DEG3253/f.jpg?v=20261226&imwidth=640"},
+    {"name":"AMG","lotsCount":"36","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"290661","engineSample":"2,999cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":32340,"image":"https://img.sbtjapan.com/dealercarphoto/DFL5925/f.jpg?v=20261226&imwidth=640"},
+    {"name":"AROCS","lotsCount":"24","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"AROCS","engineSample":"7,698cc / 10,677cc / 10,700cc","transmissionSample":"Automatic","driveSample":"6-2 / 4-2","baseFobUsd":17750,"image":"https://img.sbtjapan.com/dealercarphoto/DDZ8769/f.jpg?v=20261226&imwidth=640"},
+    {"name":"ATEGO","lotsCount":"38","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"ATEGO","engineSample":"5,132cc / 4,249cc / 6,374cc","transmissionSample":"Automatic / Manual","driveSample":"4-2 / 6-2","baseFobUsd":10020,"image":"https://img.sbtjapan.com/dealercarphoto/DEU3989/f.jpg?v=20261226&imwidth=640"},
+    {"name":"AXOR","lotsCount":"33","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"AXOR","engineSample":"6,374cc / 7,201cc / 11,967cc","transmissionSample":"Manual / Automatic","driveSample":"4-2 / 6-2","baseFobUsd":18840,"image":"https://img.sbtjapan.com/dealercarphoto/DFM4768/f.jpg?v=20261226&imwidth=640"},
+    {"name":"B CLASS","lotsCount":"225","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"246242 / 245232 / 247012","engineSample":"1,600cc / 1,700cc / 2,000cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":1560,"image":"https://img.sbtjapan.com/img/carphoto/AZ4980/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"C CLASS","lotsCount":"1,666","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"205040C / 205004 / 204041","engineSample":"1,600cc / 2,200cc / 1,800cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":1740,"image":"https://img.sbtjapan.com/img/carphoto/AZ2561/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"C CLASS STATIONWAGON","lotsCount":"144","bodyType":"LUXURY SEDANS","bodyStyle":"Hatchback","chassisPrefix":"206204C / 204248 / 205240C","engineSample":"2,000cc / 1,790cc / 1,600cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":2380,"image":"https://img.sbtjapan.com/dealercarphoto/DBC2733/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CL CLASS","lotsCount":"48","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"216373 / 216376 / 215375","engineSample":"1,500cc / 3,500cc / 1,600cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":6230,"image":"https://img.sbtjapan.com/dealercarphoto/DDX9782/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CLA CLASS","lotsCount":"569","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"117342 / 118312M / 118384M","engineSample":"1,600cc / 2,000cc / 1,595cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":3920,"image":"https://img.sbtjapan.com/img/carphoto/AW3103/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CLA CLASS SHOOTINGBRAKE","lotsCount":"89","bodyType":"LUXURY SEDANS","bodyStyle":"Hatchback","chassisPrefix":"118612M / 117942 / 118651M","engineSample":"2,000cc / 1,600cc / 1,500cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":4970,"image":"https://img.sbtjapan.com/dealercarphoto/DBC6487/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CLE CLASS","lotsCount":"58","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"236350C / 236450C","engineSample":"2,000cc / 1,999cc / 2,999cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":37680,"image":"https://img.sbtjapan.com/dealercarphoto/DAM8283/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CLK CLASS","lotsCount":"5","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"209377 / 208465 / 209456","engineSample":"6,300cc / 3,190cc / 3,500cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":4140,"image":"https://img.sbtjapan.com/dealercarphoto/DAH7296/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CLS CLASS","lotsCount":"464","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"257314 / 257361 / 218359","engineSample":"2,000cc / 1,993cc / 2,925cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":5080,"image":"https://img.sbtjapan.com/dealercarphoto/DDG4386/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CLS CLASS SHOOTINGBRAKE","lotsCount":"3","bodyType":"LUXURY SEDANS","bodyStyle":"Hatchback","chassisPrefix":"218901","engineSample":"2,200cc / 2,140cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":9270,"image":"https://img.sbtjapan.com/dealercarphoto/DAA9935/f.jpg?v=20261226&imwidth=640"},
+    {"name":"E CLASS","lotsCount":"2,511","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"212047C / 212056C / 214050C","engineSample":"1,790cc / 3,500cc / 1,991cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":1930,"image":"https://img.sbtjapan.com/img/carphoto/AX8894/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"E CLASS STATIONWAGON","lotsCount":"105","bodyType":"LUXURY SEDANS","bodyStyle":"Hatchback","chassisPrefix":"211222 / 213204C / 214204C","engineSample":"3,000cc / 2,000cc / 1,900cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":2650,"image":"https://img.sbtjapan.com/dealercarphoto/DDY5767/f.jpg?v=20261226&imwidth=640"},
+    {"name":"EQA CLASS","lotsCount":"10","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"243701C / 243701CN / 243702C","engineSample":"80cc / 111cc / 1,000cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":17400,"image":"https://img.sbtjapan.com/dealercarphoto/DFA2638/f.jpg?v=20261226&imwidth=640"},
+    {"name":"EQB CLASS","lotsCount":"3","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"243601C / 243602C","engineSample":"110cc / 0cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":20700,"image":"https://img.sbtjapan.com/dealercarphoto/DEL4349/f.jpg?v=20261226&imwidth=640"},
+    {"name":"EQC CLASS","lotsCount":"11","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"293890","engineSample":"1cc / 145cc / 10cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":13120,"image":"https://img.sbtjapan.com/dealercarphoto/DAN4864/f.jpg?v=20261226&imwidth=640"},
+    {"name":"EQE CLASS","lotsCount":"35","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"295121","engineSample":"135cc / 110cc / 1cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":25300,"image":"https://img.sbtjapan.com/dealercarphoto/DDZ4989/f.jpg?v=20261226&imwidth=640"},
+    {"name":"EQE SUV CLASS","lotsCount":"1","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"294612","engineSample":"0cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":25250,"image":"https://img.sbtjapan.com/dealercarphoto/DED8757/f.jpg?v=20261226&imwidth=640"},
+    {"name":"EQS CLASS","lotsCount":"18","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"297123","engineSample":"109cc / 135cc / 0cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":35770,"image":"https://img.sbtjapan.com/dealercarphoto/DDZ2498/f.jpg?v=20261226&imwidth=640"},
+    {"name":"G CLASS","lotsCount":"429","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"463348 / 465310C / 463350","engineSample":"3,000cc / 2,900cc / 4,000cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":6490,"image":"https://img.sbtjapan.com/dealercarphoto/DAT4476/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GELANDEWAGEN","lotsCount":"4","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"463228 / 460238","engineSample":"3,000cc / 2,300cc / 2,800cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":28550,"image":"https://img.sbtjapan.com/dealercarphoto/DBH5648/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GL CLASS","lotsCount":"22","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"166873 / 166824 / 166874","engineSample":"4,663cc / 4,700cc / 8cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":8350,"image":"https://img.sbtjapan.com/dealercarphoto/DFL6426/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GLA CLASS","lotsCount":"426","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"247713M / 247754M / 247784M","engineSample":"2,000cc / 1,300cc / 1,600cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":4270,"image":"https://img.sbtjapan.com/img/carphoto/AW9094/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GLB CLASS","lotsCount":"542","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"247647M / 247612M / 247613M","engineSample":"2,000cc / 1,900cc / 1,300cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":15140,"image":"https://img.sbtjapan.com/img/carphoto/AY5184/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GLC CLASS","lotsCount":"1,129","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"253915 / 254305 / 253315","engineSample":"2,000cc / 3,000cc / 2,200cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":8170,"image":"https://img.sbtjapan.com/img/carphoto/AX8852/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GLE","lotsCount":"359","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"166024","engineSample":"1,991cc / 1,950cc / 2,925cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":10730,"image":"https://img.sbtjapan.com/dealercarphoto/DCA9497/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GLE CLASS","lotsCount":"181","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"167159 / 167123 / 167119C","engineSample":"3,000cc / 1,900cc / 2,000cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":14470,"image":"https://img.sbtjapan.com/img/carphoto/AW6105/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GLK CLASS","lotsCount":"23","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"204988","engineSample":"3,000cc / 2,143cc / 2,000cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":6260,"image":"https://img.sbtjapan.com/dealercarphoto/DFM7843/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GLS CLASS","lotsCount":"133","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"166874 / 167923 / 167989","engineSample":"3,000cc / 4,663cc / 2,987cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":15240,"image":"https://img.sbtjapan.com/dealercarphoto/DFM7855/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GT CLASS","lotsCount":"34","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"192342C / 290659 / 192382C","engineSample":"2,000cc / 3,000cc / 4,000cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":35800,"image":"https://img.sbtjapan.com/dealercarphoto/DFK8827/f.jpg?v=20261226&imwidth=640"},
+    {"name":"M CLASS","lotsCount":"31","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"166024 / 166074 / 164186","engineSample":"3,000cc / 3,500cc / 600cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":3540,"image":"https://img.sbtjapan.com/img/carphoto/AX1124/normal/f.jpg?v=20261226&imwidth=640"},
+    {"name":"MEDIUM CLASS","lotsCount":"5","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"124090 / 124030 / 124036","engineSample":"3,000cc / 2,960cc / 2,300cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":11660,"image":"https://img.sbtjapan.com/dealercarphoto/DAR2237/f.jpg?v=20261226&imwidth=640"},
+    {"name":"OTHER","lotsCount":"2","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"OTHER","engineSample":"2,140cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":7150,"image":"https://img.sbtjapan.com/dealercarphoto/DFL2744/f.jpg?v=20261226&imwidth=640"},
+    {"name":"R CLASS","lotsCount":"5","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"251057","engineSample":"3,000cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":10120,"image":"https://img.sbtjapan.com/dealercarphoto/DAK5837/f.jpg?v=20261226&imwidth=640"},
+    {"name":"S CLASS","lotsCount":"1,249","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"222057 / 223063 / 223176","engineSample":"2,996cc / 3,500cc / 2,990cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":4470,"image":"https://img.sbtjapan.com/dealercarphoto/DAA2348/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SL CLASS","lotsCount":"58","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"231473 / 231457 / 231466","engineSample":"4,700cc / 2,996cc / 3,490cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":8310,"image":"https://img.sbtjapan.com/dealercarphoto/DBY5968/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SLC CLASS","lotsCount":"16","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"172431 / 172466 / 172434","engineSample":"1,600cc / 3,000cc / 2,000cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":13760,"image":"https://img.sbtjapan.com/dealercarphoto/DET4894/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SLK CLASS","lotsCount":"32","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"171458 / 172448 / 172434","engineSample":"1,790cc / 1,800cc / 3,000cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":2640,"image":"https://img.sbtjapan.com/dealercarphoto/DBL7334/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SLS AMG","lotsCount":"5","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"197377","engineSample":"6,200cc / 6,300cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":263070,"image":"https://img.sbtjapan.com/dealercarphoto/DFM3823/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SPRINTER","lotsCount":"28","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"SPRINTERMERCEDES","engineSample":"2,987cc / 3,000cc / 2,100cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":14360,"image":"https://img.sbtjapan.com/dealercarphoto/DCE9982/f.jpg?v=20261226&imwidth=640"},
+    {"name":"V CLASS","lotsCount":"137","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"447813N / 447811 / 447813P","engineSample":"2,000cc / 2,100cc / 2,200cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":5870,"image":"https://img.sbtjapan.com/dealercarphoto/DBC2655/f.jpg?v=20261226&imwidth=640"},
+    {"name":"VANEO","lotsCount":"1","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"414700","engineSample":"1,900cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":7020,"image":"https://img.sbtjapan.com/dealercarphoto/DBD4578/f.jpg?v=20261226&imwidth=640"},
+    {"name":"VIANO","lotsCount":"3","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"639811","engineSample":"2,500cc / 3,000cc / 3,200cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":6090,"image":"https://img.sbtjapan.com/dealercarphoto/DFM7794/f.jpg?v=20261226&imwidth=640"},
+    {"name":"VITO","lotsCount":"23","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"VITO","engineSample":"2,000cc / 3,000cc / 1,598cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":7950,"image":"https://img.sbtjapan.com/dealercarphoto/DFM3428/f.jpg?v=20261226&imwidth=640"},
+    {"name":"X CLASS","lotsCount":"8","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"X CLASS","engineSample":"3,000cc / 2,300cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":19600,"image":"https://img.sbtjapan.com/dealercarphoto/DFJ4668/f.jpg?v=20261226&imwidth=640"}
   ],
   Audi: [
     { name: "A3 SPORTBACK 30 TFSI", lotsCount: "840", bodyType: "LUXURY SEDANS", bodyStyle: "Hatchback", chassisPrefix: "GYDLA", engineSample: "1.0L / 1.5L Mild Hybrid", transmissionSample: "7-Speed S tronic", driveSample: "FWD", baseFobUsd: 16900, image: "" },
@@ -433,12 +487,40 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     { name: "XK", lotsCount: "5", bodyType: "JDM SPORTS", bodyStyle: "Sports / Coupe", chassisPrefix: "J435A / J412A", engineSample: "4,200cc / 5,000cc V8", transmissionSample: "Automatic", driveSample: "RWD", baseFobUsd: 16800, image: firstJaguarModelPhoto("XK") }
   ],
   Hyundai: [
-    { name: "IONIQ 5 LOUNGE AWD", lotsCount: "140", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "NE", engineSample: "72.6 kWh Dual-Motor EV", transmissionSample: "Single-Speed", driveSample: "AWD", baseFobUsd: 26400, image: "" },
-    { name: "IONIQ 6 FIRST EDITION", lotsCount: "68", bodyType: "LUXURY SEDANS", bodyStyle: "Sedan", chassisPrefix: "CE", engineSample: "77.4 kWh Long Range EV", transmissionSample: "Single-Speed", driveSample: "RWD / AWD", baseFobUsd: 28900, image: "" },
-    { name: "KONA ELECTRIC", lotsCount: "95", bodyType: "SUV & 4X4", bodyStyle: "SUV / 4x4", chassisPrefix: "SX2", engineSample: "64.8 kWh EV", transmissionSample: "Single-Speed", driveSample: "FWD", baseFobUsd: 22900, image: "" },
-    { name: "SANTA FE HYBRID", lotsCount: "130", bodyType: "SUV & 4X4", bodyStyle: "Hybrid", chassisPrefix: "MX5", engineSample: "1.6L T-GDi Hybrid", transmissionSample: "6-Speed Auto", driveSample: "AWD", baseFobUsd: 31200, image: "" },
-    { name: "STARIA LOUNGE", lotsCount: "90", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "US4", engineSample: "2.2L CRDi / 3.5L V6", transmissionSample: "8-Speed Auto", driveSample: "AWD", baseFobUsd: 29400, image: "" },
-    { name: "TUCSON HYBRID", lotsCount: "180", bodyType: "SUV & 4X4", bodyStyle: "Hybrid", chassisPrefix: "NX4", engineSample: "1.6L T-GDi Hybrid", transmissionSample: "6-Speed Auto", driveSample: "AWD", baseFobUsd: 23500, image: "" }
+    {"name":"ACCENT","lotsCount":"228","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"ACCENT","engineSample":"1,396cc / 1,591cc / 1,368cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":2830,"image":"https://img.sbtjapan.com/dealercarphoto/DDA9748/f.jpg?v=20261226&imwidth=640"},
+    {"name":"ASLAN","lotsCount":"85","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"ASLAN","engineSample":"3,342cc / 2,999cc / 3,000cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":3920,"image":"https://img.sbtjapan.com/dealercarphoto/DDR9664/f.jpg?v=20261226&imwidth=640"},
+    {"name":"AVANTE","lotsCount":"4,625","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"AVANTE","engineSample":"1,591cc / 1,598cc / 1,580cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":2510,"image":"https://img.sbtjapan.com/dealercarphoto/DFM7957/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CASPER","lotsCount":"310","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"CASPER","engineSample":"998cc / 1,000cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":7350,"image":"https://img.sbtjapan.com/dealercarphoto/DDU6279/f.jpg?v=20261226&imwidth=640"},
+    {"name":"CELESTA","lotsCount":"1","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"CELESTA","engineSample":"1,591cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":7300,"image":"https://img.sbtjapan.com/dealercarphoto/DDQ8745/f.jpg?v=20261226&imwidth=640"},
+    {"name":"COUNTY","lotsCount":"1","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"COUNTY","engineSample":"3,933cc","transmissionSample":"Manual","driveSample":"2WD","baseFobUsd":20830,"image":"https://img.sbtjapan.com/dealercarphoto/DDH9932/f.jpg?v=20261226&imwidth=640"},
+    {"name":"ELANTRA","lotsCount":"94","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"ELANTRA","engineSample":"1,400cc / 1,500cc / 2,000cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":3920,"image":"https://img.sbtjapan.com/dealercarphoto/DAE6473/f.jpg?v=20261226&imwidth=640"},
+    {"name":"EQUUS","lotsCount":"175","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"EQUUS","engineSample":"3,778cc / 5,000cc / 5,038cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":3160,"image":"https://img.sbtjapan.com/dealercarphoto/DDS2248/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GENESIS","lotsCount":"715","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"GENESIS","engineSample":"2,000cc / 3,342cc / 3,778cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":2520,"image":"https://img.sbtjapan.com/dealercarphoto/DAL7959/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GRAND STAREX","lotsCount":"1,515","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"GRAND STAREX","engineSample":"2,497cc / 12cc / 2,700cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":2830,"image":"https://img.sbtjapan.com/dealercarphoto/DDM9899/f.jpg?v=20261226&imwidth=640"},
+    {"name":"GRANDEUR","lotsCount":"6,152","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"GRANDEUR","engineSample":"2,999cc / 3,470cc / 1,598cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":2620,"image":"https://img.sbtjapan.com/dealercarphoto/DFM7955/f.jpg?v=20261226&imwidth=640"},
+    {"name":"I10","lotsCount":"1","bodyType":"LUXURY SEDANS","bodyStyle":"Hatchback","chassisPrefix":"I10","engineSample":"1,200cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":12700,"image":"https://img.sbtjapan.com/dealercarphoto/DCE2665/f.jpg?v=20261226&imwidth=640"},
+    {"name":"I30","lotsCount":"170","bodyType":"LUXURY SEDANS","bodyStyle":"Hatchback","chassisPrefix":"I30","engineSample":"1,591cc / 1,582cc / 1,353cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":3490,"image":"https://img.sbtjapan.com/dealercarphoto/DCE8669/f.jpg?v=20261226&imwidth=640"},
+    {"name":"I40","lotsCount":"120","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"I40","engineSample":"1,685cc / 1,999cc / 1,700cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":2400,"image":"https://img.sbtjapan.com/dealercarphoto/DEC5887/f.jpg?v=20261226&imwidth=640"},
+    {"name":"IONIQ","lotsCount":"70","bodyType":"LUXURY SEDANS","bodyStyle":"Hybrid","chassisPrefix":"IONIQ","engineSample":"1,580cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":4250,"image":"https://img.sbtjapan.com/dealercarphoto/DDJ7639/f.jpg?v=20261226&imwidth=640"},
+    {"name":"IX25","lotsCount":"1","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"IX25","engineSample":"1,400cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":10740,"image":"https://img.sbtjapan.com/dealercarphoto/DEF4379/f.jpg?v=20261226&imwidth=640"},
+    {"name":"IX35","lotsCount":"7","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"IX35","engineSample":"1,000cc / 2,000cc / 1,400cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":5300,"image":"https://img.sbtjapan.com/dealercarphoto/DAY8594/f.jpg?v=20261226&imwidth=640"},
+    {"name":"KONA","lotsCount":"1,046","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"KONA","engineSample":"1,580cc / 1,582cc / 1,598cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":5830,"image":"https://img.sbtjapan.com/dealercarphoto/DDH9552/f.jpg?v=20261226&imwidth=640"},
+    {"name":"MAXCRUZ","lotsCount":"232","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"MAXCRUZ","engineSample":"2,199cc / 3,342cc / 2,200cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":4360,"image":"https://img.sbtjapan.com/dealercarphoto/DEE4769/f.jpg?v=20261226&imwidth=640"},
+    {"name":"MIGHTY","lotsCount":"11","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"MIGHTY","engineSample":"3,933cc / 2,469cc / 2,497cc","transmissionSample":"Manual / Automatic","driveSample":"2WD","baseFobUsd":7190,"image":"https://img.sbtjapan.com/dealercarphoto/DDG4272/f.jpg?v=20261226&imwidth=640"},
+    {"name":"OTHER","lotsCount":"4","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"OTHER","engineSample":"1,800cc / 2,000cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":6150,"image":"https://img.sbtjapan.com/dealercarphoto/DEF4365/f.jpg?v=20261226&imwidth=640"},
+    {"name":"PALISADE","lotsCount":"1,828","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"PALISADE","engineSample":"2,199cc / 3,778cc / 2,497cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":9750,"image":"https://img.sbtjapan.com/dealercarphoto/DAD5479/f.jpg?v=20261226&imwidth=640"},
+    {"name":"PORTER","lotsCount":"106","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"PORTER","engineSample":"2,497cc / 2,469cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":4830,"image":"https://img.sbtjapan.com/dealercarphoto/DFM7978/f.jpg?v=20261226&imwidth=640"},
+    {"name":"PORTER II","lotsCount":"3,551","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"PORTER II","engineSample":"2,497cc / 2,469cc / 2,500cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":3160,"image":"https://img.sbtjapan.com/dealercarphoto/DDU6224/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SANTA FE","lotsCount":"3,479","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"SANTA FE","engineSample":"2,400cc / 2,200cc / 2,000cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":2620,"image":"https://img.sbtjapan.com/dealercarphoto/DAQ2977/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SOLATI","lotsCount":"41","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"SOLATI","engineSample":"2,497cc / 15cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":14160,"image":"https://img.sbtjapan.com/dealercarphoto/DDT8474/f.jpg?v=20261226&imwidth=640"},
+    {"name":"SONATA","lotsCount":"2,916","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"SONATA","engineSample":"2,400cc / 1,999cc / 1,598cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":2620,"image":"https://img.sbtjapan.com/dealercarphoto/DAB2832/f.jpg?v=20261226&imwidth=640"},
+    {"name":"STAREX","lotsCount":"93","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"STAREX","engineSample":"2,497cc / 2,359cc / 2,467cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":3680,"image":"https://img.sbtjapan.com/dealercarphoto/DFM3645/f.jpg?v=20261226&imwidth=640"},
+    {"name":"STARIA","lotsCount":"469","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"STARIA","engineSample":"2,199cc / 3,470cc / 1,598cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":13940,"image":"https://img.sbtjapan.com/dealercarphoto/DDG7873/f.jpg?v=20261226&imwidth=640"},
+    {"name":"TUCSON","lotsCount":"2,348","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"TUCSON","engineSample":"1,998cc / 1,995cc / 1,685cc","transmissionSample":"Automatic / Manual","driveSample":"2WD / 4WD","baseFobUsd":2830,"image":"https://img.sbtjapan.com/dealercarphoto/DFM7965/f.jpg?v=20261226&imwidth=640"},
+    {"name":"VELOSTER","lotsCount":"154","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"VELOSTER","engineSample":"1,998cc / 1,591cc / 1,353cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":2750,"image":"https://img.sbtjapan.com/dealercarphoto/DDU6468/f.jpg?v=20261226&imwidth=640"},
+    {"name":"VENUE","lotsCount":"187","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"VENUE","engineSample":"1,598cc / 1,600cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":7500,"image":"https://img.sbtjapan.com/dealercarphoto/DDU3728/f.jpg?v=20261226&imwidth=640"},
+    {"name":"VERACRUZ","lotsCount":"57","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"VERACRUZ","engineSample":"2,959cc / 3,778cc / 2,999cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":3290,"image":"https://img.sbtjapan.com/dealercarphoto/DEE5969/f.jpg?v=20261226&imwidth=640"},
+    {"name":"VERNA","lotsCount":"6","bodyType":"LUXURY SEDANS","bodyStyle":"Sedan","chassisPrefix":"VERNA","engineSample":"1,400cc / 1,000cc / 1,368cc","transmissionSample":"Manual / Automatic","driveSample":"2WD","baseFobUsd":5120,"image":"https://img.sbtjapan.com/dealercarphoto/DAB2842/f.jpg?v=20261226&imwidth=640"}
   ],
   Kia: [
     { name: "CARNIVAL HI-LIMOUSINE", lotsCount: "140", bodyType: "LUXURY SEDANS", bodyStyle: "MPV / Van", chassisPrefix: "KA4", engineSample: "2.2L Smartstream Diesel", transmissionSample: "8-Speed Auto", driveSample: "FWD", baseFobUsd: 32500, image: "" },
@@ -478,7 +560,9 @@ export function stockImageKey(stockNumber: string): string {
 
 interface CsvCatalogAdapter {
   brandName: string;
-  records: { s: string; m: string }[];
+  getRecords: () => { s: string; m: string }[];
+  isLoaded?: () => boolean;
+  ensureLoaded?: () => Promise<boolean>;
   getPrimary: (rec: never) => string;
   firstModelPhoto: (model: string) => string;
   expand: (rec: never, imageOverride?: string) => Vehicle;
@@ -487,47 +571,86 @@ interface CsvCatalogAdapter {
 const CSV_CATALOG_ADAPTERS: Record<string, CsvCatalogAdapter> = {
   jaguar: {
     brandName: "Jaguar",
-    records: JAGUAR_CSV_RECORDS,
+    getRecords: () => JAGUAR_CSV_RECORDS,
     getPrimary: getJaguarPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstJaguarModelPhoto,
     expand: expandJaguarRecord as (rec: never, imageOverride?: string) => Vehicle
   },
   jeep: {
     brandName: "Jeep",
-    records: JEEP_CSV_RECORDS,
+    getRecords: () => JEEP_CSV_RECORDS,
     getPrimary: getJeepPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstJeepModelPhoto,
     expand: expandJeepRecord as (rec: never, imageOverride?: string) => Vehicle
   },
   lexus: {
     brandName: "Lexus",
-    records: LEXUS_CSV_RECORDS,
+    getRecords: () => LEXUS_CSV_RECORDS,
     getPrimary: getLexusPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstLexusModelPhoto,
     expand: expandLexusRecord as (rec: never, imageOverride?: string) => Vehicle
   },
   isuzu: {
     brandName: "Isuzu",
-    records: ISUZU_CSV_RECORDS,
+    getRecords: () => ISUZU_CSV_RECORDS,
     getPrimary: getIsuzuPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstIsuzuModelPhoto,
     expand: expandIsuzuRecord as (rec: never, imageOverride?: string) => Vehicle
   },
   toyota: {
     brandName: "Toyota",
-    records: TOYOTA_CSV_RECORDS,
+    getRecords: () => TOYOTA_CSV_RECORDS,
     getPrimary: getToyotaPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstToyotaModelPhoto,
     expand: expandToyotaRecord as (rec: never, imageOverride?: string) => Vehicle
   },
   honda: {
     brandName: "Honda",
-    records: HONDA_CSV_RECORDS,
+    getRecords: () => HONDA_CSV_RECORDS,
     getPrimary: getHondaPrimaryImage as (rec: never) => string,
     firstModelPhoto: firstHondaModelPhoto,
     expand: expandHondaRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  hyundai: {
+    brandName: "Hyundai",
+    getRecords: getHyundaiRecords,
+    isLoaded: isHyundaiCatalogLoaded,
+    ensureLoaded: ensureHyundaiCatalogLoaded,
+    getPrimary: getHyundaiPrimaryImage as (rec: never) => string,
+    firstModelPhoto: (model) =>
+      MAKER_MODELS.Hyundai?.find((e) => e.name === model.trim().toUpperCase())?.image || "",
+    expand: expandHyundaiRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  mercedes: {
+    brandName: "Mercedes",
+    getRecords: getMercedesRecords,
+    isLoaded: isMercedesCatalogLoaded,
+    ensureLoaded: ensureMercedesCatalogLoaded,
+    getPrimary: getMercedesPrimaryImage as (rec: never) => string,
+    firstModelPhoto: (model) =>
+      MAKER_MODELS.Mercedes?.find((e) => e.name === model.trim().toUpperCase())?.image || "",
+    expand: expandMercedesRecord as (rec: never, imageOverride?: string) => Vehicle
   }
 };
+
+export function isCsvCatalogAsyncBrand(brandNameOrSlug: string): boolean {
+  const k = brandNameOrSlug.trim().toLowerCase();
+  return Boolean(CSV_CATALOG_ADAPTERS[k]?.ensureLoaded);
+}
+
+export function isCsvCatalogLoaded(brandNameOrSlug: string): boolean {
+  const k = brandNameOrSlug.trim().toLowerCase();
+  const adapter = CSV_CATALOG_ADAPTERS[k];
+  if (!adapter) return true;
+  return adapter.isLoaded ? adapter.isLoaded() : true;
+}
+
+export async function ensureCsvCatalogLoaded(brandNameOrSlug: string): Promise<boolean> {
+  const k = brandNameOrSlug.trim().toLowerCase();
+  const adapter = CSV_CATALOG_ADAPTERS[k];
+  if (!adapter?.ensureLoaded) return true;
+  return adapter.ensureLoaded();
+}
 
 export function getCarsForSelectedModel(
   brandName: string,
@@ -550,8 +673,11 @@ export function getCarsForSelectedModel(
 
   const adapter = CSV_CATALOG_ADAPTERS[brandLower];
   if (adapter) {
+    if (adapter.isLoaded && !adapter.isLoaded()) {
+      return directMatches;
+    }
     const modelUpper = model.name.trim().toUpperCase();
-    const csvMatches = adapter.records
+    const csvMatches = adapter.getRecords()
       .filter((r) => r.m === modelUpper)
       .map((rec) => {
         const perStock = allModelImages?.[stockImageKey(rec.s)];
@@ -626,9 +752,9 @@ export function findVehicleById(
   );
   if (direct) return direct;
 
-  // 2. Imported Jaguar, Jeep, Lexus, Isuzu & Toyota CSV pools
+  // 2. Imported Jaguar, Jeep, Lexus, Isuzu, Toyota, Honda, Hyundai & Mercedes CSV pools
   for (const [brandKey, adapter] of Object.entries(CSV_CATALOG_ADAPTERS)) {
-    const match = adapter.records.find(
+    const match = adapter.getRecords().find(
       (r) => `${brandKey}-${r.s.toLowerCase()}` === target || r.s.toLowerCase() === target
     );
     if (match) {

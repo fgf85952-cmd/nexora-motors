@@ -83,7 +83,7 @@ export const BRANDS: BrandInfo[] = [
   { id: "BMW", slug: "bmw", name: "BMW", count: "9,778", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Isuzu", slug: "isuzu", name: "Isuzu", count: "1,756", origin: "JAPAN COMMERCIAL & 4X4" },
   { id: "Lexus", slug: "lexus", name: "Lexus", count: "3,372", origin: "GLOBAL READY EXPORT STOCK" },
-  { id: "Mercedes", slug: "mercedes", name: "Mercedes", count: "9,820", origin: "RHD JAPAN IMPORT SPEC" },
+  { id: "Mercedes", slug: "mercedes", name: "Mercedes", count: "11,789", origin: "GLOBAL READY EXPORT STOCK" },
   { id: "Audi", slug: "audi", name: "Audi", count: "4,439", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Volvo", slug: "volvo", name: "Volvo", count: "2,636", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Land Rover", slug: "land-rover", name: "Land Rover", count: "4,384", origin: "RHD JAPAN IMPORT SPEC" },
@@ -92,7 +92,7 @@ export const BRANDS: BrandInfo[] = [
   { id: "Jeep", slug: "jeep", name: "Jeep", count: "400", origin: "GLOBAL READY EXPORT STOCK" },
   { id: "Citroen", slug: "citroen", name: "Citroen", count: "674", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Jaguar", slug: "jaguar", name: "Jaguar", count: "585", origin: "RHD GLOBAL EXPORT STOCK" },
-  { id: "Hyundai", slug: "hyundai", name: "Hyundai", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Hyundai", slug: "hyundai", name: "Hyundai", count: "30,798", origin: "GLOBAL READY EXPORT STOCK" },
   { id: "Kia", slug: "kia", name: "Kia", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" }
 ];
 
