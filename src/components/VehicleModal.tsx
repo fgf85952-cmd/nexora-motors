@@ -9,6 +9,7 @@ import { getCarDetailHref } from "@/data/makerModelsData";
 import { CarPhotoFrame } from "./CarPhotoFrame";
 import { useApp } from "./AppContext";
 import { getVehiclePriceCaption } from "@/lib/inventoryCsv";
+import { useCarGallery } from "@/lib/useCarGallery";
 
 export function VehicleModal() {
   const {
@@ -25,20 +26,7 @@ export function VehicleModal() {
   const [activePhotoUrl, setActivePhotoUrl] = useState<string>("");
   const [showVideo, setShowVideo] = useState(false);
 
-  const gallery = useMemo(() => {
-    if (!selectedVehicle) return [];
-    const items = (selectedVehicle.mediaGallery || []).filter((m) => Boolean(m.url));
-    if (items.length === 0) {
-      return selectedVehicle.image
-        ? [{ id: "main", url: selectedVehicle.image, slot: "Thumbnail" as const, alt: selectedVehicle.title }]
-        : [];
-    }
-    if (!selectedVehicle.image) return items;
-    const hasMain = items.some((m) => m.url === selectedVehicle.image);
-    return hasMain
-      ? items
-      : [{ id: "main", url: selectedVehicle.image, slot: "Thumbnail" as const, alt: selectedVehicle.title }, ...items];
-  }, [selectedVehicle]);
+  const gallery = useCarGallery(selectedVehicle);
 
   useEffect(() => {
     if (selectedVehicle) {

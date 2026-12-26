@@ -36,6 +36,7 @@ import { VehicleModal } from "./VehicleModal";
 import { AuthAndPortal } from "./AuthAndPortal";
 import { CarPhotoFrame } from "./CarPhotoFrame";
 import { getVehiclePriceCaption } from "@/lib/inventoryCsv";
+import { useCarGallery } from "@/lib/useCarGallery";
 
 export function CarDetailClient() {
   const searchParams = useSearchParams();
@@ -94,21 +95,7 @@ export function CarDetailClient() {
     return vehicles[0] || allVehicles[0] || null;
   }, [idParam, allVehicles, vehicles, modelImages, csvRev, csvLoading]);
 
-  const gallery = useMemo<CarMediaItem[]>(() => {
-    if (!vehicle) return [];
-    if (vehicle.mediaGallery && vehicle.mediaGallery.length > 0) return vehicle.mediaGallery;
-    if (vehicle.image) {
-      return [
-        {
-          id: `${vehicle.id}-main`,
-          url: vehicle.image,
-          slot: "Front View",
-          alt: vehicle.imageAlt || `${vehicle.year} ${vehicle.title}`
-        }
-      ];
-    }
-    return [];
-  }, [vehicle]);
+  const gallery = useCarGallery(vehicle);
 
   const [photoIdx, setPhotoIdx] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
