@@ -72,9 +72,9 @@ export function Footer() {
           <div>
             <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase mb-4">STOCK YARDS</h4>
             <ul className="space-y-2.5 text-zinc-400">
-              <li><a href="#collection" className="hover:text-white">Yokohama Daikoku Yard</a></li>
-              <li><a href="#collection" className="hover:text-white">Osaka &amp; Kobe Stock</a></li>
-              <li><a href="#collection" className="hover:text-white">Incheon &amp; Singapore Stock</a></li>
+              <li><Link href="/stock-bay" className="hover:text-white">Verified Dealer Stock Bay</Link></li>
+              <li><Link href="/atelier" className="hover:text-white">Nexora Atelier Editions</Link></li>
+              <li><Link href="/stock-bay#bay-inventory" className="hover:text-white">Osaka &amp; Kobe Stock</Link></li>
               <li><a href="#faq" className="hover:text-white">Inspection Grade Guide</a></li>
               <li><Link href="/how-to-buy#step-4" className="hover:text-white">JEVIC Verification</Link></li>
             </ul>

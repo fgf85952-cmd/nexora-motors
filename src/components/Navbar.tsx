@@ -11,6 +11,8 @@ import { useApp } from "./AppContext";
 const NAV_LINKS = [
   { label: "Lineup", href: "/#collection" },
   { label: "24 Brands", href: "/#brands" },
+  { label: "Atelier", href: "/atelier" },
+  { label: "Stock Bay", href: "/stock-bay" },
   { label: "How to Buy", href: "/how-to-buy" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
@@ -66,7 +68,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-5" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.label}

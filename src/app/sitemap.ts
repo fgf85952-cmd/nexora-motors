@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = new URL(configuredSiteUrl);
   const routes = [
     { path: "/", priority: 1 },
+    { path: "/atelier", priority: 0.9 },
+    { path: "/stock-bay", priority: 0.9 },
     { path: "/how-to-buy", priority: 0.8 },
     ...BRANDS.map((brand) => ({ path: `/brands/${brand.slug}`, priority: 0.7 }))
   ];

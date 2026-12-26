@@ -38,7 +38,7 @@ const ROW_1_LEFT_CARD: MosaicCardConfig = {
   alt: "Nexora Collector JDM Cockpit Detail",
   overlayGradient: "from-[#6b0d09]/55 via-[#3d0605]/50 to-[#110303]/95",
   bgClass: "bg-[#1b0807]",
-  inquiryTopic: "Nexora Atelier Grade 5A Collector Allocation"
+  href: "/atelier"
 };
 
 const ADDITIONAL_MOSAIC_CARDS: MosaicCardConfig[] = [
@@ -51,7 +51,7 @@ const ADDITIONAL_MOSAIC_CARDS: MosaicCardConfig[] = [
     alt: "Yokohama and global ready-export staging yard",
     overlayGradient: "from-zinc-900/45 via-[#18120c]/55 to-black/95",
     bgClass: "bg-[#12100d]",
-    inquiryTopic: "Yokohama Ready-Stock Yard & Direct Export Inquiry"
+    href: "/stock-bay"
   },
   {
     id: "daikoku-roro",
