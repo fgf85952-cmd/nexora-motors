@@ -43,6 +43,7 @@ export function CarDetailClient() {
   const modelParam = searchParams.get("model") || "";
   const asyncBrandKey = useMemo(() => {
     const lower = idParam.trim().toLowerCase();
+    if (lower.startsWith("honda-")) return "honda";
     if (lower.startsWith("hyundai-")) return "hyundai";
     if (lower.startsWith("mercedes-")) return "mercedes";
     return "";
@@ -365,10 +366,10 @@ export function CarDetailClient() {
                               : "border-white/15 opacity-70 hover:opacity-100"
                           }`}
                         >
-                          <img
+                          <CarPhotoFrame
                             src={item.url}
                             alt={item.alt || item.slot}
-                            referrerPolicy="no-referrer"
+                            compact
                             className="w-full h-full object-cover"
                           />
                           <span className="absolute inset-x-0 bottom-0 bg-black/75 text-[8px] font-bold uppercase text-white text-center py-0.5 truncate px-1">

@@ -145,7 +145,7 @@ export function VehicleModal() {
                           active ? "border-[#DA291C] ring-1 ring-[#DA291C]" : "border-white/15 opacity-70 hover:opacity-100"
                         }`}
                       >
-                        <img src={item.url} alt={item.alt || item.slot} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                        <CarPhotoFrame src={item.url} alt={item.alt || item.slot} compact className="w-full h-full object-cover" />
                         <span className="absolute inset-x-0 bottom-0 bg-black/75 text-[8px] font-bold uppercase text-center py-0.5 truncate px-1">
                           {item.slot}
                         </span>

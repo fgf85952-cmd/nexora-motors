@@ -11,6 +11,18 @@ interface CarPhotoFrameProps {
   compact?: boolean;
 }
 
+function getAlternateSbtUrl(url: string): string | null {
+  const carphotoMatch = url.match(/^https:\/\/img\.sbtjapan\.com\/img\/carphoto\/([^/]+)\/normal\/([^/?#]+)/i);
+  if (carphotoMatch) {
+    return `https://img.sbtjapan.com/dealercarphoto/${carphotoMatch[1]}/${carphotoMatch[2]}?v=20261226&imwidth=640`;
+  }
+  const dealerMatch = url.match(/^https:\/\/img\.sbtjapan\.com\/dealercarphoto\/([^/]+)\/([^/?#]+)/i);
+  if (dealerMatch) {
+    return `https://img.sbtjapan.com/img/carphoto/${dealerMatch[1]}/normal/${dealerMatch[2]}`;
+  }
+  return null;
+}
+
 export function CarPhotoFrame({
   src,
   alt,
@@ -18,15 +30,31 @@ export function CarPhotoFrame({
   className = "w-full h-full object-cover",
   compact = false
 }: CarPhotoFrameProps) {
-  const [failedSrc, setFailedSrc] = React.useState<string | null>(null);
+  const [failedUrls, setFailedUrls] = React.useState<Record<string, boolean>>({});
+  const trimmed = src?.trim() || "";
 
-  if (src && src.trim().length > 0 && src !== failedSrc) {
+  let activeSrc = "";
+  if (trimmed) {
+    if (!failedUrls[trimmed]) {
+      activeSrc = trimmed;
+    } else {
+      const altUrl = getAlternateSbtUrl(trimmed);
+      if (altUrl && !failedUrls[altUrl]) {
+        activeSrc = altUrl;
+      }
+    }
+  }
+
+  if (activeSrc) {
     return (
       <img
-        src={src}
+        key={activeSrc}
+        src={activeSrc}
         alt={alt}
         referrerPolicy="no-referrer"
-        onError={() => setFailedSrc(src)}
+        onError={() => {
+          setFailedUrls((prev) => ({ ...prev, [activeSrc]: true }));
+        }}
         className={className}
       />
     );
