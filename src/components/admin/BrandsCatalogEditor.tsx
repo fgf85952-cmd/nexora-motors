@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
-import { expandHondaRecord, getHondaPrimaryImage, HONDA_CSV_RECORDS } from "@/data/hondaCatalogData";
+import { expandHondaRecord, getHondaPrimaryImage, getHondaRecords } from "@/data/hondaCatalogData";
 import { expandHyundaiRecord, getHyundaiPrimaryImage, getHyundaiRecords } from "@/data/hyundaiCatalogData";
 import { expandIsuzuRecord, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "@/data/isuzuCatalogData";
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
@@ -93,7 +93,7 @@ export function BrandsCatalogEditor({
     [filteredModels, safeModelPage]
   );
 
-  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756), Toyota (9,905), Honda (2,536), Mercedes (11,789) & Hyundai (30,798) CSV pools
+  // Imported Jaguar (585), Jeep (400), Lexus (3,372), Isuzu (1,756), Toyota (9,905), Honda (29,750), Mercedes (11,789) & Hyundai (30,798) CSV pools
   const csvPool = useMemo(() => {
     const pools: Record<
       string,
@@ -135,7 +135,7 @@ export function BrandsCatalogEditor({
         defaultMileage: 0
       },
       Honda: {
-        records: HONDA_CSV_RECORDS,
+        records: getHondaRecords(),
         getPrimary: getHondaPrimaryImage as (rec: never) => string,
         expand: expandHondaRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0

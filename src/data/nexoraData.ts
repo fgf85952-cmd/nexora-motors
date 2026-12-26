@@ -71,7 +71,7 @@ export const HERO_SLIDES = [
 
 export const BRANDS: BrandInfo[] = [
   { id: "Toyota", slug: "toyota", name: "Toyota", count: "87,425", origin: "JAPAN DOMESTIC MARQUE" },
-  { id: "Honda", slug: "honda", name: "Honda", count: "27,360", origin: "JAPAN DOMESTIC MARQUE" },
+  { id: "Honda", slug: "honda", name: "Honda", count: "29,750", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Nissan", slug: "nissan", name: "Nissan", count: "26,625", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Mazda", slug: "mazda", name: "Mazda", count: "10,211", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Suzuki", slug: "suzuki", name: "Suzuki", count: "23,243", origin: "JAPAN DOMESTIC MARQUE" },
