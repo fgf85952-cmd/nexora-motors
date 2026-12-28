@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
+import { expandCitroenRecord, getCitroenPrimaryImage, getCitroenRecords } from "@/data/citroenCatalogData";
 import { expandDaihatsuRecord, getDaihatsuPrimaryImage, getDaihatsuRecords } from "@/data/daihatsuCatalogData";
 import { expandHondaRecord, getHondaPrimaryImage, getHondaRecords } from "@/data/hondaCatalogData";
 import { expandHyundaiRecord, getHyundaiPrimaryImage, getHyundaiRecords } from "@/data/hyundaiCatalogData";
@@ -178,6 +179,12 @@ export function BrandsCatalogEditor({
         records: getMercedesRecords(),
         getPrimary: getMercedesPrimaryImage as (rec: never) => string,
         expand: expandMercedesRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Citroen: {
+        records: getCitroenRecords(),
+        getPrimary: getCitroenPrimaryImage as (rec: never) => string,
+        expand: expandCitroenRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0
       }
     };

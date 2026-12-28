@@ -90,10 +90,10 @@ export const BRANDS: BrandInfo[] = [
   { id: "Ford", slug: "ford", name: "Ford", count: "4,151", origin: "GLOBAL EXPORT STOCK" },
   { id: "Peugeot", slug: "peugeot", name: "Peugeot", count: "1,263", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Jeep", slug: "jeep", name: "Jeep", count: "400", origin: "GLOBAL READY EXPORT STOCK" },
-  { id: "Citroen", slug: "citroen", name: "Citroen", count: "674", origin: "RHD JAPAN IMPORT SPEC" },
+  { id: "Citroen", slug: "citroen", name: "Citroen", count: "706", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Jaguar", slug: "jaguar", name: "Jaguar", count: "585", origin: "RHD GLOBAL EXPORT STOCK" },
   { id: "Hyundai", slug: "hyundai", name: "Hyundai", count: "30,798", origin: "GLOBAL READY EXPORT STOCK" },
-  { id: "Kia", slug: "kia", name: "Kia", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Kia", slug: "kia", name: "Kia", count: "7,500+", origin: "GLOBAL EXPORT STOCK" },
   { id: "Porsche", slug: "porsche", name: "Porsche", count: "1,700+", origin: "EUROPEAN PERFORMANCE IMPORT" },
   { id: "MINI", slug: "mini", name: "MINI", count: "2,400+", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Chevrolet", slug: "chevrolet", name: "Chevrolet", count: "4,800+", origin: "GLOBAL EXPORT STOCK" },
@@ -102,10 +102,10 @@ export const BRANDS: BrandInfo[] = [
   { id: "Maserati", slug: "maserati", name: "Maserati", count: "540+", origin: "EUROPEAN LUXURY EXPORT" },
   { id: "Alfa Romeo", slug: "alfa-romeo", name: "Alfa Romeo", count: "440+", origin: "EUROPEAN LUXURY EXPORT" },
   { id: "Cadillac", slug: "cadillac", name: "Cadillac", count: "310+", origin: "GLOBAL EXPORT STOCK" },
-  { id: "Dodge", slug: "dodge", name: "Dodge", count: "115+", origin: "GLOBAL EXPORT STOCK" },
-  { id: "Bentley", slug: "bentley", name: "Bentley", count: "180+", origin: "COLLECTOR ATELIER STOCK" },
-  { id: "Lamborghini", slug: "lamborghini", name: "Lamborghini", count: "95+", origin: "COLLECTOR ATELIER STOCK" },
-  { id: "Ferrari", slug: "ferrari", name: "Ferrari", count: "85+", origin: "COLLECTOR ATELIER STOCK" }
+  { id: "Dodge", slug: "dodge", name: "Dodge", count: "380+", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Bentley", slug: "bentley", name: "Bentley", count: "450+", origin: "COLLECTOR ATELIER STOCK" },
+  { id: "Lamborghini", slug: "lamborghini", name: "Lamborghini", count: "160+", origin: "COLLECTOR ATELIER STOCK" },
+  { id: "Ferrari", slug: "ferrari", name: "Ferrari", count: "380+", origin: "COLLECTOR ATELIER STOCK" }
 ];
 
 type ShowcaseCatalogSource = "lexus" | "jeep" | "jaguar";
