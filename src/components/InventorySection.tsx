@@ -82,7 +82,7 @@ export function InventorySection() {
               aria-label="Filter by brand"
               className="w-full sm:w-auto bg-white dark:bg-[#111113] border border-zinc-300 dark:border-white/15 px-3.5 py-2.5 text-xs tracking-wider outline-none focus:border-[#DA291C]"
             >
-              <option value="ALL">ALL 24 BRANDS</option>
+              <option value="ALL">ALL {BRANDS.length} BRANDS</option>
               {BRANDS.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name.toUpperCase()}

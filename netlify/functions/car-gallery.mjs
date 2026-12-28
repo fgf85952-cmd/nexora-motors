@@ -1,7 +1,7 @@
 const BRAND_SLUG_OVERRIDES = {
   mercedes: "mercedes-benz",
   "mercedes-benz": "mercedes-benz",
-  "land rover": "land_rover",
+  "land rover": "land-rover",
   "alfa romeo": "alfa_romeo",
   "aston martin": "aston_martin"
 };

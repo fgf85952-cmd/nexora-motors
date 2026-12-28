@@ -4,14 +4,18 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide-react";
 import { BRANDS } from "@/data/nexoraData";
+import { expandDaihatsuRecord, getDaihatsuPrimaryImage, getDaihatsuRecords } from "@/data/daihatsuCatalogData";
 import { expandHondaRecord, getHondaPrimaryImage, getHondaRecords } from "@/data/hondaCatalogData";
 import { expandHyundaiRecord, getHyundaiPrimaryImage, getHyundaiRecords } from "@/data/hyundaiCatalogData";
 import { expandIsuzuRecord, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "@/data/isuzuCatalogData";
 import { expandJaguarRecord, getJaguarPrimaryImage, JAGUAR_CSV_RECORDS } from "@/data/jaguarCatalogData";
 import { expandJeepRecord, getJeepPrimaryImage, JEEP_CSV_RECORDS } from "@/data/jeepCatalogData";
 import { expandLexusRecord, getLexusPrimaryImage, LEXUS_CSV_RECORDS } from "@/data/lexusCatalogData";
+import { expandMazdaRecord, getMazdaPrimaryImage, getMazdaRecords } from "@/data/mazdaCatalogData";
 import { expandMercedesRecord, getMercedesPrimaryImage, getMercedesRecords } from "@/data/mercedesCatalogData";
-import { expandToyotaRecord, getToyotaPrimaryImage, TOYOTA_CSV_RECORDS } from "@/data/toyotaCatalogData";
+import { expandMitsubishiRecord, getMitsubishiPrimaryImage, getMitsubishiRecords } from "@/data/mitsubishiCatalogData";
+import { expandNissanRecord, getNissanPrimaryImage, getNissanRecords } from "@/data/nissanCatalogData";
+import { expandToyotaRecord, getToyotaPrimaryImage, getToyotaRecords } from "@/data/toyotaCatalogData";
 import {
   ensureCsvCatalogLoaded,
   isCsvCatalogAsyncBrand,
@@ -129,9 +133,33 @@ export function BrandsCatalogEditor({
         defaultMileage: 0
       },
       Toyota: {
-        records: TOYOTA_CSV_RECORDS,
+        records: getToyotaRecords(),
         getPrimary: getToyotaPrimaryImage as (rec: never) => string,
         expand: expandToyotaRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Nissan: {
+        records: getNissanRecords(),
+        getPrimary: getNissanPrimaryImage as (rec: never) => string,
+        expand: expandNissanRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Mazda: {
+        records: getMazdaRecords(),
+        getPrimary: getMazdaPrimaryImage as (rec: never) => string,
+        expand: expandMazdaRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Mitsubishi: {
+        records: getMitsubishiRecords(),
+        getPrimary: getMitsubishiPrimaryImage as (rec: never) => string,
+        expand: expandMitsubishiRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Daihatsu: {
+        records: getDaihatsuRecords(),
+        getPrimary: getDaihatsuPrimaryImage as (rec: never) => string,
+        expand: expandDaihatsuRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0
       },
       Honda: {

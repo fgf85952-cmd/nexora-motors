@@ -44,9 +44,9 @@ export function CarDetailClient() {
   const modelParam = searchParams.get("model") || "";
   const asyncBrandKey = useMemo(() => {
     const lower = idParam.trim().toLowerCase();
-    if (lower.startsWith("honda-")) return "honda";
-    if (lower.startsWith("hyundai-")) return "hyundai";
-    if (lower.startsWith("mercedes-")) return "mercedes";
+    for (const prefix of ["toyota-", "honda-", "nissan-", "mazda-", "mitsubishi-", "daihatsu-", "hyundai-", "mercedes-"]) {
+      if (lower.startsWith(prefix)) return prefix.slice(0, -1);
+    }
     return "";
   }, [idParam]);
   const [csvRev, setCsvRev] = useState(0);

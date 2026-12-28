@@ -191,7 +191,7 @@ export function DealerStockBayClient() {
 
             <div className="max-w-3xl space-y-4">
               <span className="inline-block text-[10px] sm:text-xs font-semibold tracking-[0.24em] text-[#DA291C] uppercase">
-                DIRECT PORT STAGING &bull; 24 MAKERS &bull; JEVIC VERIFIED
+                DIRECT PORT STAGING &bull; {BRANDS.length} MAKERS &bull; JEVIC VERIFIED
               </span>
               <h1 className="font-display text-4xl sm:text-6xl lg:text-[68px] font-bold uppercase tracking-[0.04em] leading-[0.95]">
                 VERIFIED DEALER STOCK BAY
@@ -524,7 +524,7 @@ export function DealerStockBayClient() {
                   DIRECT MAKER SHOWROOMS
                 </span>
                 <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.05em] uppercase mt-1">
-                  24 VERIFIED BRAND STOCK BAYS
+                  {BRANDS.length} VERIFIED BRAND STOCK BAYS
                 </h2>
               </div>
 

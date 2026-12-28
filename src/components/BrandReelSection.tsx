@@ -32,7 +32,7 @@ export function BrandReelSection() {
       <div className="max-w-[1380px] mx-auto px-5 sm:px-6 mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-[#DA291C] uppercase">
-            DIRECT ACCESS TO 24 JAPAN &amp; IMPORT MARQUES
+            DIRECT ACCESS TO {BRANDS.length} JAPAN &amp; IMPORT MARQUES
           </span>
           <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.06em] uppercase mt-1">
             BROWSE BY MAKE

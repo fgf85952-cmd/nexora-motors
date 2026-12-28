@@ -16,6 +16,7 @@ import {
   Warehouse
 } from "lucide-react";
 import { getCarDetailHref } from "@/data/makerModelsData";
+import { BRANDS } from "@/data/nexoraData";
 import { getVehiclePriceCaption } from "@/lib/inventoryCsv";
 import { useApp } from "./AppContext";
 import { Navbar } from "./Navbar";
@@ -474,7 +475,7 @@ export function AtelierEditionsClient() {
                 NEED MULTI-MAKER YARD ACCESS OR COMMERCIAL STOCK?
               </h2>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                Inspect all 24 verified global brand bays staged across Yokohama, Kobe, Osaka, and Incheon inside our Verified Dealer Stock Bay.
+                Inspect all {BRANDS.length} verified global brand bays staged across Yokohama, Kobe, Osaka, and Incheon inside our Verified Dealer Stock Bay.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

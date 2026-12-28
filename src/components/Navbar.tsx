@@ -10,7 +10,7 @@ import { useApp } from "./AppContext";
 
 const NAV_LINKS = [
   { label: "Lineup", href: "/#collection" },
-  { label: "24 Brands", href: "/#brands" },
+  { label: "Brands", href: "/#brands" },
   { label: "Atelier", href: "/atelier" },
   { label: "Stock Bay", href: "/stock-bay" },
   { label: "How to Buy", href: "/how-to-buy" },

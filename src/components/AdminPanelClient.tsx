@@ -401,7 +401,7 @@ export function AdminPanelClient() {
                   { id: "greatest_hits" as const, label: `GREATEST HITS (${greatestHits.length})`, icon: Sparkles },
                   { id: "orders" as const, label: `STOCK ORDERS (${adminOrders.length})`, icon: ClipboardList },
                   { id: "shipment" as const, label: "SHIPMENT TRACKER", icon: Ship },
-                  { id: "brands" as const, label: `24 BRANDS (${BRANDS.length})`, icon: Layers },
+                  { id: "brands" as const, label: `BRANDS & MODELS (${BRANDS.length})`, icon: Layers },
                   { id: "contact" as const, label: "CONTACT SETTINGS", icon: Phone }
                 ].map((tab) => {
                   const Icon = tab.icon;

@@ -198,10 +198,116 @@ export function BrandEmblem({ id, className = "w-16 h-10" }: { id: string; class
           <path d="M21 25l5-14M34 25l5-14M23 18h14" stroke="#002C5F" strokeWidth="2.4" />
         </svg>
       );
-    default:
+    case "Kia":
       return (
         <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
           <path d="M12 24V12l10 12V12M28 12v12M36 24l6-12l6 12" fill="none" stroke="#111" strokeWidth="2.8" />
+        </svg>
+      );
+    case "Porsche":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M19 6h22v15c0 7-11 11-11 11s-11-4-11-11V6z" fill="#D5001C" stroke="#B8860B" strokeWidth="1.8" />
+          <line x1="19" y1="16" x2="41" y2="16" stroke="#111" strokeWidth="1.6" />
+          <line x1="30" y1="6" x2="30" y2="31" stroke="#B8860B" strokeWidth="1.4" />
+        </svg>
+      );
+    case "MINI":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M8 14h12M8 18h10M10 22h10M40 14h12M42 18h10M40 22h10" stroke="#222" strokeWidth="1.8" />
+          <circle cx="30" cy="18" r="9.5" fill="#111" />
+          <text x="30" y="20.5" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#fff" fontFamily="sans-serif">
+            MINI
+          </text>
+        </svg>
+      );
+    case "Chevrolet":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <polygon points="10,15 24,15 26,11 34,11 36,15 50,15 47,21 36,21 34,25 26,25 24,21 13,21" fill="#D4AF37" stroke="#222" strokeWidth="1.6" />
+        </svg>
+      );
+    case "Renault":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <polygon points="30,5 41,18 30,31 19,18" fill="none" stroke="#222" strokeWidth="2.4" />
+          <polygon points="30,10 36,18 30,26 24,18" fill="none" stroke="#222" strokeWidth="1.8" />
+        </svg>
+      );
+    case "Fiat":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <rect x="13" y="7" width="34" height="22" rx="4" fill="#9B1B30" stroke="#777" strokeWidth="1.8" />
+          <text x="30" y="21.5" textAnchor="middle" fontSize="10" fontWeight="900" fill="#fff" fontFamily="sans-serif">
+            FIAT
+          </text>
+        </svg>
+      );
+    case "Maserati":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <ellipse cx="30" cy="18" rx="11" ry="13" fill="none" stroke="#0C2340" strokeWidth="1.8" />
+          <path d="M30 8v20M25 11v8c0 2 10 2 10 0v-8M26 25h8" fill="none" stroke="#0C2340" strokeWidth="1.8" />
+        </svg>
+      );
+    case "Alfa Romeo":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <circle cx="30" cy="18" r="13" fill="#fff" stroke="#005A2B" strokeWidth="2.4" />
+          <line x1="30" y1="6" x2="30" y2="30" stroke="#999" strokeWidth="1.2" />
+          <path d="M23.5 11v14M19 18h9" stroke="#DA291C" strokeWidth="2.6" />
+          <path d="M35 12c3 2 3 6 0 8c-2 1-2 4 1 6" fill="none" stroke="#005A2B" strokeWidth="2" />
+        </svg>
+      );
+    case "Cadillac":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M16 9h28l-3 14c-1 4-11 7-11 7s-10-3-11-7L16 9z" fill="#111" stroke="#B8860B" strokeWidth="1.8" />
+          <path d="M20 13h20M21 19h18M30 10v18" stroke="#DA291C" strokeWidth="1.8" />
+        </svg>
+      );
+    case "Dodge":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M10 25l8-14h5l-8 14zM20 25l8-14h5l-8 14z" fill="#DA291C" />
+          <text x="41" y="21" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#111" fontFamily="sans-serif">
+            DODGE
+          </text>
+        </svg>
+      );
+    case "Bentley":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M7 14h14l3 4l-3 4H7M53 14H39l-3 4l3 4h14" fill="none" stroke="#222" strokeWidth="1.8" />
+          <circle cx="30" cy="18" r="8" fill="#111" />
+          <text x="30" y="21" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#fff" fontFamily="serif">
+            B
+          </text>
+        </svg>
+      );
+    case "Lamborghini":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M20 7h20l-2 15c-1 5-8 9-8 9s-7-4-8-9L20 7z" fill="#111" stroke="#D4AF37" strokeWidth="1.8" />
+          <path d="M24 22l5-6l5 3l3-4" fill="none" stroke="#D4AF37" strokeWidth="2" />
+        </svg>
+      );
+    case "Ferrari":
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M20 6h20v15c0 6-10 10-10 10s-10-4-10-10V6z" fill="#FFDF00" stroke="#111" strokeWidth="1.6" />
+          <rect x="20" y="6" width="20" height="3.5" fill="#009B3A" />
+          <path d="M28 24l1-6l-3-2l3-4l3 2l-1 5l2 5" fill="none" stroke="#111" strokeWidth="2" />
+        </svg>
+      );
+    default:
+      return (
+        <svg className={className} viewBox="0 0 60 36" aria-hidden="true">
+          <rect x="10" y="8" width="40" height="20" rx="3" fill="none" stroke="#222" strokeWidth="2" />
+          <text x="30" y="21" textAnchor="middle" fontSize="7" fontWeight="800" fill="#111" fontFamily="sans-serif">
+            {id.slice(0, 6).toUpperCase()}
+          </text>
         </svg>
       );
   }

@@ -831,7 +831,7 @@ export function BrandShowroomClient({ slug }: { slug: string }) {
                 EXPLORE OTHER MARQUES
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[0.06em] uppercase mt-1">
-                ALL 24 JAPAN &amp; IMPORT BRANDS
+                ALL {BRANDS.length} JAPAN &amp; IMPORT BRANDS
               </h2>
             </div>
             <button

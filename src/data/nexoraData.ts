@@ -72,10 +72,10 @@ export const HERO_SLIDES = [
 export const BRANDS: BrandInfo[] = [
   { id: "Toyota", slug: "toyota", name: "Toyota", count: "87,425", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Honda", slug: "honda", name: "Honda", count: "29,750", origin: "JAPAN DOMESTIC MARQUE" },
-  { id: "Nissan", slug: "nissan", name: "Nissan", count: "26,625", origin: "JAPAN DOMESTIC MARQUE" },
-  { id: "Mazda", slug: "mazda", name: "Mazda", count: "10,211", origin: "JAPAN DOMESTIC MARQUE" },
+  { id: "Nissan", slug: "nissan", name: "Nissan", count: "30,058", origin: "JAPAN DOMESTIC MARQUE" },
+  { id: "Mazda", slug: "mazda", name: "Mazda", count: "11,170", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Suzuki", slug: "suzuki", name: "Suzuki", count: "23,243", origin: "JAPAN DOMESTIC MARQUE" },
-  { id: "Mitsubishi", slug: "mitsubishi", name: "Mitsubishi", count: "7,049", origin: "JAPAN DOMESTIC MARQUE" },
+  { id: "Mitsubishi", slug: "mitsubishi", name: "Mitsubishi", count: "7,640", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Daihatsu", slug: "daihatsu", name: "Daihatsu", count: "12,239", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Subaru", slug: "subaru", name: "Subaru", count: "10,306", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Hino", slug: "hino", name: "Hino", count: "536", origin: "JAPAN COMMERCIAL MARQUE" },
@@ -93,7 +93,19 @@ export const BRANDS: BrandInfo[] = [
   { id: "Citroen", slug: "citroen", name: "Citroen", count: "674", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Jaguar", slug: "jaguar", name: "Jaguar", count: "585", origin: "RHD GLOBAL EXPORT STOCK" },
   { id: "Hyundai", slug: "hyundai", name: "Hyundai", count: "30,798", origin: "GLOBAL READY EXPORT STOCK" },
-  { id: "Kia", slug: "kia", name: "Kia", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" }
+  { id: "Kia", slug: "kia", name: "Kia", count: "READY STOCK", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Porsche", slug: "porsche", name: "Porsche", count: "1,700+", origin: "EUROPEAN PERFORMANCE IMPORT" },
+  { id: "MINI", slug: "mini", name: "MINI", count: "2,400+", origin: "RHD JAPAN IMPORT SPEC" },
+  { id: "Chevrolet", slug: "chevrolet", name: "Chevrolet", count: "4,800+", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Renault", slug: "renault", name: "Renault", count: "1,200+", origin: "RHD JAPAN IMPORT SPEC" },
+  { id: "Fiat", slug: "fiat", name: "Fiat", count: "1,100+", origin: "RHD JAPAN IMPORT SPEC" },
+  { id: "Maserati", slug: "maserati", name: "Maserati", count: "540+", origin: "EUROPEAN LUXURY EXPORT" },
+  { id: "Alfa Romeo", slug: "alfa-romeo", name: "Alfa Romeo", count: "440+", origin: "EUROPEAN LUXURY EXPORT" },
+  { id: "Cadillac", slug: "cadillac", name: "Cadillac", count: "310+", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Dodge", slug: "dodge", name: "Dodge", count: "115+", origin: "GLOBAL EXPORT STOCK" },
+  { id: "Bentley", slug: "bentley", name: "Bentley", count: "180+", origin: "COLLECTOR ATELIER STOCK" },
+  { id: "Lamborghini", slug: "lamborghini", name: "Lamborghini", count: "95+", origin: "COLLECTOR ATELIER STOCK" },
+  { id: "Ferrari", slug: "ferrari", name: "Ferrari", count: "85+", origin: "COLLECTOR ATELIER STOCK" }
 ];
 
 type ShowcaseCatalogSource = "lexus" | "jeep" | "jaguar";
