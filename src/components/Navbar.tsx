@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: "Atelier", href: "/atelier" },
   { label: "Stock Bay", href: "/stock-bay" },
   { label: "How to Buy", href: "/how-to-buy" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" }

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Calendar, ChevronLeft, ChevronRight, Newspaper, X } from "lucide-react";
 import type { NewsDispatchItem } from "@/types";
@@ -277,6 +278,13 @@ export function EditorialNewsSection() {
           >
             VIEW ALL NEWS
           </button>
+
+          <Link
+            href="/blog"
+            className="px-3.5 py-1.5 bg-[#DA291C] hover:bg-[#FF2800] text-white text-[10px] font-bold tracking-[0.18em] uppercase transition whitespace-nowrap"
+          >
+            BLOG (30 GUIDES)
+          </Link>
         </div>
       </div>
 

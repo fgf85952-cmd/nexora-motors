@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BRANDS } from "@/data/nexoraData";
+import { BLOG_POSTS } from "@/data/blogData";
 
 export const dynamic = "force-static";
 
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/atelier", priority: 0.9 },
     { path: "/stock-bay", priority: 0.9 },
     { path: "/how-to-buy", priority: 0.8 },
+    { path: "/blog", priority: 0.85 },
+    ...BLOG_POSTS.map((post) => ({ path: `/blog/${post.slug}`, priority: 0.7 })),
     ...BRANDS.map((brand) => ({ path: `/brands/${brand.slug}`, priority: 0.7 }))
   ];
 

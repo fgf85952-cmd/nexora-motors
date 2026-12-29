@@ -108,6 +108,7 @@ export function Footer() {
                 </button>
               </li>
               <li><Link href="/how-to-buy" className="hover:text-white">How to Buy Guide</Link></li>
+              <li><Link href="/blog" className="hover:text-white">Export Journal &amp; Blog (30)</Link></li>
               <li><Link href="/how-to-buy#step-3" className="hover:text-white">Payment Methods</Link></li>
               <li><a href="#contact" className="hover:text-white">Dealer Partnerships</a></li>
               <li><a href="#contact" className="hover:text-white">Export Documentation</a></li>
