@@ -32,6 +32,7 @@ import {
   isCitroenCatalogLoaded
 } from "./citroenCatalogData";
 import { ensureDaihatsuCatalogLoaded, expandDaihatsuRecord, getDaihatsuPrimaryImage, getDaihatsuRecords, isDaihatsuCatalogLoaded } from "./daihatsuCatalogData";
+import { ensureHinoCatalogLoaded, expandHinoRecord, getHinoPrimaryImage, getHinoRecords, isHinoCatalogLoaded } from "./hinoCatalogData";
 import { ensureMazdaCatalogLoaded, expandMazdaRecord, getMazdaPrimaryImage, getMazdaRecords, isMazdaCatalogLoaded } from "./mazdaCatalogData";
 import { ensureMitsubishiCatalogLoaded, expandMitsubishiRecord, getMitsubishiPrimaryImage, getMitsubishiRecords, isMitsubishiCatalogLoaded } from "./mitsubishiCatalogData";
 import { ensureNissanCatalogLoaded, expandNissanRecord, getNissanPrimaryImage, getNissanRecords, isNissanCatalogLoaded } from "./nissanCatalogData";
@@ -732,16 +733,17 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     {"name":"XV HYBRID","lotsCount":"920","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"GTE","engineSample":"2.0L e-BOXER Advance","transmissionSample":"Lineartronic CVT","driveSample":"AWD","baseFobUsd":16900,"image":"https://img.sbtjapan.com/img/carphoto/AZ0067/normal/f.jpg?v=20261227&imwidth=640"}
   ],
   Hino: [
-    {"name":"BLUE RIBBON","lotsCount":"48","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"KV290 / QDG-KV","engineSample":"5.2L A05C / 7.7L City Bus","transmissionSample":"AMT / Auto","driveSample":"2WD","baseFobUsd":28500,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Kintetsu_Bus_6554_Hino_Motors_Blue_Ribbon_QDG-KV290N1.jpg/960px-Kintetsu_Bus_6554_Hino_Motors_Blue_Ribbon_QDG-KV290N1.jpg"},
-    {"name":"DUTRO DUMP / TIPPER","lotsCount":"340","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"XZU600","engineSample":"4.0L N04C Diesel","transmissionSample":"5MT / 6AT","driveSample":"2WD / 4WD","baseFobUsd":24900,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Art_Setting_Delivery_M0601_ex_Yamato_Home_Convinience_Dutro_XZU600_series_%28white_cab%29.jpg/960px-Art_Setting_Delivery_M0601_ex_Yamato_Home_Convinience_Dutro_XZU600_series_%28white_cab%29.jpg"},
-    {"name":"DUTRO HYBRID 3-TON","lotsCount":"290","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"XKU605","engineSample":"4.0L N04C Hybrid Diesel","transmissionSample":"6-Speed AMT","driveSample":"2WD","baseFobUsd":22400,"image":"https://img.sbtjapan.com/img/carphoto/AZ4268/normal/f.jpg?v=20261227&imwidth=640"},
-    {"name":"LIESSE II BUS","lotsCount":"115","bodyType":"SUV & 4X4","bodyStyle":"MPV / Van","chassisPrefix":"XZB70M","engineSample":"4.0L N04C 29-Seater","transmissionSample":"6-Speed Auto","driveSample":"2WD","baseFobUsd":34200,"image":"https://img.sbtjapan.com/img/carphoto/AX6242/normal/f.jpg?v=20261227&imwidth=640"},
-    {"name":"MELPHA","lotsCount":"22","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"BDG-RR7","engineSample":"6.4L J07E Coach","transmissionSample":"6-Speed Manual","driveSample":"2WD","baseFobUsd":29400,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/KK-CH1JFEA-Fujikyu-Shonan-M2451.JPG/960px-KK-CH1JFEA-Fujikyu-Shonan-M2451.JPG"},
-    {"name":"PONCHO","lotsCount":"34","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"HX9J","engineSample":"5.1L J05E Community Bus","transmissionSample":"5-Speed Auto","driveSample":"2WD","baseFobUsd":22900,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Entetsubus_poncho_kururu-west.jpg/960px-Entetsubus_poncho_kururu-west.jpg"},
-    {"name":"PROFIA HEAVY","lotsCount":"62","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"FW1EXG","engineSample":"8.9L A09C Turbo","transmissionSample":"12-Speed ProShift","driveSample":"6x4","baseFobUsd":48200,"image":"https://img.sbtjapan.com/dealercarphoto/DEL2424/f.jpg?v=20261227&imwidth=640"},
-    {"name":"RAINBOW","lotsCount":"42","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"KR290 / HR7J","engineSample":"5.2L A05C Midsize Bus","transmissionSample":"AMT / Manual","driveSample":"2WD","baseFobUsd":26800,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Tosaden_HINO-721.jpg/960px-Tosaden_HINO-721.jpg"},
-    {"name":"RANGER CARGO","lotsCount":"184","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"FC2ABA","engineSample":"5.1L A05C Clean Diesel","transmissionSample":"6-Speed Manual","driveSample":"2WD","baseFobUsd":31500,"image":"https://img.sbtjapan.com/img/carphoto/AY8662/normal/f.jpg?v=20261227&imwidth=640"},
-    {"name":"SELEGA","lotsCount":"55","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"RU1ESB","engineSample":"8.9L A09C Highway Coach","transmissionSample":"AMT / 7MT","driveSample":"2WD","baseFobUsd":54200,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Nagaden-tokyo-nagano-highwaybus.jpg/960px-Nagaden-tokyo-nagano-highwaybus.jpg"}
+    {"name":"BLUERIBBON","lotsCount":"2","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"BLUERIBBON","engineSample":"7,800cc","transmissionSample":"Manual","driveSample":"2WD","baseFobUsd":6877,"image":"https://img.sbtjapan.com/dealercarphoto/DBZ2759/f.jpg?v=20261231&imwidth=640"},
+    {"name":"DUTRO","lotsCount":"293","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"XZU306M / XZU301X / XZU304E","engineSample":"4,890cc / 4,000cc / 4,900cc","transmissionSample":"Manual / Automatic","driveSample":"2WD / 4WD","baseFobUsd":3652,"image":"https://img.sbtjapan.com/img/carphoto/AZ4268/normal/f.jpg?v=20261231&imwidth=640"},
+    {"name":"DUTRO HYBRID","lotsCount":"2","bodyType":"SUV & 4X4","bodyStyle":"Hybrid","chassisPrefix":"XKU655M / XKC605M","engineSample":"4,000cc Hybrid Diesel","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":7148,"image":"https://img.sbtjapan.com/dealercarphoto/DUD3569/f.jpg?v=20261231&imwidth=640"},
+    {"name":"DUTRO ROUTE VAN","lotsCount":"2","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"XZC605Y","engineSample":"4,000cc","transmissionSample":"Automatic / Manual","driveSample":"2WD","baseFobUsd":16445,"image":"https://img.sbtjapan.com/dealercarphoto/DAT7779/f.jpg?v=20261231&imwidth=640"},
+    {"name":"LIESSE","lotsCount":"17","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"XZB50M / LIESSE / HZB40M","engineSample":"4,000cc / 3,000cc / 4,200cc","transmissionSample":"Manual / Automatic","driveSample":"2WD / 4-2","baseFobUsd":7671,"image":"https://img.sbtjapan.com/img/carphoto/AX6242/normal/f.jpg?v=20261231&imwidth=640"},
+    {"name":"MELPHA","lotsCount":"1","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"MELPHA","engineSample":"6,400cc","transmissionSample":"Automatic","driveSample":"2WD","baseFobUsd":50110,"image":"https://img.sbtjapan.com/dealercarphoto/DYQ4632/f.jpg?v=20261231&imwidth=640"},
+    {"name":"PROFIA","lotsCount":"35","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"PROFIA / FR1KZHG","engineSample":"8,860cc / 12,910cc / 17,230cc","transmissionSample":"Manual / Automatic","driveSample":"4WD / 2WD","baseFobUsd":10323,"image":"https://img.sbtjapan.com/dealercarphoto/DEL2424/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RAINBOW","lotsCount":"1","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"RB1WEAA","engineSample":"3,830cc","transmissionSample":"Manual","driveSample":"2WD","baseFobUsd":7245,"image":"https://img.sbtjapan.com/img/carphoto/AY8845/normal/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGER","lotsCount":"164","bodyType":"SUV & 4X4","bodyStyle":"Truck / Commercial","chassisPrefix":"FC2JJBA / FD2HJAK / FT3HEAA","engineSample":"7,960cc / 6,700cc / 7,400cc","transmissionSample":"Manual / Automatic","driveSample":"2WD / 4WD","baseFobUsd":8103,"image":"https://img.sbtjapan.com/img/carphoto/AW6452/normal/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RIESSE","lotsCount":"1","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"RIESSE","engineSample":"4,700cc","transmissionSample":"Manual","driveSample":"2WD","baseFobUsd":13077,"image":"https://img.sbtjapan.com/dealercarphoto/DAB2945/f.jpg?v=20261231&imwidth=640"},
+    {"name":"SELEGA","lotsCount":"2","bodyType":"LUXURY SEDANS","bodyStyle":"MPV / Van","chassisPrefix":"SELEGA","engineSample":"12,910cc / 16,740cc","transmissionSample":"Manual","driveSample":"4-2 / 2WD","baseFobUsd":35748,"image":"https://img.sbtjapan.com/dealercarphoto/DNW9844/f.jpg?v=20261231&imwidth=640"}
   ],
   Isuzu: [
     { name: "D-MAX", lotsCount: "1,022", bodyType: "SUV & 4X4", bodyStyle: "Truck / Commercial", chassisPrefix: "RG10 / TFR", engineSample: "1.9L–3.0L Diesel", transmissionSample: "Automatic / Manual", driveSample: "2WD / 4WD", baseFobUsd: 5900, image: "https://img.sbtjapan.com/dealercarphoto/DCS7965/f.jpg?v=1793976232&imwidth=640" },
@@ -1331,6 +1333,16 @@ const CSV_CATALOG_ADAPTERS: Record<string, CsvCatalogAdapter> = {
     firstModelPhoto: (model) =>
       MAKER_MODELS.Citroen?.find((e) => e.name === model.trim().toUpperCase())?.image || "",
     expand: expandCitroenRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
+  hino: {
+    brandName: "Hino",
+    getRecords: getHinoRecords,
+    isLoaded: isHinoCatalogLoaded,
+    ensureLoaded: ensureHinoCatalogLoaded,
+    getPrimary: getHinoPrimaryImage as (rec: never) => string,
+    firstModelPhoto: (model) =>
+      MAKER_MODELS.Hino?.find((e) => e.name === model.trim().toUpperCase())?.image || "",
+    expand: expandHinoRecord as (rec: never, imageOverride?: string) => Vehicle
   },
   mercedes: {
     brandName: "Mercedes",

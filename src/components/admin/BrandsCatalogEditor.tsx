@@ -6,6 +6,7 @@ import { ArrowUpRight, ImagePlus, Plus, RotateCcw, Search, Trash2 } from "lucide
 import { BRANDS } from "@/data/nexoraData";
 import { expandCitroenRecord, getCitroenPrimaryImage, getCitroenRecords } from "@/data/citroenCatalogData";
 import { expandDaihatsuRecord, getDaihatsuPrimaryImage, getDaihatsuRecords } from "@/data/daihatsuCatalogData";
+import { expandHinoRecord, getHinoPrimaryImage, getHinoRecords } from "@/data/hinoCatalogData";
 import { expandHondaRecord, getHondaPrimaryImage, getHondaRecords } from "@/data/hondaCatalogData";
 import { expandHyundaiRecord, getHyundaiPrimaryImage, getHyundaiRecords } from "@/data/hyundaiCatalogData";
 import { expandIsuzuRecord, getIsuzuPrimaryImage, ISUZU_CSV_RECORDS } from "@/data/isuzuCatalogData";
@@ -185,6 +186,12 @@ export function BrandsCatalogEditor({
         records: getCitroenRecords(),
         getPrimary: getCitroenPrimaryImage as (rec: never) => string,
         expand: expandCitroenRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      Hino: {
+        records: getHinoRecords(),
+        getPrimary: getHinoPrimaryImage as (rec: never) => string,
+        expand: expandHinoRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0
       }
     };

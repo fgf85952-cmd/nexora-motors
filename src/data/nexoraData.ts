@@ -78,7 +78,7 @@ export const BRANDS: BrandInfo[] = [
   { id: "Mitsubishi", slug: "mitsubishi", name: "Mitsubishi", count: "7,640", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Daihatsu", slug: "daihatsu", name: "Daihatsu", count: "12,239", origin: "JAPAN DOMESTIC MARQUE" },
   { id: "Subaru", slug: "subaru", name: "Subaru", count: "10,306", origin: "JAPAN DOMESTIC MARQUE" },
-  { id: "Hino", slug: "hino", name: "Hino", count: "536", origin: "JAPAN COMMERCIAL MARQUE" },
+  { id: "Hino", slug: "hino", name: "Hino", count: "520", origin: "JAPAN COMMERCIAL MARQUE" },
   { id: "Volkswagen", slug: "volkswagen", name: "Volkswagen", count: "3,840", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "BMW", slug: "bmw", name: "BMW", count: "9,778", origin: "RHD JAPAN IMPORT SPEC" },
   { id: "Isuzu", slug: "isuzu", name: "Isuzu", count: "1,756", origin: "JAPAN COMMERCIAL & 4X4" },

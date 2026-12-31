@@ -53,7 +53,8 @@ export function CarDetailClient() {
       "daihatsu-",
       "hyundai-",
       "mercedes-",
-      "citroen-"
+      "citroen-",
+      "hino-"
     ]) {
       if (lower.startsWith(prefix)) return prefix.slice(0, -1);
     }
