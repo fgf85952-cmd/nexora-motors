@@ -33,6 +33,13 @@ import {
 } from "./citroenCatalogData";
 import { ensureDaihatsuCatalogLoaded, expandDaihatsuRecord, getDaihatsuPrimaryImage, getDaihatsuRecords, isDaihatsuCatalogLoaded } from "./daihatsuCatalogData";
 import { ensureFordCatalogLoaded, expandFordRecord, getFordPrimaryImage, getFordRecords, isFordCatalogLoaded } from "./fordCatalogData";
+import {
+  ensureLandRoverCatalogLoaded,
+  expandLandRoverRecord,
+  getLandRoverPrimaryImage,
+  getLandRoverRecords,
+  isLandRoverCatalogLoaded
+} from "./landRoverCatalogData";
 import { ensureHinoCatalogLoaded, expandHinoRecord, getHinoPrimaryImage, getHinoRecords, isHinoCatalogLoaded } from "./hinoCatalogData";
 import { ensureMazdaCatalogLoaded, expandMazdaRecord, getMazdaPrimaryImage, getMazdaRecords, isMazdaCatalogLoaded } from "./mazdaCatalogData";
 import { ensureMitsubishiCatalogLoaded, expandMitsubishiRecord, getMitsubishiPrimaryImage, getMitsubishiRecords, isMitsubishiCatalogLoaded } from "./mitsubishiCatalogData";
@@ -908,15 +915,23 @@ export const MAKER_MODELS: Record<string, MakerModelEntry[]> = {
     {"name":"XC90 RECHARGE T8","lotsCount":"410","bodyType":"SUV & 4X4","bodyStyle":"Hybrid","chassisPrefix":"LB420XCP","engineSample":"2.0L Plug-in Hybrid 7-Seater","transmissionSample":"8-Speed Auto","driveSample":"AWD","baseFobUsd":42500,"image":"https://img.sbtjapan.com/dealercarphoto/DBW4465/f.jpg?v=20261227&imwidth=640"}
   ],
   "Land Rover": [
-    {"name":"DEFENDER 110 X-DYNAMIC","lotsCount":"1,380","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LE72XAB","engineSample":"3.0L Ingenium Diesel D300","transmissionSample":"8-Speed Auto","driveSample":"AWD","baseFobUsd":59800,"image":"https://img.sbtjapan.com/dealercarphoto/DCD3238/f.jpg?v=20261227&imwidth=640"},
-    {"name":"DEFENDER 90 HSE","lotsCount":"340","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LE62XAA","engineSample":"2.0L P300 / 3.0L D250","transmissionSample":"8-Speed Auto","driveSample":"AWD","baseFobUsd":51200,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Land_Rover_Defender_110_D40_SE_L663_Pangea_Green_%281%29_%28cropped%29.jpg/960px-Land_Rover_Defender_110_D40_SE_L663_Pangea_Green_%281%29_%28cropped%29.jpg"},
-    {"name":"DISCOVERY","lotsCount":"410","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"L462 / L319","engineSample":"3.0L SDV6 / Ingenium","transmissionSample":"8-Speed Auto","driveSample":"AWD","baseFobUsd":32900,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/2018_Land_Rover_Discovery_Luxury_HSE_TD6_3.0_Front.jpg/960px-2018_Land_Rover_Discovery_Luxury_HSE_TD6_3.0_Front.jpg"},
-    {"name":"DISCOVERY SPORT HSE","lotsCount":"640","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LC2XA","engineSample":"2.0L Ingenium D200","transmissionSample":"9-Speed Auto","driveSample":"AWD","baseFobUsd":24900,"image":"https://img.sbtjapan.com/img/carphoto/AS9376/normal/f.jpg?v=20261227&imwidth=640"},
-    {"name":"FREELANDER 2","lotsCount":"165","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LF2B / LF32","engineSample":"2.2L TD4 / 3.2L i6","transmissionSample":"6-Speed Auto","driveSample":"AWD","baseFobUsd":8900,"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/2013_Land_Rover_Freelander_Dynamic_SD4_Automatic_2.2_Front.jpg/960px-2013_Land_Rover_Freelander_Dynamic_SD4_Automatic_2.2_Front.jpg"},
-    {"name":"RANGE ROVER EVOQUE","lotsCount":"1,290","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LZ2XA","engineSample":"2.0L Ingenium","transmissionSample":"9-Speed Auto","driveSample":"AWD","baseFobUsd":27400,"image":"https://img.sbtjapan.com/img/carphoto/AY4510/normal/f.jpg?v=20261227&imwidth=640"},
-    {"name":"RANGE ROVER SPORT SVR","lotsCount":"590","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LW5SA / L1","engineSample":"3.0L D300 / 5.0L V8","transmissionSample":"8-Speed Auto","driveSample":"AWD","baseFobUsd":56400,"image":"https://img.sbtjapan.com/dealercarphoto/DAA7673/f.jpg?v=20261227&imwidth=640"},
-    {"name":"RANGE ROVER VELAR","lotsCount":"620","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LY2NA","engineSample":"2.0L R-Dynamic D200","transmissionSample":"8-Speed Auto","driveSample":"AWD","baseFobUsd":34800,"image":"https://img.sbtjapan.com/dealercarphoto/DFM2778/f.jpg?v=20261227&imwidth=640"},
-    {"name":"RANGE ROVER VOGUE","lotsCount":"940","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LG3SB","engineSample":"3.0L MHEV / 4.4L V8","transmissionSample":"8-Speed Auto","driveSample":"AWD","baseFobUsd":78500,"image":"https://img.sbtjapan.com/dealercarphoto/DBX8297/f.jpg?v=20261227&imwidth=640"}
+    {"name":"DEFENDER","lotsCount":"490","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LE72WAB / LE72XCA / DEFENDER","engineSample":"3,000cc / 2,000cc / 1,999cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":5355,"image":"https://img.sbtjapan.com/dealercarphoto/DAB7975/f.jpg?v=20261231&imwidth=640"},
+    {"name":"DISCOVERY","lotsCount":"462","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"DISCOVERY / LT94 / LR3WB","engineSample":"2,993cc / 1,997cc / 2,997cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":4897,"image":"https://img.sbtjapan.com/dealercarphoto/DAP4347/f.jpg?v=20261231&imwidth=640"},
+    {"name":"DISCOVERY 3","lotsCount":"28","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"DISCOVERY 3 / LA40A / LA40","engineSample":"2,700cc / 4,400cc / 4,000cc","transmissionSample":"Manual / Automatic","driveSample":"4WD","baseFobUsd":7052,"image":"https://img.sbtjapan.com/dealercarphoto/DFQ5855/f.jpg?v=20261231&imwidth=640"},
+    {"name":"DISCOVERY 4","lotsCount":"360","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"DISCOVERY 4 / LA5N","engineSample":"3,000cc / 5,000cc / 4,990cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":6613,"image":"https://img.sbtjapan.com/dealercarphoto/DCE6555/f.jpg?v=20261231&imwidth=640"},
+    {"name":"DISCOVERY SPORT","lotsCount":"547","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LC2A / DISCOVERY SPORT / LC2XC","engineSample":"2,000cc / 1,997cc / 1,999cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":4800,"image":"https://img.sbtjapan.com/img/carphoto/AS9376/normal/f.jpg?v=20261231&imwidth=640"},
+    {"name":"FREELANDER","lotsCount":"13","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"FREELANDER / LN25","engineSample":"2,179cc / 2,200cc / 2,000cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":3342,"image":"https://img.sbtjapan.com/dealercarphoto/DBB8338/f.jpg?v=20261231&imwidth=640"},
+    {"name":"FREELANDER 2","lotsCount":"7","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LF2B / LF32","engineSample":"2,000cc / 3,200cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":5284,"image":"https://img.sbtjapan.com/dealercarphoto/DBQ4832/f.jpg?v=20261231&imwidth=640"},
+    {"name":"LAND ROVER","lotsCount":"2","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"OTHER","engineSample":"2,000cc / 1,500cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":7252,"image":"https://img.sbtjapan.com/dealercarphoto/DFQ4495/f.jpg?v=20261231&imwidth=640"},
+    {"name":"LAND ROVER RANGE ROVER","lotsCount":"1","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LAND ROVER RANGE ROVER","engineSample":"4,990cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":92348,"image":"https://img.sbtjapan.com/dealercarphoto/DAK4368/f.jpg?v=20261231&imwidth=640"},
+    {"name":"LR4","lotsCount":"2","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LR4","engineSample":"3,000cc / 5,000cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":8265,"image":"https://img.sbtjapan.com/dealercarphoto/DDE8859/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGE ROVER","lotsCount":"1,124","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LG3SB / LM44 / LG5SA","engineSample":"3,000cc / 2,993cc / 4,367cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":6987,"image":"https://img.sbtjapan.com/dealercarphoto/DAA5993/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGE ROVER EVOQUE","lotsCount":"638","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"LV2A / LV2NB / LZ2XA","engineSample":"2,000cc / 1,999cc / 1,997cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":5619,"image":"https://img.sbtjapan.com/img/carphoto/AZ8674/normal/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGE ROVER EVOQUE CONVERTIBLE","lotsCount":"19","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"RANGE ROVER EVOQUE CONVERTIBLE / LV2NB","engineSample":"2,000cc / 1,999cc / 1,990cc","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":9587,"image":"https://img.sbtjapan.com/dealercarphoto/DCE6626/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGE ROVER EVOQUE COUPE","lotsCount":"9","bodyType":"JDM SPORTS","bodyStyle":"Sports / Coupe","chassisPrefix":"LV2A","engineSample":"2,000cc","transmissionSample":"Automatic / Manual","driveSample":"4WD / 2WD","baseFobUsd":8258,"image":"https://img.sbtjapan.com/dealercarphoto/DBL5327/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGE ROVER SPORT","lotsCount":"716","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"RANGE ROVER SPORT / L1234B / L123WA","engineSample":"3,000cc / 4,400cc / 5,000cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":5865,"image":"https://img.sbtjapan.com/dealercarphoto/DBN2686/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGE ROVER VELAR","lotsCount":"474","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"RANGE ROVER VELAR / LY3VA / LY2NAC","engineSample":"1,999cc / 2,993cc / 2,996cc","transmissionSample":"Automatic","driveSample":"4WD / 2WD","baseFobUsd":11781,"image":"https://img.sbtjapan.com/dealercarphoto/DBW8239/f.jpg?v=20261231&imwidth=640"},
+    {"name":"RANGE ROVER VOGUE","lotsCount":"7","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"RANGE ROVER VOGUE / LM5N / LM5S","engineSample":"2,995cc / 5,000cc V8","transmissionSample":"Automatic","driveSample":"4WD","baseFobUsd":10903,"image":"https://img.sbtjapan.com/dealercarphoto/DBX8297/f.jpg?v=20261231&imwidth=640"}
   ],
   Ford: [
     {"name":"BRONCO","lotsCount":"26","bodyType":"SUV & 4X4","bodyStyle":"SUV / 4x4","chassisPrefix":"BRONCO","engineSample":"2,694cc / 2,261cc / 1,500cc","transmissionSample":"Automatic","driveSample":"2WD / 4WD","baseFobUsd":30355,"image":"https://img.sbtjapan.com/dealercarphoto/DEF6346/f.jpg?v=20261231&imwidth=640"},
@@ -1358,6 +1373,16 @@ const CSV_CATALOG_ADAPTERS: Record<string, CsvCatalogAdapter> = {
       MAKER_MODELS.Ford?.find((e) => e.name === model.trim().toUpperCase())?.image || "",
     expand: expandFordRecord as (rec: never, imageOverride?: string) => Vehicle
   },
+  "land-rover": {
+    brandName: "Land Rover",
+    getRecords: getLandRoverRecords,
+    isLoaded: isLandRoverCatalogLoaded,
+    ensureLoaded: ensureLandRoverCatalogLoaded,
+    getPrimary: getLandRoverPrimaryImage as (rec: never) => string,
+    firstModelPhoto: (model) =>
+      MAKER_MODELS["Land Rover"]?.find((e) => e.name === model.trim().toUpperCase())?.image || "",
+    expand: expandLandRoverRecord as (rec: never, imageOverride?: string) => Vehicle
+  },
   mercedes: {
     brandName: "Mercedes",
     getRecords: getMercedesRecords,
@@ -1370,20 +1395,24 @@ const CSV_CATALOG_ADAPTERS: Record<string, CsvCatalogAdapter> = {
   }
 };
 
+function normalizeAdapterKey(brandNameOrSlug: string): string {
+  return brandNameOrSlug.trim().toLowerCase().replace(/\s+/g, "-");
+}
+
 export function isCsvCatalogAsyncBrand(brandNameOrSlug: string): boolean {
-  const k = brandNameOrSlug.trim().toLowerCase();
+  const k = normalizeAdapterKey(brandNameOrSlug);
   return Boolean(CSV_CATALOG_ADAPTERS[k]?.ensureLoaded);
 }
 
 export function isCsvCatalogLoaded(brandNameOrSlug: string): boolean {
-  const k = brandNameOrSlug.trim().toLowerCase();
+  const k = normalizeAdapterKey(brandNameOrSlug);
   const adapter = CSV_CATALOG_ADAPTERS[k];
   if (!adapter) return true;
   return adapter.isLoaded ? adapter.isLoaded() : true;
 }
 
 export async function ensureCsvCatalogLoaded(brandNameOrSlug: string): Promise<boolean> {
-  const k = brandNameOrSlug.trim().toLowerCase();
+  const k = normalizeAdapterKey(brandNameOrSlug);
   const adapter = CSV_CATALOG_ADAPTERS[k];
   if (!adapter?.ensureLoaded) return true;
   return adapter.ensureLoaded();
@@ -1408,7 +1437,7 @@ export function getCarsForSelectedModel(
     return modelWords.every((w) => titleLower.includes(w));
   });
 
-  const adapter = CSV_CATALOG_ADAPTERS[brandLower];
+  const adapter = CSV_CATALOG_ADAPTERS[normalizeAdapterKey(brandName)];
   if (adapter) {
     if (adapter.isLoaded && !adapter.isLoaded()) {
       return directMatches;

@@ -7,6 +7,7 @@ import { BRANDS } from "@/data/nexoraData";
 import { expandCitroenRecord, getCitroenPrimaryImage, getCitroenRecords } from "@/data/citroenCatalogData";
 import { expandDaihatsuRecord, getDaihatsuPrimaryImage, getDaihatsuRecords } from "@/data/daihatsuCatalogData";
 import { expandFordRecord, getFordPrimaryImage, getFordRecords } from "@/data/fordCatalogData";
+import { expandLandRoverRecord, getLandRoverPrimaryImage, getLandRoverRecords } from "@/data/landRoverCatalogData";
 import { expandHinoRecord, getHinoPrimaryImage, getHinoRecords } from "@/data/hinoCatalogData";
 import { expandHondaRecord, getHondaPrimaryImage, getHondaRecords } from "@/data/hondaCatalogData";
 import { expandHyundaiRecord, getHyundaiPrimaryImage, getHyundaiRecords } from "@/data/hyundaiCatalogData";
@@ -199,6 +200,12 @@ export function BrandsCatalogEditor({
         records: getFordRecords(),
         getPrimary: getFordPrimaryImage as (rec: never) => string,
         expand: expandFordRecord as (rec: never, img?: string) => Vehicle,
+        defaultMileage: 0
+      },
+      "Land Rover": {
+        records: getLandRoverRecords(),
+        getPrimary: getLandRoverPrimaryImage as (rec: never) => string,
+        expand: expandLandRoverRecord as (rec: never, img?: string) => Vehicle,
         defaultMileage: 0
       }
     };
